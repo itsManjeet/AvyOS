@@ -1,0 +1,14 @@
+[package]
+name = "flac"
+version = "1.5.0"
+about = "An audio CODEC similar to MP3, but lossless"
+
+[sources]
+"flac-1.5.0.tar.xz" = { uri = "https://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-thorough-tests"]

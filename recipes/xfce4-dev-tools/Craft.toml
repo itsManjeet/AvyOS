@@ -1,0 +1,12 @@
+[package]
+name = "xfce4-dev-tools"
+version = "4.20.0"
+about = "Xfce developer tools"
+
+[sources]
+"xfce4-dev-tools-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.20/xfce4-dev-tools-4.20.0.tar.bz2" }
+
+[dependencies]
+glib = "*"
+gtk-doc = "*"
+intltool = "*"

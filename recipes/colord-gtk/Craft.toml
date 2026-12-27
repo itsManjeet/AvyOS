@@ -1,0 +1,19 @@
+[package]
+name = "colord-gtk"
+version = "0.3.1"
+about = "GTK+ bindings for Colord"
+
+[sources]
+"colord-gtk-0.3.1.tar.xz" = { uri = "https://www.freedesktop.org/software/colord/releases/colord-gtk-0.3.1.tar.xz" }
+
+[dependencies]
+colord = "*"
+gtk3 = "*"
+gtk4 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dvapi=true", "-Ddocs=false", "-Dman=false"]

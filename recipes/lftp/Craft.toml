@@ -1,0 +1,16 @@
+[package]
+name = "lftp"
+version = "4.9.3"
+about = "Sophisticated command line based FTP client"
+
+[sources]
+"lftp-4.9.3.tar.xz" = { uri = "http://lftp.yar.ru/ftp/lftp-4.9.3.tar.xz" }
+
+[dependencies]
+expat = "*"
+libgcc = "*"
+openssl = "*"
+readline = "*"
+
+[build-configuration]
+configure = ["--with-openssl", "--disable-static"]

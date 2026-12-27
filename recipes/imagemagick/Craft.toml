@@ -1,0 +1,17 @@
+[package]
+name = "imagemagick"
+version = "7.1.2-23"
+about = "An image viewing/manipulation program"
+
+[dependencies]
+fontconfig = "*"
+lcms = "*"
+libpng = "*"
+librsvg = "*"
+libwebp = "*"
+libxml2 = "*"
+openjpeg = "*"
+pango = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc", "--enable-shared"]

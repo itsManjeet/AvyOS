@@ -1,0 +1,10 @@
+[package]
+name = "libusb"
+version = "1.0.29"
+about = "A library used by some applications for USB device access"
+
+[sources]
+"libusb-1.0.29.tar.bz2" = { uri = "https://github.com/libusb/libusb/releases/download/v1.0.29/libusb-1.0.29.tar.bz2" }
+
+[dependencies]
+libc = "*"

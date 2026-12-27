@@ -1,0 +1,48 @@
+[package]
+name = "sway"
+version = "1.11"
+about = "Tiling Wayland compositor and replacement for the i3 window manager"
+
+[sources]
+"sway-1.11.tar.gz" = { uri = "https://github.com/swaywm/sway/releases/download/1.11/sway-1.11.tar.gz" }
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+libevdev = "*"
+libinput = "*"
+json-c = "*"
+systemd = "*"
+wayland = "*"
+wlroots = "*"
+libxcb = "*"
+libxkbcommon = "*"
+pango = "*"
+pcre = "*"
+seatd = "*"
+
+[build-dependencies]
+scdoc = "*"
+setconf = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-Dsd-bus-provider=libsystemd", "-Dwerror=false", "-Db_ndebug=true"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/share/xdg-desktop-portal/sway-portals.conf << "EOF"
+[preferred]
+default=gtk
+org.freedesktop.impl.portal.ScreenCast=wlr
+org.freedesktop.impl.portal.Screenshot=wlr
+EOF
+
+install -v -D -m 0644 LICENSE -t {install_dir}/usr/share/doc/sway/
+
+rm -rf {install_dir}/etc/sway
+cp -rf /external/sway {install_dir}/etc/
+'''
+# pre-script: sed -i "s/branch \\\'@1@\\\'/avyos/g" meson.build

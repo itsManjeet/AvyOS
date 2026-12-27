@@ -1,0 +1,13 @@
+[package]
+name = "bridge-utils"
+version = "1.7.1"
+about = "Utility needed to create and manage bridge devices"
+
+[sources]
+"bridge-utils-1.7.1.tar.xz" = { uri = "https://www.kernel.org/pub/linux/utils/net/bridge-utils/bridge-utils-1.7.1.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: autoconf

@@ -1,0 +1,17 @@
+[package]
+name = "libsmbios"
+version = "2.4.3"
+about = "A library for providing access to as much BIOS information as possible"
+
+[dependencies]
+libgcc = "*"
+
+[build-dependencies]
+libxml2 = "*"
+
+[host-dependencies]
+python = "*"
+
+[build-configuration]
+# pre-script: ./autogen.sh --no-configure
+# pre-script: rm autogen.sh

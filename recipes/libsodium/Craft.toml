@@ -1,0 +1,13 @@
+[package]
+name = "libsodium"
+version = "1.0.22"
+about = "P(ortable|ackageable) NaCI-based crypto library"
+
+[sources]
+"libsodium-1.0.22.tar.gz" = { uri = "https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+libtool = "*"

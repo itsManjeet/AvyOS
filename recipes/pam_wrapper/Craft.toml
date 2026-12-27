@@ -1,0 +1,17 @@
+[package]
+name = "pam_wrapper"
+version = "1.1.4"
+about = "Tool to test PAM applications and PAM modules"
+
+[sources]
+"pam_wrapper-1.1.4.tar.gz" = { uri = "https://www.samba.org/ftp/cwrap/pam_wrapper-1.1.4.tar.gz" }
+
+[dependencies]
+pam = "*"
+python = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DUNIT_TESTING=false"]

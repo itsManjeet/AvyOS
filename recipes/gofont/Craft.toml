@@ -1,0 +1,11 @@
+[package]
+name = "gofont"
+version = "latest"
+about = "Official go fonts"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/fonts/gofont
+mv *.ttf {install_dir}/usr/share/fonts/gofont/
+'''

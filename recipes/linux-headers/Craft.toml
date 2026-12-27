@@ -1,0 +1,20 @@
+[package]
+name = "linux-headers"
+version = "7.3.11"
+about = "Linux kernel UAPI headers"
+
+[sources]
+"linux-7.3.11.tar.xz" = { uri = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz" }
+
+[build-configuration]
+inherit = "script"
+build = """
+set -e
+case "{target}" in
+  aarch64-*|arm64-*) ARCH=arm64 ;;
+  x86_64-*|amd64-*)  ARCH=x86_64 ;;
+  "")                ARCH="$(uname -m | sed 's/aarch64/arm64/')" ;;
+  *)                 echo "unsupported target: {target}" >&2; exit 1 ;;
+esac
+make -C "{src_dir}" O="{build_dir}" ARCH="$ARCH" HOSTCC=clang INSTALL_HDR_PATH="{install_dir}/usr" headers_install -j{jobs}
+"""

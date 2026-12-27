@@ -1,0 +1,16 @@
+[package]
+name = "libinstpatch"
+version = "1.1.7"
+about = "Instrument file software library"
+
+[dependencies]
+libc = "*"
+glib = "*"
+libsndfile = "*"
+
+[host-dependencies]
+cmake = "*"
+python = "*"
+
+[build-configuration]
+configure = ["-DLIB_INSTALL_DIR=/usr/lib", "-DCMAKE_BUILD_TYPE=None", "-Wno-dev"]

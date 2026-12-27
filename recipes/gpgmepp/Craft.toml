@@ -1,0 +1,21 @@
+[package]
+name = "gpgmepp"
+version = "2.0.0"
+about = "C++ bindings for GPGME"
+
+[sources]
+"gpgmepp-2.0.0.tar.xz" = { uri = "https://www.gnupg.org/ftp/gcrypt/gpgmepp/gpgmepp-2.0.0.tar.xz" }
+
+[dependencies]
+gpgme = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cmake -B build -S {build_dir} \
+  -D CMAKE_INSTALL_PREFIX=/usr
+
+cmake --build build
+
+DESTDIR={install_dir} cmake --install build
+'''

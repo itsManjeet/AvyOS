@@ -1,0 +1,15 @@
+[package]
+name = "python-setuptools-scm"
+version = "10.0.5"
+about = "Package is used to extract Python package versions from git or hg metadata instead of declaring them"
+
+[sources]
+"setuptools_scm-10.0.5.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/s/setuptools_scm/setuptools_scm-10.0.5.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-vcs-versioning = "*"
+python-build = "*"
+python-installer = "*"

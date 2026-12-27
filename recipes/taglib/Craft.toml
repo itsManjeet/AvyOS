@@ -1,0 +1,16 @@
+[package]
+name = "taglib"
+version = "2.2.1"
+about = "A library used for reading, writing and manipulating audio file tags"
+
+[sources]
+"taglib-2.2.1.tar.gz" = { uri = "https://taglib.github.io/releases/taglib-2.2.1.tar.gz" }
+
+[build-dependencies]
+utf8cpp = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_BUILD_TYPE=Release"]

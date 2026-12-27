@@ -1,0 +1,32 @@
+[package]
+name = "yajl"
+version = "2.1.0"
+about = "yet another json library"
+
+[sources]
+"yajl-0009-Allow-cmake-4.0.patch" = { path = "yajl-0009-Allow-cmake-4.0.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export CFLAGS+=" -ffat-lto-objects"
+cmake -DCMAKE_INSTALL_PREFIX=/usr \
+      -DCMAKE_BUILD_TYPE='None' \
+      -Wno-dev -B build -S .
+make VERBOSE=1 -C build
+
+# Checkup
+make VERSOSE=1 -C build test
+make VERSOSE=1 -C build test-api
+
+make VERSOSE=1 -C build install DESTDIR={install_dir}
+
+# We are using i3 within xfce4
+rm -rf {install_dir}/usr/share/xsessions
+'''

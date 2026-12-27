@@ -1,0 +1,10 @@
+[package]
+name = "gsl"
+version = "2.8"
+about = "A numerical library for C and C++ programmers"
+
+[sources]
+"gsl-2.8.tar.gz" = { uri = "https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz" }
+
+[dependencies]
+libc = "*"

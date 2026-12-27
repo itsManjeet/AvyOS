@@ -1,0 +1,11 @@
+[package]
+name = "libva"
+version = "2.23.0"
+about = "Library provides access to hardware accelerated video processing"
+
+[sources]
+"libva-2.23.0.tar.bz2" = { uri = "https://github.com/intel/libva/releases/download/2.23.0/libva-2.23.0.tar.bz2" }
+
+[dependencies]
+libdrm = "*"
+mesa = "*"

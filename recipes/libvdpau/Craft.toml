@@ -1,0 +1,10 @@
+[package]
+name = "libvdpau"
+version = "1.5"
+about = "A library which implements the VDPAU library"
+
+[sources]
+"libvdpau-1.5.tar.bz2" = { uri = "https://gitlab.freedesktop.org/vdpau/libvdpau/-/archive/1.5/libvdpau-1.5.tar.bz2" }
+
+[dependencies]
+libx11 = "*"

@@ -1,0 +1,19 @@
+[package]
+name = "libchamplain"
+version = "0.12.21"
+about = "A map widget"
+
+[sources]
+"libchamplain-0.12.21.tar.xz" = { uri = "https://download.gnome.org/sources/libchamplain/0.12/libchamplain-0.12.21.tar.xz" }
+
+[dependencies]
+cairo = "*"
+clutter-gtk = "*"
+libsoup = "*"
+sqlite = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+meson = "*"
+vala = "*"

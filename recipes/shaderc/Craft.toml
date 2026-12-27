@@ -1,0 +1,35 @@
+[package]
+name = "shaderc"
+version = "2026.2"
+about = "Collection of tools, libraries and tests for shader compilation"
+
+[sources]
+"shaderc-2026.2.tar.gz" = { uri = "https://github.com/google/shaderc/archive/v2026.2/shaderc-2026.2.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+glslang = "*"
+spirv-tools = "*"
+
+[build-dependencies]
+spirv-headers = "*"
+
+[host-dependencies]
+cmake = "*"
+ninja = "*"
+python = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_CXX_FLAGS=$CXXFLAGS -ffat-lto-objects", "-DSHADERC_SKIP_TESTS=ON", "-DPYTHON_EXECUTABLE=pytho", "-Dglslang_SOURCE_DIR=/usr/include/glslang"]
+# pre-script: sed '/examples/d;/third_party/d' -i CMakeLists.txt
+# pre-script: sed '/build-version/d' -i glslc/CMakeLists.txt
+# pre-script: 
+# pre-script: spirv_tools_version=$(cat /usr/share/pkgupd/manifest/components-spirv-tools/info | grep 'version:' | awk '{print $2}')
+# pre-script: glslang_version=$(cat /usr/share/pkgupd/manifest/components-glslang/info | grep 'version:' | awk '{print $2}')
+# pre-script: 
+# pre-script: cat <<- EOF > glslc/src/build-version.inc
+# pre-script: "2026.2\\n"
+# pre-script: "${spirv_tools_version}\\n"
+# pre-script: "${glslang_version}\\n"
+# pre-script: EOF

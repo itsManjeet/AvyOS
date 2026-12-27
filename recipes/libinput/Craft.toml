@@ -1,0 +1,23 @@
+[package]
+name = "libinput"
+version = "1.31.1"
+about = "Library that handles input devices for display servers and other applications that need to directly deal with input devices"
+
+[sources]
+"libinput-1.31.1.tar.bz2" = { uri = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.31.1/libinput-1.31.1.tar.bz2" }
+
+[dependencies]
+libevdev = "*"
+mtdev = "*"
+glib = "*"
+libwacom = "*"
+libgudev = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Ddebug-gui=false", "--buildtype=release", "-Dtests=false", "-Ddocumentation=false", "-Dlibwacom=true"]

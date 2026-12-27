@@ -1,0 +1,13 @@
+[package]
+name = "gobject-introspection"
+version = "1.86.0"
+about = "Describe the program APIs and collect them in a uniform, machine readable format"
+
+[sources]
+"gobject-introspection-1.86.0.tar.xz" = { uri = "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+glib-no-gir = "*"

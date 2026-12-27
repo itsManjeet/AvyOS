@@ -1,0 +1,33 @@
+[package]
+name = "lynis"
+version = "3.1.6"
+about = "Security and system auditing tool to harden Unix/Linux systems"
+
+[sources]
+"lynis-3.1.6.tar.gz" = { uri = "https://downloads.cisofy.com/lynis/lynis-3.1.6.tar.gz" }
+
+[dependencies]
+gawk = "*"
+bash = "*"
+iptables = "*"
+
+[build-configuration]
+# pre-script: sed -e 's|/path/to/lynis|/usr/bin/lynis|g' -i extras/systemd/lynis.service
+# pre-script: 
+# pre-script: install -Dm 755 lynis -t "{install_dir}/usr/bin"
+# pre-script: install -Dm 644 default.prf -t "{install_dir}/etc/lynis"
+# pre-script: install -d "{install_dir}/usr/share/lynis"
+# pre-script: cp -ra db include plugins "{install_dir}/usr/share/lynis"
+# pre-script: 
+# pre-script: # doc files
+# pre-script: install -Dm 644 README INSTALL CHANGELOG.md FAQ \
+# pre-script:   -t "{install_dir}/usr/share/doc/lynis"
+# pre-script: install -Dm 644 "lynis.8" -t "{install_dir}/usr/share/man/man8"
+# pre-script: 
+# pre-script: # completion
+# pre-script: install -Dm 644 extras/bash_completion.d/lynis \
+# pre-script:   -t "{install_dir}/usr/share/bash-completion/completions"
+# pre-script: 
+# pre-script: # systemd
+# pre-script: install -Dm 644 extras/systemd/{lynis.service,lynis.timer} \
+# pre-script:   -t "{install_dir}/usr/lib/systemd/system"

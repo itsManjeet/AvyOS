@@ -1,0 +1,23 @@
+[package]
+name = "unrar"
+version = "7.2.6"
+about = "The RAR uncompression program"
+
+[sources]
+"unrarsrc-7.2.6.tar.gz" = { uri = "https://www.rarlab.com/rar/unrarsrc-7.2.6.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -e '/CXXFLAGS=/d' -e '/LDFLAGS=/d' -i unrar/makefile
+
+cp -a unrar libunrar
+make -C libunrar lib
+make -C unrar -j1
+install -Dm755 unrar/unrar -t {install_dir}/usr/bin/
+install -Dm755 libunrar/libunrar.so  -t {install_dir}/usr/lib/
+install -Dm644 libunrar/dll.hpp -t {install_dir}/usr/include/unrar/
+'''

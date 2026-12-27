@@ -1,0 +1,16 @@
+[package]
+name = "odbc"
+version = "2.3.12"
+about = "ODBC is an open specification for providing application developers with a predictable API with which to access data sources"
+
+[sources]
+"unixODBC-2.3.12.tar.gz" = { uri = "https://github.com/lurcher/unixODBC/releases/download/2.3.12/unixODBC-2.3.12.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc/unixODBC"]
+install = '''
+find doc -name "Makefile*" -delete
+'''

@@ -1,0 +1,31 @@
+[package]
+name = "grilo-plugins"
+version = "0.3.18"
+about = "A collection of plugins for the Grilo framework"
+
+[sources]
+"grilo-plugins-grilo-plugins-0.3.18.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/grilo-plugins/-/archive/grilo-plugins-0.3.18/grilo-plugins-grilo-plugins-0.3.18.tar.gz" }
+
+[dependencies]
+chromaprint = "*"
+gmime = "*"
+gom = "*"
+grilo = "*"
+gstreamer = "*"
+libdmapsharing = "*"
+libgdata = "*"
+libmediaart = "*"
+lua = "*"
+tracker = "*"
+tracker-miners = "*"
+
+[build-dependencies]
+python-gobject = "*"
+
+[host-dependencies]
+gperf = "*"
+meson = "*"
+itstool = "*"
+
+[build-configuration]
+configure = ["-Denable-tracker=no"]

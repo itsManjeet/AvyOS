@@ -1,0 +1,21 @@
+[package]
+name = "i3"
+version = "4.25.1"
+about = "Improved dynamic tiling window manager"
+
+[sources]
+"i3-4.25.1.tar.xz" = { uri = "https://i3wm.org/downloads/i3-4.25.1.tar.xz" }
+
+[dependencies]
+libev = "*"
+pango = "*"
+libxkbcommon = "*"
+startup-notification = "*"
+xcb-util-cursor = "*"
+xcb-util-keysyms = "*"
+xcb-util-wm = "*"
+xcb-util-xrm = "*"
+yajl = "*"
+
+[host-dependencies]
+meson = "*"

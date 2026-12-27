@@ -1,0 +1,21 @@
+[package]
+name = "foot"
+version = "1.26.1"
+about = "Fast, lightweight and minimalistic wayland terminal emulator"
+
+[dependencies]
+fcft = "*"
+fontconfig = "*"
+libxkbcommon = "*"
+pixman = "*"
+wayland = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+llvm = "*"
+meson = "*"
+
+[build-configuration]
+configure = ["-Dtests=false"]

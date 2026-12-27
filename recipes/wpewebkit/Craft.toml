@@ -1,0 +1,47 @@
+[package]
+name = "wpewebkit"
+version = "2.52.3"
+about = "Embeddable web content engine"
+
+[sources]
+"wpewebkit-2.52.3.tar.xz" = { uri = "https://wpewebkit.org/releases/wpewebkit-2.52.3.tar.xz" }
+
+[dependencies]
+at-spi2-core = "*"
+bubblewrap = "*"
+fontconfig = "*"
+freetype = "*"
+glib = "*"
+harfbuzz = "*"
+icu = "*"
+wpebackend-fdo = "*"
+libavif = "*"
+libdrm = "*"
+libepoxy = "*"
+libgcrypt = "*"
+libjpeg-turbo = "*"
+libjxl = "*"
+libpng = "*"
+libseccomp = "*"
+libsoup3 = "*"
+libwebp = "*"
+flite = "*"
+woff2 = "*"
+libwpe = "*"
+libxkbcommon = "*"
+libxml2 = "*"
+libxslt = "*"
+gstreamer = "*"
+mesa = "*"
+xdg-dbus-proxy = "*"
+zlib = "*"
+unidef = "*"
+
+[build-dependencies]
+ruby = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-DPORT=WPE", "-DCMAKE_SKIP_RPATH=ON", "-DUSE_LIBBACKTRACE=OFF", "-DUSE_JPEGXL=ON", "-DUSE_LIBHYPHEN=OFF", "-DUSE_SYSTEM_SYSPROF_CAPTURE=NO", "-DENABLE_DOCUMENTATION=OFF", "-DENABLE_MINIBROWSER=OFF", "-DENABLE_SPEECH_SYNTHESIS=ON", "-DENABLE_INTROSPECTION=ON"]

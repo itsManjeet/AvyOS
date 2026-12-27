@@ -1,0 +1,17 @@
+[package]
+name = "qbe"
+version = "1.2"
+about = "Small embeddable C compiler backend"
+
+[sources]
+"qbe-f1b21d145ba03c6052b4b722dc457f8e944e6fca.tar.gz" = { uri = "https://c9x.me/git/qbe.git/snapshot/qbe-f1b21d145ba03c6052b4b722dc457f8e944e6fca.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+make DESTDIR={install_dir} PREFIX=/usr install
+'''

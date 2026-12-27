@@ -1,0 +1,54 @@
+[package]
+name = "systemd"
+version = "260.1"
+release = "2"
+about = "Package contains programs for controlling the startup, running, and shutdown of the system"
+
+[sources]
+"systemd-260.1.tar.gz" = { uri = "https://github.com/systemd/systemd/archive/v260.1/systemd-260.1.tar.gz" }
+
+[dependencies]
+acl = "*"
+bash = "*"
+coreutils = "*"
+util-linux = "*"
+openssl = "*"
+iptables = "*"
+kmod = "*"
+diffutils = "*"
+grep = "*"
+libgcrypt = "*"
+python-jinja2 = "*"
+libcap = "*"
+sed = "*"
+gawk = "*"
+lz4 = "*"
+libseccomp = "*"
+libelf = "*"
+cryptsetup = "*"
+gnu-efi = "*"
+
+[build-dependencies]
+gcc = "*"
+expat = "*"
+libxslt = "*"
+docbook-xsl = "*"
+dbus-nosystemd = "*"
+python-pefile = "*"
+python-pyelftools = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Ddefault-dnssec=no", "-Dfirstboot=false", "-Dinstall-tests=false", "-Drpmmacrosdir=no", "-Dmode=release", "-Defi=true", "-Dbootloader=enabled", "-Dukify=enabled", "-Dsysupdate=enabled", "-Dnologin-path=/usr/bin/nologin", "-Ddebug-shell=/usr/bin/sh", "-Ddefault-user-shell=/usr/bin/sh", "-Ddev-kvm-mode=0660", "-Dfallback-hostname=avyos", "-Ddocdir=/usr/share/doc/system-260.1", "-Dsbat-distro=avyos", "-Dsbat-distro-summary=avyos GNU/Linux", "-Dsbat-distro-pkgname=systemd", "-Dsbat-distro-version=260.1", "-Dsbat-distro-url=https://avyos.dev/"]
+install = '''
+rm -f {install_dir}/usr/lib/sysusers.d/*.conf
+for f in etc home legacy tmp var x11  ; do
+  rm {install_dir}/usr/lib/tmpfiles.d/$f.conf
+done
+'''
+# pre-script: sed -i -e 's/GROUP="render"/GROUP="video"/' \
+# pre-script:      -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
+env = { LANG = "en_IN.utf-8", PKG_CONFIG_PATH = "\"/usr/lib/pkgconfig\"" }

@@ -1,0 +1,14 @@
+[package]
+name = "fmt"
+version = "12.1.0"
+about = "Open-source formatting library for C++"
+
+[dependencies]
+libgcc = "*"
+
+[build-dependencies]
+python-pip = "*"
+
+[host-dependencies]
+cmake = "*"
+ninja = "*"

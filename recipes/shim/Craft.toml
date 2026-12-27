@@ -1,0 +1,25 @@
+[package]
+name = "shim"
+version = "16.1"
+release = "2"
+about = "EFI preloader"
+
+[sources]
+"shim-16.1.tar.bz2" = { uri = "https://github.com/rhboot/shim/releases/download/16.1/shim-16.1.tar.bz2" }
+
+[dependencies]
+efivar = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -e 's/-Werror\b//g' -i Makefile Make.defaults
+
+# Binutils 2.46 fix
+sed -i 's/--target efi-app-\$(ARCH)/--output-target efi-app-\$(ARCH)/' Make.defaults
+
+openssl x509 -inform PEM -outform DER -in "/external/sign-keys/VENDOR.crt" -out "avyos.cer"
+
+make -j{jobs}
+make install-as-data -j{jobs} DESTDIR={install_dir}
+'''

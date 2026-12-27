@@ -1,0 +1,21 @@
+[package]
+name = "bsdiff"
+version = "4.3"
+about = "bsdiff and bspatch are tools for building and applying patches to binary files"
+
+[sources]
+"bsdiff-4.3.tar.gz" = { uri = "https://distfiles.macports.org/bsdiff/bsdiff-4.3.tar.gz" }
+"bspatch.patch" = { uri = "https://security.freebsd.org/patches/SA-16:25/bspatch.patch" }
+
+[dependencies]
+bzip2 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# patch -p0 < /external/bsdiff/Makefile.patch
+# patch -p3 < ../bspatch.patch
+
+make
+make PREFIX={install_dir}/usr install
+'''

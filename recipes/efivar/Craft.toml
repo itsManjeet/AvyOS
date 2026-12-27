@@ -1,0 +1,22 @@
+[package]
+name = "efivar"
+version = "39"
+about = "Package provides tools and libraries to manipulate EFI variables"
+
+[dependencies]
+mandoc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# disable -Werror
+make ERRORS='' all
+
+make install DESTDIR={install_dir} \
+  libdir=/usr/lib \
+  bindir=/usr/bin \
+  mandir=/usr/share/man \
+  includedir=/usr/include -j1 V=1
+
+install -v -D -m 0644 README.md TODO -t {install_dir}/usr/share/doc/efivar
+'''

@@ -1,0 +1,42 @@
+[package]
+name = "openvpn"
+version = "2.7.4"
+about = "An easy-to-use, robust and highly configurable VPN (Virtual Private Network)"
+
+[sources]
+"openvpn-2.7.4.tar.gz" = { uri = "https://github.com/OpenVPN/openvpn/releases/download/v2.7.4/openvpn-2.7.4.tar.gz" }
+
+[dependencies]
+lz4 = "*"
+lzo = "*"
+openssl = "*"
+libnl = "*"
+libcap-ng = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-plugins", "--enable-systemd", "--enable-x509-alt-username"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/openvpn.conf << "EOF"
+u openvpn - "OpenVPN"
+EOF
+
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/tmpfiles.d/openvpn.conf << "EOF"
+d /etc/openvpn/client 0750 openvpn network -
+d /etc/openvpn/server 0750 openvpn network -
+d /run/openvpn-client 0750 openvpn network -
+d /run/openvpn-server 0750 openvpn network -
+EOF
+
+for FILE in $(find contrib -type f); do
+  case "$(file --brief --mime-type --no-sandbox "${FILE}")" in
+    "text/x-shellscript")
+      install -D -m0755 ${FILE} "{install_dir}/usr/share/openvpn/${FILE}" ;;
+    *)
+      install -D -m0644 ${FILE} "{install_dir}/usr/share/openvpn/${FILE}" ;;
+  esac
+done
+'''
+# pre-script: sed -i '/^CONFIGURE_DEFINES=/s/set/env/g' configure.ac
+# pre-script: 
+# pre-script: autoreconf --force --install

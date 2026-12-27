@@ -1,0 +1,16 @@
+[package]
+name = "upower"
+version = "1.91.2"
+about = "Package provides an interface to enumerating power devices, listening to device events and querying history and statistics"
+
+[sources]
+"upower-v1.91.2.tar.gz" = { uri = "https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.2/upower-v1.91.2.tar.gz" }
+
+[dependencies]
+libgudev = "*"
+libusb = "*"
+polkit = "*"
+gobject-introspection = "*"
+
+[build-dependencies]
+python-packaging = "*"

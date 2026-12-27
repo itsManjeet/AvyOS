@@ -1,0 +1,19 @@
+[package]
+name = "osinfo-db-tools"
+version = "1.12.0"
+about = "Tools for managing the osinfo database"
+
+[sources]
+"osinfo-db-tools-1.12.0.tar.xz" = { uri = "https://releases.pagure.org/libosinfo/osinfo-db-tools-1.12.0.tar.xz" }
+
+[dependencies]
+json-glib = "*"
+libarchive = "*"
+libsoup3 = "*"
+libxslt = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+# pre-script: sed -i "94i '-Wno-incompatible-pointer-types'", meson.build

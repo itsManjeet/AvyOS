@@ -1,0 +1,18 @@
+[package]
+name = "libsndfile"
+version = "1.2.2"
+about = "A library of C routines for reading and writing files containing sampled audio data"
+
+[sources]
+"libsndfile-1.2.2.tar.xz" = { uri = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz" }
+
+[dependencies]
+flac = "*"
+opus = "*"
+libvorbis = "*"
+alsa-lib = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static"]
+# pre-script: sed -i '/typedef enum/,/bool ;/d' src/ALAC/alac_{en,de}coder.c

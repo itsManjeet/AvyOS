@@ -1,0 +1,32 @@
+[package]
+name = "plasma-desktop"
+version = "6.0.5"
+about = "Plasma plasma-desktop"
+
+[sources]
+"plasma-desktop-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/plasma-desktop-6.0.5.tar.xz" }
+
+[dependencies]
+baloo = "*"
+gawk = "*"
+kdelibs4support = "*"
+kmenuedit = "*"
+ibus = "*"
+polkit-kde-agent-1 = "*"
+xdg-user-dirs = "*"
+kscreen = "*"
+plasma-nm = "*"
+powerdevil = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdesignerplugin = "*"
+kdoctools = "*"
+kinit = "*"
+xserver = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,12 @@
+[package]
+name = "rdfind"
+version = "1.8.0"
+about = "Redundant data find - a program that finds duplicate files."
+
+[sources]
+"rdfind-1.8.0.tar.gz" = { uri = "https://github.com/pauldreik/rdfind/releases/download/releases%2F1.8.0/rdfind-1.8.0.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+nettle = "*"

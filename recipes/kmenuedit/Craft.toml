@@ -1,0 +1,18 @@
+[package]
+name = "kmenuedit"
+version = "6.6.4"
+about = "Plasma kmenuedit"
+
+[sources]
+"kmenuedit-6.6.4.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.6.4/kmenuedit-6.6.4.tar.xz" }
+
+[dependencies]
+hicolor-icon-theme = "*"
+kio = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

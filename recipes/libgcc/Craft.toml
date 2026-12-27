@@ -1,0 +1,35 @@
+[package]
+name = "libgcc"
+version = "15.2.0"
+release = "2"
+about = "gcc runtime libraries"
+
+[sources]
+"gcc-15.2.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/gcc/gcc-15.2.0/gcc-15.2.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+libmpc = "*"
+libmpfr = "*"
+libgmp = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/lib/gcc/x86_64-linux-gnu/15.2.0/plugin/
+mkdir -p {install_dir}/usr/lib/bfd-plugins/
+
+for lib in itm atomic gomp ubsan \
+          asan lsan hwasan tsan \
+          quadmath gcc_s stdc++ \
+          cc1 ; do
+  cp -avp %{include-root}//usr/lib/lib${lib}.so* {install_dir}/usr/lib
+done
+
+for plug in cp1 cc1 ; do
+  cp -vap %{include-root}//usr/lib/gcc/x86_64-linux-gnu/15.2.0/plugin/lib${plug}plugin.so* {install_dir}/usr/lib/gcc/x86_64-linux-gnu/15.2.0/plugin/
+done
+
+cp %{include-root}//usr/lib/gcc/x86_64-linux-gnu/15.2.0/liblto_plugin.so {install_dir}/usr/lib/gcc/x86_64-linux-gnu/15.2.0/
+ln -sv ../../lib/gcc/x86_64-pc-linux-gnu/15.2.0/liblto_plugin.so {install_dir}/usr/lib/bfd-plugins/liblto_plugin.so
+'''

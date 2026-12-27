@@ -1,0 +1,22 @@
+[package]
+name = "coreutils"
+version = "9.11"
+about = "Utilities for showing and setting the basic system characteristics"
+
+[sources]
+"coreutils-9.11.tar.xz" = { uri = "https://ftp.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz" }
+
+[dependencies]
+libc = "*"
+acl = "*"
+libgmp = "*"
+libcap = "*"
+openssl = "*"
+gettext = "*"
+
+[host-dependencies]
+automake = "*"
+
+[build-configuration]
+configure = ["--with-openssl"]
+env = { FORCE_UNSAFE_CONFIGURE = "1" }

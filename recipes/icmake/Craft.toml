@@ -1,0 +1,28 @@
+[package]
+name = "icmake"
+version = "13.05.01"
+about = "A program maintenance (make) utility using a C like grammar"
+
+[sources]
+"icmake-13.05.01.tar.gz" = { uri = "https://gitlab.com/fbb-git/icmake/-/archive/13.05.01/icmake-13.05.01.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cd icmake
+
+sed -i 's|usr/libexec/icmake|usr/lib/icmake|' INSTALL.im
+sed -i 's|tmp${LIBDIR}|tmp/usr/libexec/icmake|' install
+
+
+CXXFLAGS="${CXXFLAGS/ -Wp,-D_GLIBCXX_ASSERTIONS/} -std=c++26"
+
+./prepare /
+./buildlib /
+
+ICMAKE_CPPSTD="-std=c++26" ./build all
+./install all {install_dir}
+'''

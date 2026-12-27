@@ -1,0 +1,15 @@
+[package]
+name = "python-pluggy"
+version = "1.6.0"
+about = "Package to extend or modify the behaviour of a host program by installing a plugin for that program"
+
+[sources]
+"pluggy-1.6.0.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pluggy/pluggy-1.6.0.tar.gz" }
+
+[dependencies]
+python = "*"
+python-setuptools-scm = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"

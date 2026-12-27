@@ -1,0 +1,15 @@
+[package]
+name = "e2fsprogs"
+version = "1.47.4"
+about = "Utilities for handling the ext2, ext3 and ext4 file system"
+
+[sources]
+"e2fsprogs-1.47.4.tar.xz" = { uri = "https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz" }
+
+[dependencies]
+bash = "*"
+util-linux = "*"
+systemd = "*"
+
+[build-configuration]
+configure = ["--enable-elf-shlibs", "--disable-libblkid", "--disable-libuuid", "--disable-uuidd", "--disable-fsck"]

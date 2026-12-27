@@ -1,0 +1,13 @@
+[package]
+name = "python-markupsafe"
+version = "2.1.5"
+about = "Python module that implements a XML/HTML/XHTML Markup safe string"
+
+[sources]
+"MarkupSafe-2.1.5.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/M/MarkupSafe/MarkupSafe-2.1.5.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

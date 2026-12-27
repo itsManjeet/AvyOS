@@ -1,0 +1,14 @@
+[package]
+name = "selftest"
+version = "0.0.1"
+release = "0"
+about = "avyos self test utility"
+
+[dependencies]
+findutils = "*"
+grep = "*"
+gawk = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -vDm0755 /external/selftest.sh {install_dir}/usr/bin/selftest"

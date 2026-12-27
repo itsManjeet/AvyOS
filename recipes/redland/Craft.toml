@@ -1,0 +1,13 @@
+[package]
+name = "redland"
+version = "1.0.17"
+about = "Resource Description Framework"
+
+[sources]
+"redland-1.0.17.tar.gz" = { uri = "https://download.librdf.org/source/redland-1.0.17.tar.gz" }
+
+[dependencies]
+rasqal = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

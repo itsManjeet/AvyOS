@@ -1,0 +1,25 @@
+[package]
+name = "xdg-desktop-portal-wlr"
+version = "0.8.2"
+about = "A backend implementation of xdg-desktop-portal using wlroots"
+
+[dependencies]
+inih = "*"
+pipewire = "*"
+xdg-desktop-portal = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/share/xdg-desktop-portal/wlr-portals.conf << "EOF"
+[preferred]
+default=wlr
+EOF
+'''

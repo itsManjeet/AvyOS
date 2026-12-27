@@ -1,0 +1,24 @@
+[package]
+name = "python"
+version = "3.14.4"
+about = "Python development environment"
+
+[sources]
+"Python-3.14.4.tar.xz" = { uri = "https://www.python.org/ftp/python/3.14.4/Python-3.14.4.tar.xz" }
+
+[dependencies]
+bzip2 = "*"
+expat = "*"
+gdbm = "*"
+libffi = "*"
+openssl = "*"
+sqlite = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--with-computed-gotos", "--with-system-expat", "--with-lto", "--with-tzpath=/usr/share/zoneinfo", "--enable-ipv6", "--enable-shared", "--enable-optimizations", "--enable-loadable-sqlite-extensions", "--without-ensurepip"]
+install = '''
+ln -sv python3 {install_dir}/usr/bin/python
+ln -sv python3 {install_dir}/usr/bin/py
+'''
+env = { CFLAGS = "-mtune=generic -O3 -pipe -march=x86-64 -fno-semantic-interposition -fstack-protector-strong -D_FORTIFY_SOURCE=2 --param=ssp-buffer-size=4", LDFLAGS = "-Wl,-O1,--sort-common,--as-needed,-z,relro,--hash-style=gnu -fno-semantic-interposition" }

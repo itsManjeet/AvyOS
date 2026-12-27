@@ -1,0 +1,11 @@
+[package]
+name = "rust-bindgen"
+version = "0.72.1"
+release = "3"
+about = "Used to generate C/c++ bindings for Rust code"
+
+[dependencies]
+rustc = "*"
+
+[build-configuration]
+install = "install -v -D -m 0755 target/release/bindgen -t {install_dir}/usr/bin"

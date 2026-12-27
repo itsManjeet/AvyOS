@@ -1,0 +1,38 @@
+[package]
+name = "gnome-shell"
+version = "50.1"
+about = "Core user interface for GNOME Desktop Environment"
+
+[sources]
+"gnome-shell-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-shell/50.1/gnome-shell-50.1.tar.xz" }
+
+[dependencies]
+networkmanager = "*"
+accountsservice = "*"
+dconf = "*"
+evolution-data-server = "*"
+startup-notification = "*"
+upower = "*"
+gdm = "*"
+gnome-bluetooth = "*"
+gnome-desktop = "*"
+gnome-settings-daemon = "*"
+mutter = "*"
+adwaita-icon-theme = "*"
+gcr-4 = "*"
+gjs = "*"
+glib = "*"
+gobject-introspection = "*"
+gstreamer = "*"
+gtk4 = "*"
+libsoup = "*"
+gnome-autoar = "*"
+libgnomekbd = "*"
+libgweather = "*"
+geoclue = "*"
+
+[build-dependencies]
+sassc = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dextensions_app=false", "-Dextensions-tool:bash_completion=disabled", "-Dtests=false"]

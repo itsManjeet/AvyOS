@@ -1,0 +1,22 @@
+[package]
+name = "gtkgreet"
+version = "0.8"
+about = "GTK based greeter for greetd"
+
+[sources]
+"greetd-gtkgreet-fix-build.patch" = { path = "greetd-gtkgreet-fix-build.patch", patch = true, strip = 1 }
+
+[dependencies]
+gtk-layer-shell = "*"
+gtk3 = "*"
+json-c = "*"
+
+[build-dependencies]
+scdoc = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-Dlayershell=enabled"]

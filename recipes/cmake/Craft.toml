@@ -1,0 +1,28 @@
+[package]
+name = "cmake"
+version = "4.3.2"
+about = "Modern toolset used for generating Makefiles"
+
+[sources]
+"cmake-4.3.2.tar.gz" = { uri = "https://cmake.org/files/v4.3/cmake-4.3.2.tar.gz" }
+
+[dependencies]
+libuv = "*"
+curl = "*"
+lz4 = "*"
+libarchive = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i '/"lib64"/s/64//' Modules/GNUInstallDirs.cmake
+
+./configure --prefix=/usr  \
+--system-libs       \
+--no-system-jsoncpp   \
+--no-system-librhash  \
+--no-system-cppdap \
+--docdir=/share/doc/cmake
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+'''

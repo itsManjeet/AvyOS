@@ -1,0 +1,22 @@
+[package]
+name = "blueman"
+version = "2.4.6"
+about = "GTK+ Bluetooth Manager"
+
+[sources]
+"blueman-2.4.6.tar.xz" = { uri = "https://github.com/blueman-project/blueman/releases/download/2.4.6/blueman-2.4.6.tar.xz" }
+
+[dependencies]
+bluez = "*"
+gtk3 = "*"
+python-cairo = "*"
+python-gobject = "*"
+intltool = "*"
+iproute2 = "*"
+
+[build-dependencies]
+python-cython = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--libexecdir=/usr/lib/blueman", "--disable-schemas-compile", "--with-dhcp-config=/etc/dhcpd.conf"]

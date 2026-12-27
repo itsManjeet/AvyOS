@@ -1,0 +1,16 @@
+[package]
+name = "perl-unicode-linebreak"
+version = "2019.001"
+about = "UAX"
+
+[sources]
+"Unicode-LineBreak-2019.001.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/N/NE/NEZUMI/Unicode-LineBreak-2019.001.tar.gz" }
+
+[dependencies]
+libthai = "*"
+perl = "*"
+perl-mime-charset = "*"
+
+[build-configuration]
+# pre-script: cp -av ../LineBreakTest-8.0.0.txt test-data/LineBreakTest.txt
+# pre-script: cp -av ../GraphemeBreakTest-8.0.0.txt test-data/GraphemeBreakTest.txt

@@ -1,0 +1,54 @@
+[package]
+name = "compiler_rt"
+version = "21.1.8"
+about = "LLVM compiler-rt builtins"
+
+[sources]
+"compiler-rt-21.1.8.src.tar.xz" = { uri = "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/compiler-rt-21.1.8.src.tar.xz" }
+"cmake-21.1.8.src.tar.xz" = { uri = "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/cmake-21.1.8.src.tar.xz", dest = "cmake-src" }
+"third-party-21.1.8.src.tar.xz" = { uri = "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/third-party-21.1.8.src.tar.xz", dest = "third-party" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = [
+    "-S",
+    "{src_dir}/lib/builtins",
+    "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH",
+    "-DLLVM_DIR=/usr/lib/llvm-21/lib/cmake/llvm",
+    "-DLLVM_CMAKE_DIR=/usr/lib/llvm-21/lib/cmake/llvm",
+    "-DLLVM_CONFIG_PATH=/usr/bin/llvm-config",
+    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY",
+    "-DCMAKE_C_FLAGS=-ffreestanding -fno-builtin",
+    "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON",
+    "-DCOMPILER_RT_BAREMETAL_BUILD=ON",
+    "-DCOMPILER_RT_OS_DIR=linux",
+    "-DCOMPILER_RT_INSTALL_PATH=/usr",
+    "-DLLVM_COMMON_CMAKE_UTILS={src_dir}/../../cmake-src/cmake-21.1.8.src",
+    "-DCMAKE_MODULE_PATH={src_dir}/../../cmake-src/cmake-21.1.8.src/Modules",
+    "-DCMAKE_CXX_FLAGS=-I{src_dir}/../../third-party/third-party-21.1.8.src/siphash/include",
+]
+
+install = """
+set -e
+BUILTINS="$(find "{install_dir}" -name 'libclang_rt.builtins*.a' | head -n 1)"
+CRTBEGIN="$(find "{install_dir}" -name 'clang_rt.crtbegin*.o' | head -n 1)"
+CRTEND="$(find "{install_dir}" -name 'clang_rt.crtend*.o' | head -n 1)"
+if [ -z "$BUILTINS" ]; then
+  echo "failed to locate built libclang_rt.builtins*.a in {install_dir}" >&2
+  exit 1
+fi
+mkdir -p "{install_dir}/usr/lib"
+ln -sf "$BUILTINS" "{install_dir}/usr/lib/libcompiler_rt.a"
+ln -sf "$BUILTINS" "{install_dir}/usr/lib/libgcc.a"
+ln -sf "$BUILTINS" "{install_dir}/usr/lib/libgcc_s.a"
+llvm-ar rcs "{install_dir}/usr/lib/libgcc_eh.a"
+[ -n "$CRTBEGIN" ] && ln -sf "$CRTBEGIN" "{install_dir}/usr/lib/crtbegin.o" && ln -sf "$CRTBEGIN" "{install_dir}/usr/lib/crtbeginT.o" && ln -sf "$CRTBEGIN" "{install_dir}/usr/lib/crtbeginS.o"
+[ -n "$CRTEND" ]   && ln -sf "$CRTEND"   "{install_dir}/usr/lib/crtend.o"   && ln -sf "$CRTEND"   "{install_dir}/usr/lib/crtendS.o"
+"""

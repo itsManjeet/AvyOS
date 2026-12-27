@@ -1,0 +1,20 @@
+[package]
+name = "fakeroot"
+version = "1.37.2"
+about = "Tool for simulating superuser privileges"
+
+[sources]
+"fakeroot_1.37.2.orig.tar.gz" = { uri = "https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_1.37.2.orig.tar.gz" }
+
+[dependencies]
+filesystem = "*"
+libc = "*"
+sed = "*"
+util-linux = "*"
+
+[build-dependencies]
+po4a = "*"
+systemd = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--with-ipc=sysv"]

@@ -1,0 +1,15 @@
+[package]
+name = "tela-icon-theme"
+version = "2025-02-10"
+about = "A flat colorful design icon theme"
+
+[dependencies]
+gtk3 = "*"
+hicolor-icon-theme = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/icons
+./install.sh -a -d {install_dir}/usr/share/icons
+'''

@@ -1,0 +1,19 @@
+[package]
+name = "ruby"
+version = "4.0.3"
+about = "Ruby development environment"
+
+[sources]
+"ruby-4.0.3.tar.xz" = { uri = "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.3.tar.xz" }
+
+[dependencies]
+libc = "*"
+gdbm = "*"
+libgmp = "*"
+libffi = "*"
+libyaml = "*"
+openssl = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--enable-shared", "--docdir=/usr/share/doc/ruby"]

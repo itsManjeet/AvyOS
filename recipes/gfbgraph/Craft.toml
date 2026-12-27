@@ -1,0 +1,22 @@
+[package]
+name = "gfbgraph"
+version = "0.2.5"
+about = "GLib/GObject wrapper for the Facebook Graph API"
+
+[sources]
+"libgfbgraph-v_0_2_5.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libgfbgraph/-/archive/v_0_2_5/libgfbgraph-v_0_2_5.tar.gz" }
+
+[dependencies]
+gnome-online-accounts = "*"
+
+[build-dependencies]
+json-glib = "*"
+rest = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-introspection", "--enable-gtk-doc"]
+env = { NOCONFIGURE = "1" }

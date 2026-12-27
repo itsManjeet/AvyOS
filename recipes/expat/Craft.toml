@@ -1,0 +1,27 @@
+[package]
+name = "expat"
+version = "2.7.1"
+about = "Stream-oriented XML parser library"
+
+[sources]
+"expat-2.7.1.tar.xz" = { uri = "https://github.com/libexpat/libexpat/releases/download/R_2_7_1/expat-2.7.1.tar.xz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[features]
+static = { default = "ON", option = "-DBUILD_SHARED_LIBS=OFF" }
+
+[build-configuration]
+inherit = "cmake"
+configure = [
+    "-DEXPAT_BUILD_EXAMPLES=OFF",
+    "-DEXPAT_BUILD_TESTS=OFF",
+    "-DEXPAT_BUILD_TOOLS=OFF",
+    "-DEXPAT_BUILD_DOCS=OFF",
+]

@@ -1,0 +1,14 @@
+[package]
+name = "gtksourceview4"
+version = "4.8.4"
+about = "Libraries used for extending the GTK+ text functions to include syntax highlighting"
+
+[sources]
+"gtksourceview-4.8.4.tar.xz" = { uri = "https://download.gnome.org/sources/gtksourceview/4.8/gtksourceview-4.8.4.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+libxml2 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

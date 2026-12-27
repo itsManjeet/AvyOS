@@ -1,0 +1,21 @@
+[package]
+name = "plasma-integration"
+version = "6.0.5"
+about = "Plasma plasma-integration"
+
+[sources]
+"plasma-integration-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/plasma-integration-6.0.5.tar.xz" }
+
+[dependencies]
+kio = "*"
+kwayland = "*"
+libxcursor = "*"
+noto = "*"
+perl = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+breeze = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

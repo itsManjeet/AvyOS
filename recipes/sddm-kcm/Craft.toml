@@ -1,0 +1,19 @@
+[package]
+name = "sddm-kcm"
+version = "6.0.5"
+about = "Plasma sddm-kcm"
+
+[sources]
+"sddm-kcm-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/sddm-kcm-6.0.5.tar.xz" }
+
+[dependencies]
+knewstuff = "*"
+kdeclarative = "*"
+kcmutils = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

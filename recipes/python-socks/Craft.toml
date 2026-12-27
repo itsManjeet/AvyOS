@@ -1,0 +1,9 @@
+[package]
+name = "python-socks"
+version = "1.7.0"
+release = "0"
+about = "SOCKS4, SOCKS5 or HTTP proxy (Anorov fork PySocks replaces socksipy)"
+
+[dependencies]
+python = "*"
+python-setuptools = "*"

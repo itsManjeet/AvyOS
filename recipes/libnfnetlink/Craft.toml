@@ -1,0 +1,10 @@
+[package]
+name = "libnfnetlink"
+version = "1.0.2"
+about = "low-level library for netfilter related kernel/userspace communication"
+
+[sources]
+"libnfnetlink-1.0.2.tar.bz2" = { uri = "https://www.netfilter.org/projects/libnfnetlink/assets/libnfnetlink-1.0.2.tar.bz2" }
+
+[dependencies]
+libc = "*"

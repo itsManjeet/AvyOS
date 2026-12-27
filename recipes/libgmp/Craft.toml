@@ -1,0 +1,16 @@
+[package]
+name = "libgmp"
+version = "6.3.0"
+release = "1"
+about = "Library for arbitrary precision arithmetic."
+
+[sources]
+"gmp-6.3.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz" }
+"0001-libgmp-workspace.patch" = { path = "0001-libgmp-workspace.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--enable-cxx", "--disable-static"]
+# pre-script: autoreconf -i

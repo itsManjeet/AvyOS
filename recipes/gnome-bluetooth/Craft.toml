@@ -1,0 +1,26 @@
+[package]
+name = "gnome-bluetooth"
+version = "47.2"
+about = "Tools for managing and manipulating Bluetooth devices using the GNOME Desktop"
+
+[sources]
+"gnome-bluetooth-47.2.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-bluetooth/47.2/gnome-bluetooth-47.2.tar.xz" }
+
+[dependencies]
+gtk4 = "*"
+libcanberra = "*"
+libadwaita = "*"
+libnotify = "*"
+bluez = "*"
+systemd = "*"
+gsound = "*"
+libyaml = "*"
+upower = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+itstool = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

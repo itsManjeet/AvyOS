@@ -1,0 +1,16 @@
+[package]
+name = "cpio"
+version = "2.15"
+about = "A tool to copy files into or out of a cpio or tar archive"
+
+[sources]
+"cpio-2.15.tar.gz" = { uri = "https://ftp.gnu.org/gnu/cpio/cpio-2.15.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: sed -e "/^extern int (\*xstat)/s/()/(const char * restrict,  struct stat * restrict)/" \
+# pre-script:     -i src/extern.h
+# pre-script: sed -e "/^int (\*xstat)/s/()/(const char * restrict,  struct stat * restrict)/" \
+# pre-script:     -i src/global.c

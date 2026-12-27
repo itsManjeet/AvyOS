@@ -1,0 +1,11 @@
+[package]
+name = "atkmm2.28"
+version = "2.28.4"
+about = "C++ interface for the ATK accessibility toolkit library"
+
+[sources]
+"atkmm-2.28.4.tar.xz" = { uri = "https://download.gnome.org/sources/atkmm/2.28/atkmm-2.28.4.tar.xz" }
+
+[dependencies]
+at-spi2-core = "*"
+"glibmm2.66" = "*"

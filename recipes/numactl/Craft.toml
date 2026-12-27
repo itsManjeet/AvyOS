@@ -1,0 +1,10 @@
+[package]
+name = "numactl"
+version = "2.0.19"
+about = "Simple NUMA policy support"
+
+[sources]
+"numactl-2.0.19.tar.gz" = { uri = "https://github.com/numactl/numactl/releases/download/v2.0.19/numactl-2.0.19.tar.gz" }
+
+[dependencies]
+libc = "*"

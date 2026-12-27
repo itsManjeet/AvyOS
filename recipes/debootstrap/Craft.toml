@@ -1,0 +1,24 @@
+[package]
+name = "debootstrap"
+version = "1.0.143"
+about = "Bootstrap a basic debian system"
+
+[sources]
+"debootstrap-1.0.143.tar.bz2" = { uri = "https://salsa.debian.org/installer-team/debootstrap/-/archive/1.0.143/debootstrap-1.0.143.tar.bz2" }
+
+[dependencies]
+binutils = "*"
+perl = "*"
+wget = "*"
+gnupg = "*"
+debian-archive-keyring = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's/sbin/bin/g' Makefile
+sed -i 's|export PATH|export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"|' debootstrap
+
+make install DESTDIR={install_dir}
+install -Dm644 debootstrap.8 "{install_dir}"/usr/share/man/man8/debootstrap.8
+'''

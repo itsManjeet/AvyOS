@@ -1,0 +1,11 @@
+[package]
+name = "distrobox"
+version = "1.8.2.5"
+about = "Use any Linux distribution inside your terminal"
+
+[dependencies]
+docker = "*"
+
+[build-configuration]
+inherit = "script"
+build = "./install -P {install_dir}/usr"

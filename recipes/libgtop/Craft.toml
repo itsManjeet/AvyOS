@@ -1,0 +1,15 @@
+[package]
+name = "libgtop"
+version = "2.41.3"
+about = "A library for collecting system monitoring data"
+
+[sources]
+"libgtop-2.41.3.tar.xz" = { uri = "https://download.gnome.org/sources/libgtop/2.41/libgtop-2.41.3.tar.xz" }
+
+[dependencies]
+glib = "*"
+libxau = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"

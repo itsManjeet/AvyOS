@@ -1,0 +1,18 @@
+[package]
+name = "breeze-gtk"
+version = "6.0.5"
+about = "Plasma breeze-gtk"
+
+[sources]
+"breeze-gtk-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/breeze-gtk-6.0.5.tar.xz" }
+
+[dependencies]
+breeze = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+python-cairo = "*"
+sassc = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

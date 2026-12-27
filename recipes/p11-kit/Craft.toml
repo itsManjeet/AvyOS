@@ -1,0 +1,15 @@
+[package]
+name = "p11-kit"
+version = "0.26.2"
+about = "Provides a way to load and enumerate PKCS #11 (a Cryptographic Token Interface Standard) modules"
+
+[sources]
+"p11-kit-0.26.2.tar.xz" = { uri = "https://github.com/p11-glue/p11-kit/releases/download/0.26.2/p11-kit-0.26.2.tar.xz" }
+
+[dependencies]
+libtasn1 = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Db_lto=true", "-Db_pie=true", "-Dtrust_paths=/etc/ssl/certs/ca-certificates.crt", "-Dmodule_path=/usr/lib/pkcs11"]
+install = "ln -sfv ./pkcs11/p11-kit-trust.so {install_dir}/usr/lib/libnssckbi.so"

@@ -1,0 +1,18 @@
+[package]
+name = "itstool"
+version = "2.0.7"
+about = "Extracts messages from XML files and outputs PO template files, then merges translations from MO files to create translated XML files"
+
+[sources]
+"itstool-2.0.7.tar.gz" = { uri = "https://github.com/itstool/itstool/archive/2.0.7/itstool-2.0.7.tar.gz" }
+"itstool-2.0.7-lxml-1.patch" = { path = "itstool-2.0.7-lxml-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+docbook-xml = "*"
+python-lxml = "*"
+python = "*"
+
+[build-configuration]
+inherit = "autotools"
+# pre-script: ./autogen.sh --prefix=/usr
+env = { PYTHON = "/usr/bin/python3" }

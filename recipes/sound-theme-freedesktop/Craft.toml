@@ -1,0 +1,10 @@
+[package]
+name = "sound-theme-freedesktop"
+version = "0.8"
+about = "Sound Theme Freedesktop package contains sound themes for the desktop"
+
+[sources]
+"sound-theme-freedesktop-0.8.tar.bz2" = { uri = "https://people.freedesktop.org/~mccann/dist/sound-theme-freedesktop-0.8.tar.bz2" }
+
+[dependencies]
+libc = "*"

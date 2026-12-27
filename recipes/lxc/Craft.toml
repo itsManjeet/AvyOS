@@ -1,0 +1,28 @@
+[package]
+name = "lxc"
+version = "7.0.0"
+about = "Linux containers"
+
+[sources]
+"lxc-7.0.0.tar.gz" = { uri = "https://linuxcontainers.org/downloads/lxc/lxc-7.0.0.tar.gz" }
+
+[dependencies]
+libcap = "*"
+libseccomp = "*"
+perl = "*"
+python = "*"
+rsync = "*"
+wget = "*"
+
+[build-dependencies]
+lua = "*"
+python-setuptools = "*"
+
+[build-configuration]
+configure = ["--enable-seccomp", "--enable-capabilities", "--enable-pam", "--with-pamdir=//usr/lib/security", "--disable-werror", "--with-init-script=systemd", "--with-systemdsystemunitdir=//usr/lib/systemd/system"]
+install = '''
+install -d -m755 "{install_dir}/var/lib/lxc"
+install -d -m755 "{install_dir}/usr/lib/lxc/rootfs/dev"
+#install -D -m644 /external/lxc/lxc.service "{install_dir}"//usr/lib/systemd/system/lxc@.service
+#install -D -m644 /external/lxc/lxc-auto.service "{install_dir}"//usr/lib/systemd/system/lxc-auto.service
+'''

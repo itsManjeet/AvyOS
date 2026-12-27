@@ -1,0 +1,35 @@
+[package]
+name = "nautilus"
+version = "50.1"
+about = "Package contains the GNOME file manager"
+
+[sources]
+"nautilus-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/nautilus/50.1/nautilus-50.1.tar.xz" }
+
+[dependencies]
+bubblewrap = "*"
+gexiv2 = "*"
+gnome-autoar = "*"
+gnome-desktop = "*"
+libhandy = "*"
+libnotify = "*"
+libseccomp = "*"
+tracker-miners = "*"
+xdg-user-dirs = "*"
+desktop-file-utils = "*"
+exempi = "*"
+gstreamer = "*"
+libexif = "*"
+libportal = "*"
+libadwaita = "*"
+libcloudproviders = "*"
+gd = "*"
+adwaita-icon-theme = "*"
+gvfs = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-Ddocs=false", "-Dpackagekit=false", "-Dselinux=false"]
+# pre-script: sed "/docdir =/s@\$@ / 'nautilus-50.1'@" -i meson.build

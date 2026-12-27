@@ -1,0 +1,14 @@
+[package]
+name = "sgml-common"
+version = "0.6.3"
+about = "Package for creating and maintaining centralized SGML catalogs"
+
+[sources]
+"sgml-common-0.6.3.tgz" = { uri = "https://sourceware.org/ftp/docbook-tools/new-trials/SOURCES/sgml-common-0.6.3.tgz" }
+"sgml-common-0.6.3-manpage-1.patch" = { uri = "https://www.linuxfromscratch.org/patches/blfs/svn/sgml-common-0.6.3-manpage-1.patch" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: autoreconf -f -i

@@ -1,0 +1,19 @@
+[package]
+name = "libqalculate"
+version = "5.10.0"
+about = "Multi purpose desktop calculator"
+
+[sources]
+"libqalculate-5.10.0.tar.gz" = { uri = "https://github.com/Qalculate/libqalculate/releases/download/v5.10.0/libqalculate-5.10.0.tar.gz" }
+
+[dependencies]
+curl = "*"
+libxml2 = "*"
+libmpfr = "*"
+icu = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+env = { NOCONFIGURE = "1" }

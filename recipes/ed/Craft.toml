@@ -1,0 +1,11 @@
+[package]
+name = "ed"
+version = "1.22.5"
+about = "A POSIX-compliant line-oriented text editor"
+
+[sources]
+"ed-1.22.5.tar.lz" = { uri = "https://ftp.gnu.org/gnu/ed/ed-1.22.5.tar.lz" }
+
+[dependencies]
+libc = "*"
+bash = "*"

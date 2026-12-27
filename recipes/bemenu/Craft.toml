@@ -1,0 +1,21 @@
+[package]
+name = "bemenu"
+version = "0.6.23"
+about = "Dynamic menu library and client program inspired by dmenu"
+
+[dependencies]
+pango = "*"
+wayland = "*"
+wlroots = "*"
+cairo = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make PREFIX=/usr clients wayland curses
+make PREFIX=/usr install-base install-docs install-wayland DESTDIR={install_dir}
+'''

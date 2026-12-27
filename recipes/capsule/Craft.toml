@@ -1,0 +1,34 @@
+[package]
+name = "capsule"
+version = "2.0.1"
+about = "An Easy to learn programming Language"
+
+[dependencies]
+libc = "*"
+readline = "*"
+libffi = "*"
+
+[build-dependencies]
+gcc = "*"
+
+[host-dependencies]
+git = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cmake -S /avyos -B {src_dir}     \
+    -DCMAKE_INSTALL_PREFIX=/usr          \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc  \
+    -DCMAKE_INSTALL_BINDIR=/usr/bin          \
+    -DCMAKE_INSTALL_SBINDIR=/usr/sbin        \
+    -DCMAKE_INSTALL_LIBDIR=/usr/lib          \
+    -DCMAKE_INSTALL_LIBEXECDIR=/usr/libexec  \
+    -DCMAKE_INSTALL_LOCALSTATEDIR=/var  \
+    -DCMAKE_INSTALL_DATADIR=/usr/share        \
+    -DCMAKE_BUILD_TYPE=Release                \
+    -DCMAKE_MODULE_PATH=/avyos/cmake %{configure}
+
+cmake --build {src_dir} %{compile} --target capsule
+DESTDIR={install_dir} cmake --install {src_dir} %{install} --target capsule
+'''

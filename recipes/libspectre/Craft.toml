@@ -1,0 +1,13 @@
+[package]
+name = "libspectre"
+version = "0.2.12"
+about = "Small library for rendering Postscript documents"
+
+[sources]
+"libspectre-0.2.12.tar.gz" = { uri = "https://libspectre.freedesktop.org/releases/libspectre-0.2.12.tar.gz" }
+
+[dependencies]
+ghostscript = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

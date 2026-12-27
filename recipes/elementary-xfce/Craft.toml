@@ -1,0 +1,27 @@
+[package]
+name = "elementary-xfce"
+version = "1590292"
+about = "Elementary Xfce theme"
+
+[dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/themes/elementary-xfce/xfwm4
+mkdir -p {install_dir}/usr/share/themes/elementary-xfce-dark/xfwm4
+
+cp -rv gtk-2.0 gtk-3.0 index.theme {install_dir}/usr/share/themes/elementary-xfce
+cp -rv gtk-2.0 gtk-3.0 index.theme {install_dir}/usr/share/themes/elementary-xfce-dark
+
+sed -i 's#elementary-xfce#elementary-xfce-dark#g' {install_dir}/usr/share/themes/elementary-xfce-dark/index.theme
+
+cp {install_dir}/usr/share/themes/elementary-xfce-dark/gtk-3.0/gtk{-dark,}.css
+
+cp -rv xfwm4/assets-light/* {install_dir}/usr/share/themes/elementary-xfce/xfwm4/
+cp -rv xfwm4/themerc-light {install_dir}/usr/share/themes/elementary-xfce/xfwm4/themerc
+
+cp -rv xfwm4/assets-dark/* {install_dir}/usr/share/themes/elementary-xfce-dark/xfwm4/
+cp -rv xfwm4/themerc-dark {install_dir}/usr/share/themes/elementary-xfce-dark/xfwm4/themerc
+'''

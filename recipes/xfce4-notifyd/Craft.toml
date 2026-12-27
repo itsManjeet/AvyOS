@@ -1,0 +1,40 @@
+[package]
+name = "xfce4-notifyd"
+version = "0.9.7"
+about = "Notification daemon for Xfce"
+
+[sources]
+"xfce4-notifyd-0.9.7.tar.bz2" = { uri = "https://archive.xfce.org/src/apps/xfce4-notifyd/0.9/xfce4-notifyd-0.9.7.tar.bz2" }
+
+[dependencies]
+hicolor-icon-theme = "*"
+libnotify = "*"
+libcanberra = "*"
+xfconf = "*"
+sqlite = "*"
+libxfce4ui = "*"
+libxfce4util = "*"
+
+[build-dependencies]
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"
+python = "*"
+
+[build-configuration]
+configure = ["--disable-debug"]
+install = '''
+install -vDm 0644 /dev/stdin {install_dir}/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml << "EOF"
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="log-max-size-enabled" type="bool" value="true"/>
+  <property name="notify-location" type="string" value="bottom-right"/>
+  <property name="log-level" type="uint" value="0" />
+  <property name="log-level-apps" type="uint" value="0" />
+  <property name="do-slideout" type="bool" value="true" />
+  <property name="notification-log" type="bool" value="true" />
+</channel>
+EOF
+'''

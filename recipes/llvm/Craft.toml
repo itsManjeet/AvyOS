@@ -1,0 +1,20 @@
+[package]
+name = "llvm"
+version = "22.1.5"
+about = "A collection of modular and reusable compiler and toolchain technologies"
+
+[sources]
+"llvm-project-22.1.5.src.tar.xz" = { uri = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.5/llvm-project-22.1.5.src.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DLLVM_ENABLE_FFI=ON", "-DCMAKE_BUILD_TYPE=Release", "-DLLVM_BUILD_LLVM_DYLIB=ON", "-DLLVM_LINK_LLVM_DYLIB=ON", "-DLLVM_ENABLE_RTTI=ON", "-DLLVM_TARGETS_TO_BUILD=host;AMDGPU;BPF", "-DLLVM_ENABLE_PROJECTS=clang;lld;clang-tools-extra", "-DLLVM_ENABLE_RUNTIMES=compiler-rt;libcxx;libcxxabi;libunwind", "-DLLVM_BINUTILS_INCDIR=/usr/include", "-DLLVM_INCLUDE_BENCHMARKS=OFF", "-DCLANG_DEFAULT_PIE_ON_LINUX=ON", "-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF"]
+# pre-script: grep -rl '#!.*python$' | xargs sed -i '1s/python$/python3/'
+# pre-script: sed 's/utility/tool/' -i utils/FileCheck/CMakeLists.txt
+env = { CC = "gcc", CXX = "g++" }

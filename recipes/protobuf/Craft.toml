@@ -1,0 +1,21 @@
+[package]
+name = "protobuf"
+version = "34.1"
+about = "Protocol buffers - Google's data interchange format"
+
+[sources]
+"protobuf-all-34.1.tar.gz" = { uri = "https://github.com/protocolbuffers/protobuf/releases/download/v34.1/protobuf-all-34.1.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+zlib = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[host-dependencies]
+unzip = "*"
+
+[build-configuration]
+# pre-script: autoreconf -vfi

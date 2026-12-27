@@ -1,0 +1,14 @@
+[package]
+name = "mesa-utils"
+version = "9.0.0"
+about = "Essential Mesa utilities"
+
+[sources]
+"mesa-demos-9.0.0.tar.xz" = { uri = "https://mesa.freedesktop.org/archive/demos/mesa-demos-9.0.0.tar.xz" }
+
+[dependencies]
+glew = "*"
+mesa = "*"
+
+[build-configuration]
+configure = ["-Dgles1=disabled", "-Dosmesa=disabled"]

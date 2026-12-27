@@ -1,0 +1,66 @@
+[package]
+name = "efl"
+version = "1.28.1"
+about = "Enlightenment Foundation Libraries"
+
+[sources]
+"efl-1.28.1.tar.xz" = { uri = "https://download.enlightenment.org/rel/libs/efl/efl-1.28.1.tar.xz" }
+
+[dependencies]
+curl = "*"
+dbus = "*"
+fontconfig = "*"
+freetype = "*"
+fribidi = "*"
+giflib = "*"
+glib = "*"
+gstreamer = "*"
+harfbuzz = "*"
+hicolor-icon-theme = "*"
+libglvnd = "*"
+libinput = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+pulseaudio = "*"
+libsndfile = "*"
+libtiff = "*"
+libwebp = "*"
+lua52 = "*"
+mailcap = "*"
+mesa = "*"
+openjpeg = "*"
+openssl = "*"
+shared-mime-info = "*"
+systemd = "*"
+util-linux = "*"
+zlib = "*"
+wayland = "*"
+libraw = "*"
+librsvg = "*"
+poppler = "*"
+scim = "*"
+libspectre = "*"
+liberation-fonts = "*"
+libx11 = "*"
+libxcb = "*"
+libxcomposite = "*"
+libxcursor = "*"
+libxdamage = "*"
+libxfixes = "*"
+libxi = "*"
+libxinerama = "*"
+libxkbcommon = "*"
+libxrandr = "*"
+libxrender = "*"
+libxscrnsaver = "*"
+libxtst = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-Dfb=true", "-Ddrm=true", "-Dwl=true", "-Dnetwork-backend=connman", "-Dlua-interpreter=lua", "-Dbindings=", "-Dbuild-examples=false", "-Dbuild-tests=false", "-Ddocs=false"]

@@ -1,0 +1,15 @@
+[package]
+name = "picotts"
+version = "20189d"
+about = "Text to speech voice sinthesizer from SVox, included in Android AOSP"
+
+[sources]
+"20189d.tar.gz" = { uri = "https://github.com/avyos/picotts/archive/20189d.tar.gz" }
+
+[dependencies]
+libc = "*"
+popt = "*"
+
+[build-dependencies]
+binutils = "*"
+gcc = "*"

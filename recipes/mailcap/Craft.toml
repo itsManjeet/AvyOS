@@ -1,0 +1,17 @@
+[package]
+name = "mailcap"
+version = "2.1.54"
+about = "Helper application and MIME type associations for file types"
+
+[sources]
+"mailcap-r2-2-1-54.tar.gz" = { uri = "https://pagure.io/mailcap/archive/r2-1-54/mailcap-r2-2-1-54.tar.gz" }
+
+[host-dependencies]
+make = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+make DESTDIR={install_dir} install
+'''

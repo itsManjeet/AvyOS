@@ -1,0 +1,10 @@
+[package]
+name = "xtrans"
+version = "1.6.0"
+about = "xorg library xtrans"
+
+[sources]
+"xtrans-1.6.0.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/xtrans-1.6.0.tar.xz" }
+
+[dependencies]
+libc = "*"

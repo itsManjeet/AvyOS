@@ -1,0 +1,14 @@
+[package]
+name = "libvorbis"
+version = "1.3.7"
+about = "Library for general purpose audio and music encoding format"
+
+[sources]
+"libvorbis-1.3.7.tar.xz" = { uri = "https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz" }
+
+[dependencies]
+libogg = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static"]

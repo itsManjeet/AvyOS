@@ -1,0 +1,111 @@
+[package]
+name = "lightdm"
+version = "1.32.0"
+about = "A lightweight display manager based upon GTK"
+
+[sources]
+"lightdm-1.32.0.tar.xz" = { uri = "https://github.com/CanonicalLtd/lightdm/releases/download/1.32.0/lightdm-1.32.0.tar.xz" }
+"lightdm-gtk-greeter-2.0.9.tar.gz" = { uri = "https://github.com/Xubuntu/lightdm-gtk-greeter/releases/download/lightdm-gtk-greeter-2.0.9/lightdm-gtk-greeter-2.0.9.tar.gz" }
+"01-updated-greeter-interface.patch" = { path = "01-updated-greeter-interface.patch", patch = true, strip = 1 }
+
+[dependencies]
+libgcrypt = "*"
+pam = "*"
+pcre = "*"
+gtk3 = "*"
+libxklavier = "*"
+accountsservice = "*"
+
+[build-dependencies]
+python-distutils-extra = "*"
+
+[host-dependencies]
+itstool = "*"
+
+[build-configuration]
+configure = ["--libexecdir=/usr/lib/lightdm", "--disable-static", "--disable-tests", "--with-greeter-user=lightdm", "--with-greeter-session=lightdm-gtk-greeter"]
+install = '''
+make install
+
+cd lightdm-gtk-greeter-2.0.9
+
+
+./configure --prefix=/usr \
+  --libexecdir=/usr/lib/lightdm \
+  --sbindir=/usr/bin \
+  --sysconfdir=/etc \
+  --with-libxklavier \
+  --enable-kill-on-sigterm \
+  --disable-libido \
+  --disable-libindicator \
+  --disable-static \
+  --disable-maintainer-mode
+make && make install DESTDIR={install_dir}
+
+cd ..
+
+install -v -D -m 755 tests/src/lightdm-session -t {install_dir}/usr/bin/
+sed -i "1 s/sh/bash --login/" {install_dir}/usr/bin/lightdm-session
+rm -rf {install_dir}/etc/init
+
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/lightdm.conf << "EOF"
+u lightdm - "Light Display Manager" /var/lib/lightdm
+EOF
+
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/tmpfiles.d/lightdm.conf << "EOF"
+d /run/lightdm 0711 lightdm lightdm -
+d /var/cache/lightdm 0711 root lightdm -
+d /var/lib/lightdm 1770 lightdm lightdm -
+d /var/lib/lightdm-data 1770 lightdm lightdm -
+d /var/log/lightdm 0711 root lightdm -
+EOF
+
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/systemd/system/lightdm.service << "EOF"
+[Unit]
+Description=Light Display Manager
+Documentation=man:lightdm(1)
+Conflicts=getty@tty1.service
+After=getty@tty1.service systemd-user-sessions.service plymouth-quit.service acpid.service
+
+[Service]
+ExecStart=/usr/bin/lightdm
+Restart=always
+IgnoreSIGPIPE=no
+BusName=org.freedesktop.DisplayManager
+
+[Install]
+Alias=display-manager.service
+EOF
+
+install -vDm 644 /dev/stdin {install_dir}/usr/share/polkit-1/rules.d/lightdm.rules << "EOF"
+polkit.addRule(function(action, subject) {
+    if (subject.user == "lightdm") {
+        polkit.log("action=" + action);
+        polkit.log("subject=" + subject);
+        if (action.id.indexOf("org.freedesktop.login1.") == 0) {
+            return polkit.Result.YES;
+        }
+        if (action.id.indexOf("org.freedesktop.consolekit.system.") == 0) {
+            return polkit.Result.YES;
+        }
+        if (action.id.indexOf("org.freedesktop.upower.") == 0) {
+            return polkit.Result.YES;
+        }
+    }
+});
+EOF
+
+install -vDm 0644 /dev/stdin {install_dir}/etc/lightdm/lightdm-gtk-greeter.conf << "EOF"
+[greeter]
+background=/usr/share/backgrounds/default_blur.jpg
+theme-name=Orchis-Light
+icon-theme-name=Tela-light
+font-name=Open Sans Regular 11
+cursor-theme-name=default
+panel-position=bottom
+user-background=true
+indicators=~spacer;~session;~power;
+transition-duration=600
+transition-type=ease-in-out
+EOF
+'''

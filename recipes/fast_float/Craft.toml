@@ -1,0 +1,10 @@
+[package]
+name = "fast_float"
+version = "8.2.5"
+about = "C++ header files for efficient string to float operations"
+
+[sources]
+"fast_float-8.2.5.tar.gz" = { uri = "https://github.com/fastfloat/fast_float/archive/v8.2.5/fast_float-8.2.5.tar.gz" }
+
+[dependencies]
+libc = "*"

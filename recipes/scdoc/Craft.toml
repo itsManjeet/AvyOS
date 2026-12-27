@@ -1,0 +1,11 @@
+[package]
+name = "scdoc"
+version = "1.11.4"
+about = "Tool for generating roff manual pages"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make PREFIX=/usr DESTDIR={install_dir} install"

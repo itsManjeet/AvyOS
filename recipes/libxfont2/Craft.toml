@@ -1,0 +1,16 @@
+[package]
+name = "libxfont2"
+version = "2.0.7"
+about = "xorg library libXfont2"
+
+[sources]
+"libXfont2-2.0.7.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXfont2-2.0.7.tar.xz" }
+
+[dependencies]
+freetype = "*"
+libfontenc = "*"
+
+[build-dependencies]
+xorgproto = "*"
+util-macros = "*"
+xtrans = "*"

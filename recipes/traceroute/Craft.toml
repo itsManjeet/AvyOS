@@ -1,0 +1,18 @@
+[package]
+name = "traceroute"
+version = "2.1.5"
+about = "Tracks the route taken by packets over an IP network"
+
+[sources]
+"traceroute-2.1.5.tar.gz" = { uri = "https://downloads.sourceforge.net/traceroute/traceroute-2.1.5.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# patch -p1 < /external/fix.patch
+make CFLAGS="${CFLAGS:-}" CPPFLAGS="${CPPFLAGS:-}" LDFLAGS="${LDFLAGS:-}"
+make prefix=/usr DESTDIR={install_dir} install
+'''

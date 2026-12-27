@@ -1,0 +1,20 @@
+[package]
+name = "libxmlb"
+version = "0.3.26"
+about = "Library to help create and query binary XML blobs"
+
+[sources]
+"libxmlb-0.3.26.tar.xz" = { uri = "https://github.com/hughsie/libxmlb/releases/download/0.3.26/libxmlb-0.3.26.tar.xz" }
+
+[dependencies]
+glib = "*"
+snowball = "*"
+xz = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+gobject-introspection = "*"
+meson = "*"
+
+[build-configuration]
+install = "rm -r {install_dir}/usr/{lib,share}/installed-tests"

@@ -1,0 +1,56 @@
+[package]
+name = "greetd"
+version = "0.10.3"
+about = "Generic greeter daemon"
+
+[sources]
+"config.toml" = { path = "config.toml", extract = false }
+
+[dependencies]
+pam = "*"
+systemd = "*"
+
+[build-dependencies]
+scdoc = "*"
+
+[host-dependencies]
+rustc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cargo fetch --locked --target {target}-unknown-linux-gnu
+
+cargo build --frozen --release --all-features
+make -C man all
+
+cargo test --frozen --all-features
+
+install -Dm0755 -t "{install_dir}/usr/bin" "target/release/greetd"
+install -Dm0755 -t "{install_dir}/usr/bin" "target/release/agreety"
+
+install -Dm0644 -t "{install_dir}/usr/lib/systemd/system/" "greetd.service"
+
+install -Dm0644 /dev/stdin "{install_dir}/etc/pam.d/greetd" << "EOF"
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-auth
+account    include      system-account
+session    include      system-session
+EOF
+
+install -Dm0644 /dev/stdin "{install_dir}/usr/lib/sysusers.d/greetd.conf" << "EOF"
+u greeter - "greetd greeter user" - /usr/bin/bash
+m greeter video
+EOF
+make -C man DESTDIR="{install_dir}" PREFIX=/usr install
+
+install -vDm 0644 /dev/stdin {install_dir}/etc/greetd/config.toml << "EOF"
+[terminal]
+vt = 1
+
+[default_session]
+command = "compositor"
+user = "initial-setup"
+EOF
+'''

@@ -1,0 +1,20 @@
+[package]
+name = "wpebackend-fdo"
+version = "1.16.1"
+about = "The Freedesktop.org backend for WPE WebKit and the WPE renderer"
+
+[sources]
+"wpebackend-fdo-1.16.1.tar.xz" = { uri = "https://wpewebkit.org/releases/wpebackend-fdo-1.16.1.tar.xz" }
+
+[dependencies]
+glib = "*"
+libepoxy = "*"
+libglvnd = "*"
+libwpe = "*"
+wayland = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

@@ -1,0 +1,13 @@
+[package]
+name = "python-idna"
+version = "3.4"
+about = "Internationalized Domain Names in Applications (IDNA)"
+
+[sources]
+"idna-3.4.tar.gz" = { uri = "https://pypi.io/packages/source/i/idna/idna-3.4.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

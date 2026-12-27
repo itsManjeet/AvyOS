@@ -1,0 +1,45 @@
+[package]
+name = "networkmanager"
+version = "1.56.0"
+about = "A set of co-operative tools that make networking simple and straightforward"
+
+[sources]
+"NetworkManager-1.56.0.tar.xz" = { uri = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/1.56.0/downloads/NetworkManager-1.56.0.tar.xz" }
+
+[dependencies]
+jansson = "*"
+libndp = "*"
+curl = "*"
+gobject-introspection = "*"
+iptables = "*"
+nss = "*"
+polkit = "*"
+python-gobject = "*"
+systemd = "*"
+upower = "*"
+wpa_supplicant = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dlibaudit=no", "-Dlibpsl=false", "-Dnmtui=false", "-Dovs=false", "-Dppp=false", "-Dselinux=false", "-Dnbft=false", "-Dqt=false", "-Dsession_tracking=systemd", "-Dmodem_manager=false"]
+install = '''
+install -vDm0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/networkmanager.conf << "EOF"
+g netdev 86
+EOF
+
+install -vDm0644 /dev/stdin {install_dir}/usr/share/polkit-1/rules.d/org.freedesktop.NetworkManager.rules << "EOF"
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 && subject.isInGroup("netdev")) {
+        return polkit.Result.YES;
+    }
+});
+EOF
+
+install -vDm0644 /dev/stdin {install_dir}/usr/lib/systemd/system-preset/NetworkManager.preset << "EOF"
+enable NetworkManager
+disable NetworkManager-wait-online
+EOF
+'''

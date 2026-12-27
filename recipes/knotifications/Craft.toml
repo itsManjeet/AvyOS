@@ -1,0 +1,20 @@
+[package]
+name = "knotifications"
+version = "6.2.0"
+about = "KF5 knotifications"
+
+[sources]
+"knotifications-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/knotifications-6.2.0.tar.xz" }
+
+[dependencies]
+kconfig = "*"
+kcoreaddons = "*"
+kwindowsystem = "*"
+libcanberra = "*"
+libxtst = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

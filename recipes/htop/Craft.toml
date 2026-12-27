@@ -1,0 +1,19 @@
+[package]
+name = "htop"
+version = "3.5.1"
+about = "Interactive process viewer"
+
+[sources]
+"htop-3.5.1.tar.xz" = { uri = "https://github.com/htop-dev/htop/releases/download/3.5.1/htop-3.5.1.tar.xz" }
+
+[build-dependencies]
+libcap = "*"
+libnl = "*"
+ncurses = "*"
+lm-sensors = "*"
+lsof = "*"
+strace = "*"
+
+[build-configuration]
+configure = ["--enable-cgroup", "--enable-delayacct", "--enable-openvz", "--enable-unicode", "--enable-vserver"]
+# pre-script: autoreconf -fi

@@ -1,0 +1,13 @@
+[package]
+name = "abseil-cpp"
+version = "20260107.1"
+about = "Collection of C++ library code designed to augment the C++ standard library"
+
+[sources]
+"abseil-cpp-20260107.1.tar.gz" = { uri = "https://github.com/abseil/abseil-cpp/archive/20260107.1/abseil-cpp-20260107.1.tar.gz" }
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=RelWithDebInfo", "-DCMAKE_CXX_FLAGS=-DNDEBUG", "-DCMAKE_CXX_STANDARD=17", "-DBUILD_SHARED_LIBS=ON", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"]

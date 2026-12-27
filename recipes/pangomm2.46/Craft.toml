@@ -1,0 +1,12 @@
+[package]
+name = "pangomm2.46"
+version = "2.46.4"
+about = "A C++ interface to Pango"
+
+[sources]
+"pangomm-2.46.4.tar.xz" = { uri = "https://download.gnome.org/sources/pangomm/2.46/pangomm-2.46.4.tar.xz" }
+
+[dependencies]
+"cairomm1.14" = "*"
+"glibmm2.66" = "*"
+pango = "*"

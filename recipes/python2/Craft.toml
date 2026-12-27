@@ -1,0 +1,22 @@
+[package]
+name = "python2"
+version = "2.7.18"
+release = "0"
+about = "Python2 development environment"
+
+[sources]
+"Python-2.7.18.tar.xz" = { uri = "https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz" }
+"Python-2.7.18-security_fixes-1.patch" = { uri = "https://www.linuxfromscratch.org/patches/blfs/svn/Python-2.7.18-security_fixes-1.patch" }
+
+[dependencies]
+bzip2 = "*"
+expat = "*"
+gdbm = "*"
+libffi = "*"
+openssl = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--enable-shared", "--with-system-expat", "--with-system-ffi", "--without-ensurepip", "--enable-optimization", "--with-lto", "--with-tzpath=/usr/share/zoneinfo", "--enable-loadable-sqlite-extensions"]
+install = "rm {install_dir}/usr/bin/python"
+# pre-script: sed -i "/2to3/d" ./setup.py

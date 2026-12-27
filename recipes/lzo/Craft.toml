@@ -1,0 +1,10 @@
+[package]
+name = "lzo"
+version = "2.1"
+about = "Portable lossless data compression library"
+
+[sources]
+"lzo-2.1.tar.gz" = { uri = "https://www.oberhumer.com/opensource/lzo/download/lzo-2.1.tar.gz" }
+
+[dependencies]
+libc = "*"

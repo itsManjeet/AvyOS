@@ -1,0 +1,10 @@
+[package]
+name = "garcon"
+version = "4.20.0"
+about = "freedesktop compliant menu implementation based on GLib and GIO"
+
+[sources]
+"garcon-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/garcon/4.20/garcon-4.20.0.tar.bz2" }
+
+[dependencies]
+libxfce4ui = "*"

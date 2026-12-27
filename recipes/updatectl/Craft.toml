@@ -1,0 +1,8 @@
+[package]
+name = "updatectl"
+version = "0.1.0"
+release = "2"
+about = "avyos update control tool"
+
+[dependencies]
+systemd = "*"

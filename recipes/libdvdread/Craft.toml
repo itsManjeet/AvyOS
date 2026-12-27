@@ -1,0 +1,13 @@
+[package]
+name = "libdvdread"
+version = "7.0.1"
+about = "A library which provides a simple foundation for reading DVDs"
+
+[sources]
+"libdvdread-7.0.1.tar.bz2" = { uri = "https://get.videolan.org/libdvdread/7.0.1/libdvdread-7.0.1.tar.bz2" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--docdir=/usr/share/doc/libdvdread"]

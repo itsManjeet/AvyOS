@@ -1,0 +1,24 @@
+[package]
+name = "xf86-video-qxl"
+version = "0.1.6"
+about = "Xorg X11 qxl video driver"
+
+[sources]
+"xf86-video-qxl-xf86-video-qxl-0.1.6.tar.gz" = { uri = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-qxl/-/archive/xf86-video-qxl-0.1.6/xf86-video-qxl-xf86-video-qxl-0.1.6.tar.gz" }
+
+[dependencies]
+spice = "*"
+systemd = "*"
+libxfont2 = "*"
+
+[build-dependencies]
+xserver = "*"
+xorgproto = "*"
+util-macros = "*"
+libcacard = "*"
+spice-protocol = "*"
+
+[build-configuration]
+configure = ["--enable-xspice"]
+install = "install -v -D -m 0755 scripts/Xspice {install_dir}/usr/bin/Xspice"
+# pre-script: autoreconf -fi

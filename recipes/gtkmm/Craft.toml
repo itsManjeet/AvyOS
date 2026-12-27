@@ -1,0 +1,14 @@
+[package]
+name = "gtkmm"
+version = "4.22.0"
+about = "A C++ interface to GTK+ 4"
+
+[sources]
+"gtkmm-4.22.0.tar.xz" = { uri = "https://download.gnome.org/sources/gtkmm/4.22/gtkmm-4.22.0.tar.xz" }
+
+[dependencies]
+atkmm = "*"
+cairomm = "*"
+gtk4 = "*"
+pangomm = "*"
+vulkan-loader = "*"

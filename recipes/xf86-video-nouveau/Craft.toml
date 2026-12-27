@@ -1,0 +1,16 @@
+[package]
+name = "xf86-video-nouveau"
+version = "1.0.17"
+about = "X.Org Video Driver for NVidia Cards including RIVA TNT, RIVA TNT2, GeForce 256, QUADRO, GeForce2, QUADRO2, GeForce3, QUADRO DDC, nForce, nForce2, GeForce4, QUADRO4, GeForce FX, QUADRO FX, GeForce 6XXX and GeForce 7xxx chipsets"
+
+[sources]
+"xf86-video-nouveau-1.0.17.tar.bz2" = { uri = "https://www.x.org/pub/individual/driver/xf86-video-nouveau-1.0.17.tar.bz2" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+xserver = "*"
+
+[build-configuration]
+# pre-script: grep -rl slave | xargs sed -i s/slave/secondary/

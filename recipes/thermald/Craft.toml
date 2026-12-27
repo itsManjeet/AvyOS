@@ -1,0 +1,21 @@
+[package]
+name = "thermald"
+version = "2.5.11"
+about = "Linux Thermal Daemon program"
+
+[sources]
+"thermald-2.5.11.tar.gz" = { uri = "https://github.com/intel/thermal_daemon/archive/v2.5.11/thermald-2.5.11.tar.gz" }
+
+[dependencies]
+dbus-glib = "*"
+libxml2 = "*"
+libevdev = "*"
+upower = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--with-dbus-sys-dir=/usr/share/dbus-1/system.d"]
+env = { NOCONFIGURE = "1" }

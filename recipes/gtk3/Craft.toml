@@ -1,0 +1,31 @@
+[package]
+name = "gtk3"
+version = "3.24.52"
+about = "Libraries used for creating graphical user interfaces for applications"
+
+[sources]
+"gtk-3.24.52.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/gtk/-/archive/3.24.52/gtk-3.24.52.tar.gz" }
+
+[dependencies]
+at-spi2-core = "*"
+gdk-pixbuf = "*"
+libepoxy = "*"
+pango = "*"
+colord = "*"
+tracker = "*"
+desktop-file-utils = "*"
+libxkbcommon = "*"
+libxcomposite = "*"
+libxinerama = "*"
+libxcursor = "*"
+wayland-protocols = "*"
+
+[build-dependencies]
+python-pip = "*"
+python-packaging = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["-Dtests=false", "-Dexamples=false", "-Ddemos=false", "-Dcolord=yes", "-Dtracker3=true", "-Dcloudproviders=false", "-Dbroadway_backend=false", "-Dwayland_backend=true", "-Dx11_backend=true"]

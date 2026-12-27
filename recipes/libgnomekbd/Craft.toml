@@ -1,0 +1,14 @@
+[package]
+name = "libgnomekbd"
+version = "3.28.1"
+about = "GNOME KBD library"
+
+[sources]
+"libgnomekbd-3.28.1.tar.xz" = { uri = "https://download.gnome.org/sources/libgnomekbd/3.28/libgnomekbd-3.28.1.tar.xz" }
+
+[dependencies]
+libxklavier = "*"
+gtk3 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

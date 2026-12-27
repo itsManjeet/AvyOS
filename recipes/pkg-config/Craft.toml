@@ -1,0 +1,14 @@
+[package]
+name = "pkg-config"
+version = "2.5.0"
+about = "Tool for passing the include path and/or library paths to build tools during the configure and make phases of package installations"
+
+[sources]
+"pkgconf-2.5.0.tar.gz" = { uri = "https://github.com/pkgconf/pkgconf/archive/refs/tags/pkgconf-2.5.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["-Dtests=disabled"]
+install = "ln -sv pkgconf {install_dir}/usr/bin/pkg-config"

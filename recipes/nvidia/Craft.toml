@@ -1,0 +1,219 @@
+[package]
+name = "nvidia"
+version = "595.71.05"
+about = "NVIDIA drivers and utilities"
+
+[sources]
+"NVIDIA-Linux-x86_64-595.71.05.run" = { uri = "https://us.download.nvidia.com/XFree86/Linux-x86_64/595.71.05/NVIDIA-Linux-x86_64-595.71.05.run" }
+
+[dependencies]
+egl-wayland = "*"
+libglvnd = "*"
+xserver = "*"
+
+[build-dependencies]
+linux = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sh NVIDIA-Linux-x86_64-595.71.05.run -x
+
+unset LDFLAGS
+KERNEL_VERSION=$(ls -1 /usr/lib/modules/ | head -n1)
+
+cd open-gpu-kernel-modules-595.71.05
+printf '\nccflags-y += $(EXTRA_CFLAGS)\n' >> kernel-open/Kbuild
+NVIDIA_KCFLAGS="-I$(pwd)/kernel-open/common/inc -I$(pwd)/kernel-open"
+make LLVM=1 KERNEL_UNAME=$KERNEL_VERSION KCFLAGS="$NVIDIA_KCFLAGS" modules
+make LLVM=1 -j1 modules_install INSTALL_MOD_PATH={install_dir}/usr KERNEL_UNAME=$KERNEL_VERSION KCFLAGS="$NVIDIA_KCFLAGS"
+
+openssl x509 -inform PEM -outform DER -in /external/sign-keys/modules/linux-module-cert.crt -out linux-module-cert.cer
+find '{install_dir}/usr/lib/modules' -type f -name "*.ko" -exec /usr/lib/modules/${KERNEL_VERSION}/source/scripts/sign-file sha512 /external/sign-keys/linux-module-cert.key linux-module-cert.cer {} ';' -exec xz --lzma2=dict=2MiB {} ';'
+
+cd ../NVIDIA-Linux-x86_64-595.71.05
+tar -xf nvidia-persistenced-init.tar.bz2
+
+install -Dm644 nvidia.icd "{install_dir}/etc/OpenCL/vendors/nvidia.icd"
+install -Dm755 "libnvidia-opencl.so.595.71.05" "{install_dir}/usr/lib/libnvidia-opencl.so.595.71.05"
+
+install -Dm755 nvidia_drv.so "{install_dir}/usr/lib/xorg/modules/drivers/nvidia_drv.so"
+
+# Wayland/GBM
+install -Dm755 libnvidia-egl-gbm.so.1* -t "{install_dir}/usr/lib/"
+install -Dm644 15_nvidia_gbm.json "{install_dir}/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json"
+mkdir -p "{install_dir}/usr/lib/gbm"
+ln -sr "{install_dir}/usr/lib/libnvidia-allocator.so.595.71.05" "{install_dir}/usr/lib/gbm/nvidia-drm_gbm.so"
+
+# firmware
+install -Dm644 -t "{install_dir}/usr/lib/firmware/nvidia/595.71.05/" firmware/*.bin
+
+# GLX extension module for X
+install -Dm755 "libglxserver_nvidia.so.595.71.05" "{install_dir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so.595.71.05"
+# Ensure that X finds glx
+ln -s "libglxserver_nvidia.so.595.71.05" "{install_dir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so.1"
+ln -s "libglxserver_nvidia.so.595.71.05" "{install_dir}/usr/lib/nvidia/xorg/libglxserver_nvidia.so"
+
+install -Dm755 "libGLX_nvidia.so.595.71.05" "{install_dir}/usr/lib/libGLX_nvidia.so.595.71.05"
+
+# OpenGL libraries
+install -Dm755 "libEGL_nvidia.so.595.71.05" "{install_dir}/usr/lib/libEGL_nvidia.so.595.71.05"
+install -Dm755 "libGLESv1_CM_nvidia.so.595.71.05" "{install_dir}/usr/lib/libGLESv1_CM_nvidia.so.595.71.05"
+install -Dm755 "libGLESv2_nvidia.so.595.71.05" "{install_dir}/usr/lib/libGLESv2_nvidia.so.595.71.05"
+install -Dm644 "10_nvidia.json" "{install_dir}/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+
+# OpenGL core library
+install -Dm755 "libnvidia-glcore.so.595.71.05" "{install_dir}/usr/lib/libnvidia-glcore.so.595.71.05"
+install -Dm755 "libnvidia-eglcore.so.595.71.05" "{install_dir}/usr/lib/libnvidia-eglcore.so.595.71.05"
+install -Dm755 "libnvidia-glsi.so.595.71.05" "{install_dir}/usr/lib/libnvidia-glsi.so.595.71.05"
+
+# misc
+install -Dm755 "libnvidia-api.so.1" "{install_dir}/usr/lib/libnvidia-api.so.1"
+install -Dm755 "libnvidia-fbc.so.595.71.05" "{install_dir}/usr/lib/libnvidia-fbc.so.595.71.05"
+install -Dm755 "libnvidia-encode.so.595.71.05" "{install_dir}/usr/lib/libnvidia-encode.so.595.71.05"
+install -Dm755 "libnvidia-cfg.so.595.71.05" "{install_dir}/usr/lib/libnvidia-cfg.so.595.71.05"
+install -Dm755 "libnvidia-ml.so.595.71.05" "{install_dir}/usr/lib/libnvidia-ml.so.595.71.05"
+install -Dm755 "libnvidia-glvkspirv.so.595.71.05" "{install_dir}/usr/lib/libnvidia-glvkspirv.so.595.71.05"
+install -Dm755 "libnvidia-allocator.so.595.71.05" "{install_dir}/usr/lib/libnvidia-allocator.so.595.71.05"
+install -Dm755 "libnvidia-gpucomp.so.595.71.05" "{install_dir}/usr/lib/libnvidia-gpucomp.so.595.71.05"
+
+# Vulkan ICD
+install -Dm644 "nvidia_icd.json" "{install_dir}/usr/share/vulkan/icd.d/nvidia_icd.json"
+install -Dm644 "nvidia_layers.json" "{install_dir}/usr/share/vulkan/implicit_layer.d/nvidia_layers.json"
+
+# VDPAU
+install -Dm755 "libvdpau_nvidia.so.595.71.05" "{install_dir}/usr/lib/vdpau/libvdpau_nvidia.so.595.71.05"
+
+# nvidia-tls library
+install -Dm755 "libnvidia-tls.so.595.71.05" "{install_dir}/usr/lib/libnvidia-tls.so.595.71.05"
+
+# CUDA
+install -Dm755 "libcuda.so.595.71.05" "{install_dir}/usr/lib/libcuda.so.595.71.05"
+install -Dm755 "libnvcuvid.so.595.71.05" "{install_dir}/usr/lib/libnvcuvid.so.595.71.05"
+install -Dm755 "libcudadebugger.so.595.71.05" "{install_dir}/usr/lib/libcudadebugger.so.595.71.05"
+
+# PTX JIT Compiler (Parallel Thread Execution (PTX) is a pseudo-assembly language for CUDA)
+install -Dm755 "libnvidia-ptxjitcompiler.so.595.71.05" "{install_dir}/usr/lib/libnvidia-ptxjitcompiler.so.595.71.05"
+
+# raytracing
+install -Dm755 "nvoptix.bin" "{install_dir}/usr/share/nvidia/nvoptix.bin"
+install -Dm755 "libnvoptix.so.595.71.05" "{install_dir}/usr/lib/libnvoptix.so.595.71.05"
+install -Dm755 "libnvidia-rtcore.so.595.71.05" "{install_dir}/usr/lib/libnvidia-rtcore.so.595.71.05"
+
+# NGX
+install -Dm755 nvidia-ngx-updater "{install_dir}/usr/bin/nvidia-ngx-updater"
+install -Dm755 "libnvidia-ngx.so.595.71.05" "{install_dir}/usr/lib/libnvidia-ngx.so.595.71.05"
+install -Dm755 _nvngx.dll "{install_dir}/usr/lib/nvidia/wine/_nvngx.dll"
+install -Dm755 nvngx.dll "{install_dir}/usr/lib/nvidia/wine/nvngx.dll"
+
+# Optical flow
+install -Dm755 "libnvidia-opticalflow.so.595.71.05" "{install_dir}/usr/lib/libnvidia-opticalflow.so.595.71.05"
+
+# Crypto libraries
+install -Dm755 "libnvidia-pkcs11.so.595.71.05" "{install_dir}/usr/lib/libnvidia-pkcs11.so.595.71.05"
+install -Dm755 "libnvidia-pkcs11-openssl3.so.595.71.05" "{install_dir}/usr/lib/libnvidia-pkcs11-openssl3.so.595.71.05"
+
+# DEBUG
+install -Dm755 nvidia-debugdump "{install_dir}/usr/bin/nvidia-debugdump"
+
+# nvidia-xconfig
+install -Dm755 nvidia-xconfig "{install_dir}/usr/bin/nvidia-xconfig"
+install -Dm644 nvidia-xconfig.1.gz "{install_dir}/usr/share/man/man1/nvidia-xconfig.1.gz"
+
+# nvidia-bug-report
+install -Dm755 nvidia-bug-report.sh "{install_dir}/usr/bin/nvidia-bug-report.sh"
+
+# nvidia-smi
+install -Dm755 nvidia-smi "{install_dir}/usr/bin/nvidia-smi"
+install -Dm644 nvidia-smi.1.gz "{install_dir}/usr/share/man/man1/nvidia-smi.1.gz"
+
+# nvidia-cuda-mps
+install -Dm755 nvidia-cuda-mps-server "{install_dir}/usr/bin/nvidia-cuda-mps-server"
+install -Dm755 nvidia-cuda-mps-control "{install_dir}/usr/bin/nvidia-cuda-mps-control"
+install -Dm644 nvidia-cuda-mps-control.1.gz "{install_dir}/usr/share/man/man1/nvidia-cuda-mps-control.1.gz"
+
+# nvidia-modprobe
+# This should be removed if nvidia fixed their uvm module!
+install -Dm4755 nvidia-modprobe "{install_dir}/usr/bin/nvidia-modprobe"
+install -Dm644 nvidia-modprobe.1.gz "{install_dir}/usr/share/man/man1/nvidia-modprobe.1.gz"
+
+# nvidia-persistenced
+install -Dm755 nvidia-persistenced "{install_dir}/usr/bin/nvidia-persistenced"
+install -Dm644 nvidia-persistenced.1.gz "{install_dir}/usr/share/man/man1/nvidia-persistenced.1.gz"
+install -Dm644 nvidia-persistenced-init/systemd/nvidia-persistenced.service.template "{install_dir}/usr/lib/systemd/system/nvidia-persistenced.service"
+sed -i 's/__USER__/nvidia-persistenced/' "{install_dir}/usr/lib/systemd/system/nvidia-persistenced.service"
+
+# application profiles
+install -Dm644 nvidia-application-profiles-595.71.05-rc "{install_dir}/usr/share/nvidia/nvidia-application-profiles-595.71.05-rc"
+install -Dm644 nvidia-application-profiles-595.71.05-key-documentation "{install_dir}/usr/share/nvidia/nvidia-application-profiles-595.71.05-key-documentation"
+
+install -Dm644 LICENSE "{install_dir}/usr/share/licenses/nvidia-utils/LICENSE"
+install -Dm644 README.txt "{install_dir}/usr/share/doc/nvidia/README"
+install -Dm644 NVIDIA_Changelog "{install_dir}/usr/share/doc/nvidia/NVIDIA_Changelog"
+cp -r html "{install_dir}/usr/share/doc/nvidia/"
+ln -s nvidia "{install_dir}/usr/share/doc/nvidia-utils"
+
+# new power management support
+install -Dm644 systemd/system/*.service -t "{install_dir}/usr/lib/systemd/system"
+install -Dm755 systemd/system-sleep/nvidia "{install_dir}/usr/lib/systemd/system-sleep/nvidia"
+install -Dm755 systemd/nvidia-sleep.sh "{install_dir}/usr/bin/nvidia-sleep.sh"
+install -Dm755 nvidia-powerd "{install_dir}/usr/bin/nvidia-powerd"
+install -Dm644 nvidia-dbus.conf "{install_dir}"/usr/share/dbus-1/system.d/nvidia-dbus.conf
+
+# distro specific files must be installed in /usr/share/X11/xorg.conf.d
+install -Dm644 /dev/stdin "{install_dir}/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf" << "EOF"
+Section "OutputClass"
+  Identifier "nvidia"
+  MatchDriver "nvidia-drm"
+  Driver "nvidia"
+  Option "AllowEmptyInitialConfiguration"
+  ModulePath "/usr/lib/nvidia/xorg"
+  ModulePath "/usr/lib/xorg/modules"
+EndSection
+EOF
+
+install -Dm644 /dev/stdin "{install_dir}"/usr/lib/udev/rules.d/60-nvidia.rules << "EOF"
+# Device nodes are created by nvidia-modprobe, which is called by the nvidia DDX.
+# In case the DDX is not started, the device nodes are never created, so call
+# nvidia-modprobe in the udev rules to cover the Wayland/EGLStream and compute
+# case without a started display. In the case where vfio-pci is used
+# nvidia-modprobe should not be invoked.
+ACTION=="add|bind", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", \
+    DRIVER=="nvidia", TEST!="/dev/nvidia-uvm", \
+    RUN+="/usr/bin/nvidia-modprobe", \
+    RUN+="/usr/bin/nvidia-modprobe -c0 -u"
+EOF
+
+install -Dm644 /dev/stdin "{install_dir}/usr/lib/modprobe.d/nvidia.conf" << "EOF"
+blacklist nouveau
+options nvidia_drm modeset=1
+options nvidia NVreg_PreserveVideoMemoryAllocations=1
+EOF
+
+install -Dm644 /dev/stdin "{install_dir}/usr/lib/modules-load.d/nvidia.conf" << "EOF"
+nvidia_drm
+
+EOF
+
+
+find "{install_dir}" -type f -name '*.so*' ! -path '*xorg/*' -print0 | while read -d $'\0' _lib; do
+  _soname=$(dirname "${_lib}")/$(readelf -d "${_lib}" | grep -Po 'SONAME.*: \[\K[^]]*' || true)
+  _base=$(echo ${_soname} | sed -r 's/(.*)\.so.*/\1.so/')
+  [[ -e "${_soname}" ]] || ln -s $(basename "${_lib}") "${_soname}"
+  [[ -e "${_base}" ]] || ln -s $(basename "${_soname}") "${_base}"
+done
+
+
+install -Dm 0755 /dev/stdin {install_dir}/usr/bin/prime-run << "EOF"
+#!/bin/sh
+export __NV_PRIME_RENDER_OFFLOAD=1
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+export __VK_LAYER_NV_optimus=NVIDIA_only
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+exec "$@"
+EOF
+'''
+env = { TAR_OPTIONS = "--no-same-owner --no-same-permissions", CC = "clang", CXX = "clang++", LD = "ld.lld" }

@@ -1,0 +1,19 @@
+[package]
+name = "usbutils"
+version = "019"
+about = "A collection of USB tools to query connected USB devices"
+
+[sources]
+"usbutils-019.tar.xz" = { uri = "https://www.kernel.org/pub/linux/utils/usb/usbutils/usbutils-019.tar.xz" }
+
+[dependencies]
+libc = "*"
+systemd = "*"
+coreutils = "*"
+python = "*"
+
+[build-dependencies]
+libusb = "*"
+
+[build-configuration]
+configure = ["--datadir=/usr/share/hwdata"]

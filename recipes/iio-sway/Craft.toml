@@ -1,0 +1,8 @@
+[package]
+name = "iio-sway"
+version = "31-05-2022"
+about = "Rotate Sway outputs based on current accelerometer orientation using iio-sensor-proxy"
+
+[dependencies]
+iio-sensor-proxy = "*"
+dbus = "*"

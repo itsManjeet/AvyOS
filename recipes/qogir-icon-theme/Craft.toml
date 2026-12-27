@@ -1,0 +1,25 @@
+[package]
+name = "qogir-icon-theme"
+version = "2025-02-15"
+about = "A colorful design icon theme for linux desktops"
+
+[dependencies]
+hicolor-icon-theme = "*"
+
+[build-dependencies]
+gtk3 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/icons
+
+./install.sh              \
+  --theme default         \
+  --color all             \
+  -d {install_dir}/usr/share/icons
+
+for i in {install_dir}/usr/share/icons/* ;do
+  gtk-update-icon-cache ${i}
+done
+'''

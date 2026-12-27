@@ -1,0 +1,18 @@
+[package]
+name = "kwayland"
+version = "6.2.0"
+about = "KF5 kwayland"
+
+[sources]
+"kwayland-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kwayland-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+plasma-wayland-protocols = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

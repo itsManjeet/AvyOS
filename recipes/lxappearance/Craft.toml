@@ -1,0 +1,19 @@
+[package]
+name = "lxappearance"
+version = "0.6.4"
+about = "Feature-rich GTK+ theme switcher of the LXDE desktop"
+
+[sources]
+"lxappearance-0.6.4.tar.xz" = { uri = "https://downloads.sourceforge.net/lxde/lxappearance-0.6.4.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+
+[build-dependencies]
+dbus-glib = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+configure = ["--enable-dbus", "--enable-gtk3"]

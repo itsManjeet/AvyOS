@@ -1,0 +1,13 @@
+[package]
+name = "wlgreet"
+version = "0.5.0"
+about = "Wayland greeter for greetd"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+rustc = "*"
+
+[build-configuration]
+install = "install -v -D -m 0755 -t {install_dir}/usr/bin target/release/wlgreet"

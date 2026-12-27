@@ -1,0 +1,23 @@
+[package]
+name = "libcap"
+version = "2.78"
+about = "User-space interfaces to the POSIX 1003.1e capabilities available in Linux kernels"
+
+[sources]
+"libcap-2.78.tar.xz" = { uri = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz" }
+
+[dependencies]
+acl = "*"
+pam = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+set -e
+TARGET="{target}"
+CC_CMD="clang ${TARGET:+--target=$TARGET} --sysroot={sysroot} -B{sysroot}/usr/lib -B{sysroot}/lib -fuse-ld=lld"
+sed -i '/install -m.*STA/d' libcap/Makefile
+make -j{jobs} DYNAMIC=yes CC="$CC_CMD" BUILD_CC=clang AR=llvm-ar RANLIB=llvm-ranlib KERNEL_HEADERS="{sysroot}/usr/include" prefix=/usr lib=lib sbin=bin GOLANG=no
+make DESTDIR={install_dir} RAISE_SETFCAP=no CC="$CC_CMD" BUILD_CC=clang AR=llvm-ar RANLIB=llvm-ranlib lib=lib sbin=bin prefix=/usr GOLANG=no install
+chmod -v 755 "{install_dir}/usr/lib/libcap.so.2.78" "{install_dir}/usr/lib/libpsx.so.2.78"
+'''

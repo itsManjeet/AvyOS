@@ -1,0 +1,13 @@
+[package]
+name = "libnih"
+version = "1.0.3"
+about = "Small library for C application development"
+
+[sources]
+"libnih-1.0.3.tar.gz" = { uri = "https://launchpad.net/libnih/1.0/1.0.3/+download/libnih-1.0.3.tar.gz" }
+
+[dependencies]
+dbus = "*"
+
+[build-dependencies]
+expat = "*"

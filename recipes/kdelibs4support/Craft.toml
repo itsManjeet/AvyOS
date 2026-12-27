@@ -1,0 +1,25 @@
+[package]
+name = "kdelibs4support"
+version = "6.2.0"
+about = "KF5 kdelibs4support"
+
+[sources]
+"kdelibs4support-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kdelibs4support-6.2.0.tar.xz" }
+"1-kdelibs4support-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/portingAids/kdelibs4support-6.2.0.tar.xz" }
+
+[dependencies]
+kemoticons = "*"
+kitemmodels = "*"
+kparts = "*"
+kunitconversion = "*"
+kdesignerplugin = "*"
+perl = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+networkmanager = "*"
+perl-uri = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

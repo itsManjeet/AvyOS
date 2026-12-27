@@ -1,0 +1,18 @@
+[package]
+name = "python-pathspec"
+version = "1.0.4"
+about = "Library for pattern matching of file paths"
+
+[sources]
+"pathspec-1.0.4.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pathspec/pathspec-1.0.4.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-wheel = "*"
+python-build = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "python"

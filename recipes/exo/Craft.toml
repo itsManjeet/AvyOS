@@ -1,0 +1,13 @@
+[package]
+name = "exo"
+version = "4.20.0"
+about = "Support library for xfce"
+
+[sources]
+"exo-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/exo/4.20/exo-4.20.0.tar.bz2" }
+
+[dependencies]
+libxfce4ui = "*"
+
+[host-dependencies]
+intltool = "*"

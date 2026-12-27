@@ -1,0 +1,36 @@
+[package]
+name = "metacity"
+version = "3.58.1"
+about = "Window manager of GNOME Flashback"
+
+[sources]
+"metacity-3.58.1.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/metacity/-/archive/3.58.1/metacity-3.58.1.tar.gz" }
+
+[dependencies]
+at-spi2-core = "*"
+cairo = "*"
+gdk-pixbuf = "*"
+gsettings-desktop-schemas = "*"
+gtk3 = "*"
+libcanberra = "*"
+libgtop = "*"
+libice = "*"
+libsm = "*"
+libx11 = "*"
+libxcomposite = "*"
+libxcursor = "*"
+libxdamage = "*"
+libxext = "*"
+libxfixes = "*"
+libxinerama = "*"
+libxrandr = "*"
+libxrender = "*"
+libxres = "*"
+libxpresent = "*"
+pango = "*"
+startup-notification = "*"
+zenity = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-debug", "--enable-compiler-warnings", "--disable-vulkan"]

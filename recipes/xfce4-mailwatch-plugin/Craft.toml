@@ -1,0 +1,14 @@
+[package]
+name = "xfce4-mailwatch-plugin"
+version = "1.4.0"
+about = "Multi-protocol, multi-mailbox mail watcher for the Xfce4 panel"
+
+[sources]
+"xfce4-mailwatch-plugin-1.4.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-mailwatch-plugin/1.4/xfce4-mailwatch-plugin-1.4.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+gnutls = "*"
+
+[host-dependencies]
+intltool = "*"

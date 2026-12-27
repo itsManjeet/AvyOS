@@ -1,0 +1,24 @@
+[package]
+name = "quickjs"
+version = "2025.09.13.2"
+about = "Small and embeddable JavaScript engine"
+
+[sources]
+"quickjs-%{version_str}.tar.xz" = { uri = "https://bellard.org/quickjs/quickjs-%{version_str}.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cat >> Makefile <<-EOF
+CFLAGS += ${CFLAGS}
+LDFLAGS += ${LDFLAGS}
+EOF
+
+make PREFIX=/usr
+make install DESTDIR={install_dir} PREFIX=/usr
+
+chmod 644 {install_dir}/usr/lib/quickjs/*.a
+'''

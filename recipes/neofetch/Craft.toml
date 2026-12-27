@@ -1,0 +1,11 @@
+[package]
+name = "neofetch"
+version = "7.1.0"
+about = "A command-line system information tool written in bash 3.2+"
+
+[dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make install DESTDIR={install_dir}"

@@ -1,0 +1,13 @@
+[package]
+name = "spice-protocol"
+version = "0.14.5"
+about = "Headers for SPICE protocol"
+
+[sources]
+"spice-protocol-v0.14.5.tar.gz" = { uri = "https://gitlab.freedesktop.org/spice/spice-protocol/-/archive/v0.14.5/spice-protocol-v0.14.5.tar.gz" }
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+install = "install -v -D -m 0644 COPYING {install_dir}/usr/share/doc/spice-protocol/LICENSE"

@@ -1,0 +1,14 @@
+[package]
+name = "inconsolata"
+version = "3.0"
+about = "Monospace font for pretty code listings and for the terminal"
+
+[host-dependencies]
+unzip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/fonts/inconsolata
+cp ttf/*.ttf {install_dir}/usr/share/fonts/inconsolata/
+'''

@@ -1,0 +1,35 @@
+[package]
+name = "spidermonkey"
+version = "140.10.2"
+about = "SpiderMonkey is Mozilla's JavaScript and WebAssembly Engine, written in C++ and Rust"
+
+[sources]
+"firefox-140.10.2esr.source.tar.xz" = { uri = "https://archive.mozilla.org/pub/firefox/releases/140.10.2esr/source/firefox-140.10.2esr.source.tar.xz" }
+
+[dependencies]
+icu = "*"
+
+[host-dependencies]
+rustc = "*"
+which = "*"
+llvm = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir obj && cd obj
+../js/src/configure \
+    --prefix=/usr \
+    --with-intl-api \
+    --enable-readline \
+    --with-system-zlib \
+    --with-system-icu \
+    --disable-jemalloc \
+    --disable-debug-symbols
+
+make ${MAKEFLAGS}
+
+make install DESTDIR={install_dir}
+rm -v {install_dir}/usr/lib/libjs_static.ajs
+sed -i "/@NSPR_CFLAGS@/d" {install_dir}/usr/bin/js140-config
+'''

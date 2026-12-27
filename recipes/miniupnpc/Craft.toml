@@ -1,0 +1,30 @@
+[package]
+name = "miniupnpc"
+version = "2.3.3"
+about = "Small UPnP client library/tool to access Internet Gateway Devices"
+
+[sources]
+"miniupnpc-2.3.3.tar.gz" = { uri = "https://miniupnp.tuxfamily.org/files/miniupnpc-2.3.3.tar.gz" }
+"ed1dc4bb.patch" = { uri = "https://github.com/miniupnp/miniupnp/commit/ed1dc4bb.patch" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+lsb-release = "*"
+python-setuptools = "*"
+
+[host-dependencies]
+python = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+python setup.py build
+
+make install DESTDIR={install_dir}
+python setup.py install --optimize=1 --skip-build --root={install_dir}
+install -v -D -m 0644 man3/miniupnpc.3 -t {install_dir}/usr/share/man/man3
+install -v -D -m 0644 LICENSE -t {install_dir}/usr/share/doc/miniupnpc/
+'''

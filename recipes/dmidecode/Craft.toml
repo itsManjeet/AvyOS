@@ -1,0 +1,18 @@
+[package]
+name = "dmidecode"
+version = "3.7"
+about = "Desktop Management Interface table related utilities"
+
+[sources]
+"dmidecode-3.7.tar.xz" = { uri = "https://download.savannah.nongnu.org/releases/dmidecode/dmidecode-3.7.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "s:sbin:bin:g" Makefile
+make prefix=/usr CFLAGS="${CFLAGS}"
+make prefix=/usr DESTDIR="{install_dir}" install
+'''

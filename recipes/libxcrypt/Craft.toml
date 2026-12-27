@@ -1,0 +1,16 @@
+[package]
+name = "libxcrypt"
+version = "4.5.2"
+about = "Modern library for one-way hashing of passwords"
+
+[sources]
+"libxcrypt-4.5.2.tar.xz" = { uri = "https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz" }
+"0001-libxcrypt-workspace.patch" = { path = "0001-libxcrypt-workspace.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+compiler_rt = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-hashes=strong,glibc", "--enable-obsolete-api=glibc", "--disable-failure-tokens"]
+env = { LDFLAGS = "-Wl,--undefined-version" }

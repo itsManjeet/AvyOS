@@ -1,0 +1,39 @@
+[package]
+name = "openjdk-jre"
+version = "22.0.2"
+about = "open-source implementation of Oracle's Java Standard Edition platform [RUNTIME]"
+
+[dependencies]
+alsa-lib = "*"
+cpio = "*"
+cups = "*"
+unzip = "*"
+which = "*"
+libx11 = "*"
+libxext = "*"
+libxrandr = "*"
+libxrender = "*"
+libxt = "*"
+libxtst = "*"
+zip = "*"
+giflib = "*"
+lcms = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+
+[build-dependencies]
+openjdk = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+for bin in java jfr jrunscript jwebserver keytool rmiregistry ; do
+  install -v -D -m 0755 /usr/lib/openjdk/bin/${bin} -t {install_dir}/usr/lib/openjdk/bin/
+done
+
+mkdir -p {install_dir}/usr/lib/openjdk/lib/
+cp /usr/lib/openjdk/lib/*.so {install_dir}/usr/lib/openjdk/lib/
+cp -ar /usr/lib/openjdk/lib/{jfr,jrt-fs.jar,jspawnhelper,jvm.cfg,modules,psfont*,security,server,tzdb.dat} {install_dir}/usr/lib/openjdk/lib/
+
+install -v -D -m 0755 /etc/profile.d/openjdk.sh {install_dir}/etc/profile.d/openjdk.sh
+'''

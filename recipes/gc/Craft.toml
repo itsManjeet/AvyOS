@@ -1,0 +1,13 @@
+[package]
+name = "gc"
+version = "8.2.6"
+about = "A garbage collector for C and C++"
+
+[sources]
+"gc-8.2.6.tar.gz" = { uri = "https://github.com/ivmai/bdwgc/releases/download/v8.2.6/gc-8.2.6.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[build-configuration]
+configure = ["--enable-cplusplus", "--disable-static"]

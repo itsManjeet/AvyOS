@@ -1,0 +1,11 @@
+[package]
+name = "nettle"
+version = "4.0"
+about = "A low-level cryptographic library that is designed to fit easily in many contexts"
+
+[sources]
+"nettle-4.0.tar.gz" = { uri = "https://ftp.gnu.org/gnu/nettle/nettle-4.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+libgmp = "*"

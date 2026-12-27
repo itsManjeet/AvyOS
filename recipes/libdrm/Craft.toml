@@ -1,0 +1,17 @@
+[package]
+name = "libdrm"
+version = "2.4.133"
+about = "Library for accessing the DRM"
+
+[sources]
+"libdrm-2.4.133.tar.xz" = { uri = "https://dri.freedesktop.org/libdrm/libdrm-2.4.133.tar.xz" }
+
+[dependencies]
+libc = "*"
+libpciaccess = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dudev=true", "-Dvalgrind=disabled"]

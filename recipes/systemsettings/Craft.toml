@@ -1,0 +1,17 @@
+[package]
+name = "systemsettings"
+version = "6.0.5"
+about = "Plasma systemsettings"
+
+[sources]
+"systemsettings-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/systemsettings-6.0.5.tar.xz" }
+
+[dependencies]
+plasma-workspace = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

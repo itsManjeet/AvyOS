@@ -1,0 +1,28 @@
+[package]
+name = "dracut"
+version = "111"
+about = "An event driven initramfs infrastructure"
+
+[dependencies]
+bash = "*"
+coreutils = "*"
+binutils = "*"
+cpio = "*"
+findutils = "*"
+grep = "*"
+gzip = "*"
+kmod = "*"
+pkg-config = "*"
+procps-ng = "*"
+sed = "*"
+systemd = "*"
+util-linux = "*"
+xz = "*"
+zstd = "*"
+lsof = "*"
+
+[host-dependencies]
+rustc = "*"
+
+[build-configuration]
+configure = ["--disable-documentation"]

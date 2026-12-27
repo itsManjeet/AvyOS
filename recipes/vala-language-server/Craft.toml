@@ -1,0 +1,12 @@
+[package]
+name = "vala-language-server"
+version = "0.48.7"
+about = "Language server for vala"
+
+[dependencies]
+libgee = "*"
+jsonrpc-glib = "*"
+vala = "*"
+
+[host-dependencies]
+meson = "*"

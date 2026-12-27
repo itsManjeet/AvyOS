@@ -1,0 +1,13 @@
+[package]
+name = "cppunit"
+version = "1.15.1"
+about = "A C++ unit testing framework"
+
+[sources]
+"cppunit-1.15.1.tar.gz" = { uri = "https://dev-www.libreoffice.org/src/cppunit-1.15.1.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

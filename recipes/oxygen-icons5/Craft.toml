@@ -1,0 +1,16 @@
+[package]
+name = "oxygen-icons5"
+version = "6.0.5"
+about = "KF5 oxygen-icons5"
+
+[sources]
+"oxygen-icons5-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/oxygen-icons5-6.0.5.tar.xz" }
+
+[dependencies]
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

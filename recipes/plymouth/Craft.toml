@@ -1,0 +1,25 @@
+[package]
+name = "plymouth"
+version = "24.004.60"
+release = "2"
+about = "A graphical boot splash screen with KMS"
+
+[sources]
+"plymouth-24.004.60.tar.gz" = { uri = "https://gitlab.freedesktop.org/plymouth/plymouth/-/archive/24.004.60/plymouth-24.004.60.tar.gz" }
+
+[dependencies]
+libdrm = "*"
+pango = "*"
+gtk3 = "*"
+systemd = "*"
+libevdev = "*"
+branding = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+
+[build-configuration]
+configure = ["-Dlogo=/usr/share/icons/plymouth-avyos.png"]
+install = "install -D -m 0644 /usr/share/icons/plymouth-avyos.png {install_dir}/usr/share/plymouth/themes/spinner/watermark.png"
+# pre-script: # sed -i 's/dracut -f/mkinitramfs/' scripts/plymouth-update-initrd
+# pre-script: sed -i 's/^Theme=spinner$/Theme=bgrt/' src/plymouthd.defaults

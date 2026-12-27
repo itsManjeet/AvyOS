@@ -1,0 +1,18 @@
+[package]
+name = "python-trove-classifiers"
+version = "2026.1.14.14"
+about = "Package to encompass all valid PyPI classifiers used to categorize projects and releases per PEP 301"
+
+[sources]
+"trove_classifiers-2026.1.14.14.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/t/trove_classifiers/trove_classifiers-2026.1.14.14.tar.gz" }
+
+[dependencies]
+python = "*"
+python-setuptools-scm = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "python"

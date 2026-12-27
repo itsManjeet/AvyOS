@@ -1,0 +1,27 @@
+[package]
+name = "gettext"
+version = "1.0"
+about = "Utilities for internationalization and localization"
+
+[sources]
+"gettext-1.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.xz" }
+
+[dependencies]
+acl = "*"
+libunistring = "*"
+libxml2 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+autoreconf --force
+
+./configure --prefix=/usr \
+  --with-xz \
+  --without-included-gettext
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+
+chmod -v 0755 {install_dir}/usr/lib/preloadable_libintl.so
+'''
+env = { NO_BUILD_DIR = "1" }

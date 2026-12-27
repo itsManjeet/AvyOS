@@ -1,0 +1,10 @@
+[package]
+name = "libslirp"
+version = "4.9.1"
+about = "user-mode networking library used by virtual machines, containers or various tools"
+
+[sources]
+"libslirp-v4.9.1.tar.bz2" = { uri = "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.1/libslirp-v4.9.1.tar.bz2" }
+
+[dependencies]
+glib = "*"

@@ -1,0 +1,15 @@
+[package]
+name = "smproxy"
+version = "1.0.8"
+about = "Allows X applications that do not support X11R6 session management to participate in an X11R6 session"
+
+[sources]
+"smproxy-1.0.8.tar.xz" = { uri = "https://www.x.org/pub/individual/app/smproxy-1.0.8.tar.xz" }
+
+[dependencies]
+libsm = "*"
+libxmu = "*"
+libxt = "*"
+
+[build-dependencies]
+util-macros = "*"

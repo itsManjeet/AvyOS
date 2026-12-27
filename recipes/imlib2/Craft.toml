@@ -1,0 +1,19 @@
+[package]
+name = "imlib2"
+version = "1.12.6"
+about = "Library for image file manipulation"
+
+[sources]
+"imlib2-1.12.6.tar.xz" = { uri = "https://downloads.sourceforge.net/enlightenment/imlib2-1.12.6.tar.xz" }
+
+[dependencies]
+bzip2 = "*"
+freetype = "*"
+giflib = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+libwebp = "*"
+libxext = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc/imlib2", "--x-libraries=/usr/lib", "--enable-amd64"]

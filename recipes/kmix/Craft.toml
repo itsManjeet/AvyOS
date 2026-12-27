@@ -1,0 +1,16 @@
+[package]
+name = "kmix"
+version = "26.04.1"
+about = "KF5 based sound mixer application"
+
+[sources]
+"kmix-26.04.1.tar.xz" = { uri = "https://download.kde.org/stable/release-service/26.04.1/src/kmix-26.04.1.tar.xz" }
+
+[dependencies]
+meta-kf5 = "*"
+alsa-lib = "*"
+libcanberra = "*"
+pulseaudio = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-Wno-dev"]

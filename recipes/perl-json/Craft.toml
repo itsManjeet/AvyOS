@@ -1,0 +1,10 @@
+[package]
+name = "perl-json"
+version = "4.1"
+about = "JSON provides a simple wrapper for JSON::XS-compatible modules with some additional features."
+
+[sources]
+"JSON-4.1.tar.gz" = { uri = "https://www.cpan.org/authors/id/I/IS/ISHIGAKI/JSON-4.1.tar.gz" }
+
+[dependencies]
+perl = "*"

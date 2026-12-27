@@ -1,0 +1,29 @@
+[package]
+name = "po4a"
+version = "0.74"
+about = "Tools for helping translation of documentation"
+
+[dependencies]
+gettext = "*"
+perl = "*"
+perl-unicode-linebreak = "*"
+perl-yaml-tiny = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+perl-locale-gettext = "*"
+perl-module-build = "*"
+perl-pod-parser = "*"
+perl-sgmls = "*"
+perl-term-readkey = "*"
+perl-text-wrapi18n = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+perl Build.PL installdirs=vendor create_packlist=0
+LC_ALL=en_IN.UTF-8 perl Build
+perl Build destdir={install_dir} install
+
+find "{install_dir}" -name .packlist -o -name perllocal.pod -delete
+'''

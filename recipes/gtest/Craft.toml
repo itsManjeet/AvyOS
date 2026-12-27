@@ -1,0 +1,14 @@
+[package]
+name = "gtest"
+version = "1.17.0"
+about = "Google Test C++ testing utility"
+
+[sources]
+"release-1.17.0.tar.gz" = { uri = "https://github.com/google/googletest/archive/refs/tags/release-1.17.0.tar.gz" }
+
+[host-dependencies]
+cmake = "*"
+python = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=ON"]

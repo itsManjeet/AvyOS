@@ -1,0 +1,10 @@
+[package]
+name = "lcms"
+version = "2.18"
+about = "Little Color Management System is a small-footprint color management engine"
+
+[sources]
+"lcms2-2.18.tar.gz" = { uri = "https://downloads.sourceforge.net/lcms/lcms2-2.18.tar.gz" }
+
+[dependencies]
+libtiff = "*"

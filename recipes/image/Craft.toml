@@ -1,0 +1,190 @@
+[package]
+name = "image"
+version = "0.0.0"
+release = "2"
+about = "System Image"
+
+[build-dependencies]
+cryptsetup = "*"
+squashfs-tools = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+chroot %{include-root} /bin/bash -e << "EOT"
+for i in /usr/share/pkgupd/manifest/*/integration ; do
+  sh -e $i
+done
+
+rm -rf /install-root
+
+ln -sfv /usr/share/zoneinfo/UTC /etc/
+
+# TODO: FIX external/pam integration
+chmod 4755 /usr/bin/unix_chkpwd
+
+echo -e "\nGTK_CSD=1" >> /etc/environment
+
+sed -i 's/enable systemd-homed.service//g' /usr/lib/systemd/system-preset/90-systemd.preset
+sed -i 's/enable systemd-homed-activate.service//g' /usr/lib/systemd/system-preset/90-systemd.preset
+EOT
+
+# We are using our own pam config
+rm -rf %{include-root}/usr/lib/pam.d/systemd-user %{include-root}/usr/lib/pam.d/other
+
+cp -rlTP %{include-root}/etc/pam.d %{include-root}/usr/lib/pam.d
+rm -rf %{include-root}/etc/pam.d
+
+rm -rf %{include-root}//usr/share/factory//etc
+mkdir -p %{include-root}//usr/share/factory
+cp -aT %{include-root}//etc %{include-root}//usr/share/factory//etc
+install -v -D -m 0644 /dev/stdin %{include-root}//usr/lib/tmpfiles.d/00-avyos-etc.conf << "EOF"
+C /etc/ModemManager
+C /etc/NetworkManager
+C /etc/UPower
+C /etc/X11
+C /etc/alsa
+C /etc/anthy-conf
+C /etc/appstream.conf
+C /etc/audit
+C /etc/avahi
+C /etc/bash_completion.d
+C /etc/bashrc
+C /etc/bindresvport.blacklist
+C /etc/binfmt.d
+C /etc/cups
+C /etc/cupshelpers
+C /etc/dbus-1
+C /etc/dconf
+C /etc/debuginfod
+C /etc/default
+C /etc/dracut.conf.d
+C /etc/e2scrub.conf
+C /etc/environment
+C /etc/ethertypes
+C /etc/fish
+C /etc/flatpak
+C /etc/fonts
+C /etc/fstab
+C /etc/fuse.conf
+C /etc/fwupd
+C /etc/gamemode.ini
+C /etc/gdm
+C /etc/geoclue
+C /etc/grub.d
+C /etc/gss
+C /etc/gtk-3.0
+C /etc/hosts
+C /etc/init.d
+C /etc/iscsi
+C /etc/isns
+C /etc/kernel
+C /etc/ld.so.conf
+C /etc/libaudit.conf
+C /etc/libblockdev
+C /etc/libinput
+C /etc/libnl
+C /etc/libsmbios
+C /etc/lightdm
+C /etc/locale.conf
+C /etc/localtime
+C /etc/login.defs
+C /etc/logrotate.d
+C /etc/lvm
+C /etc/man_db.conf
+C /etc/mke2fs.conf
+C /etc/modules-load.d
+C /etc/moduli
+C /etc/netconfig
+C /etc/nscd.conf
+C /etc/openfortivpn
+C /etc/openldap
+C /etc/opensc.conf
+C /etc/pkcs11
+C /etc/pki
+C /etc/plymouth
+C /etc/polkit-1
+C /etc/profile
+C /etc/profile.d
+C /etc/protocols
+C /etc/pulse
+C /etc/rc_keymaps
+C /etc/rc_maps.cfg
+C /etc/rpc
+C /etc/rygel.conf
+C /etc/samba
+C /etc/sane.d
+C /etc/securetty
+C /etc/security
+C /etc/services
+C /etc/shells
+C /etc/skel
+C /etc/speech-dispatcher
+C /etc/ssh_config
+C /etc/sshd_config
+C /etc/ssl
+C /etc/subgid
+C /etc/subuid
+C /etc/sudo.conf
+C /etc/sudo_logsrvd.conf
+C /etc/sudoers
+C /etc/sudoers.d
+C /etc/sudoers.dist
+C /etc/sysctl.d
+C /etc/tpm2-tss
+C /etc/udev
+C /etc/udisks2
+C /etc/uresourced.conf
+C /etc/vdpau_wrapper.cfg
+C /etc/xattr.conf
+C /etc/xdg
+C /etc/xml
+C /etc/xtables.conf
+C /etc/zsh
+L /etc/os-release - - - - /usr/lib/os-release
+C! /etc/audit
+C! /etc/pam.d
+C! /etc/security
+C! /etc/subgid
+C! /etc/subuid
+C! /etc/systemd/coredump.conf
+C! /etc/systemd/homed.conf
+C! /etc/systemd/journal-upload.conf
+C! /etc/systemd/journald.conf
+C! /etc/systemd/logind.conf
+C! /etc/systemd/networkd.conf
+C! /etc/systemd/oomd.conf
+C! /etc/systemd/pstore.conf
+C! /etc/systemd/resolved.conf
+C! /etc/systemd/sleep.conf
+C! /etc/systemd/system.conf
+C! /etc/systemd/timesyncd.conf
+C! /etc/systemd/user.conf
+C! /etc/issue.net
+EOF
+
+install -Dm644 /dev/stdin %{include-root}//usr/lib/os-release << "EOF"
+NAME=avyos
+VERSION=0.0.0
+ID=avyos
+PRETTY_NAME="avyos 0.0.0 %{channel}"
+HOME_URL="https://avyos.dev"
+SUPPORT_URL="https://avyos.dev/support"
+BUG_REPORT_URL="https://avyos.dev/bug-report"
+IMAGE_VERSION=0.0.0
+EOF
+
+mkdir -p {install_dir}
+mksquashfs %{include-root}//usr {install_dir}/usr_0.0.0.squashfs
+
+veritysetup format --salt="%{salt}" {install_dir}/usr_0.0.0.squashfs {install_dir}/usr_0.0.0.verity | sed '/^Root hash:[[:space:]]*/{;s///;q;};d' > {install_dir}/usr-root-hash.txt
+
+usr_part_uuid="$(cat "{install_dir}/usr-root-hash.txt" | sed -E 's/^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12}).*/\1\2\3\4\5/')"
+mv "{install_dir}/usr_0.0.0.squashfs" "{install_dir}/usr_0.0.0_${usr_part_uuid}.squashfs"
+ln -s "usr_0.0.0_${usr_part_uuid}.squashfs" '{install_dir}/usr.squashfs'
+
+usr_verity_part_uuid="$(cat "{install_dir}/usr-root-hash.txt" | sed -E 's/.*([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/\1\2\3\4\5/')"
+mv "{install_dir}/usr_0.0.0.verity" "{install_dir}/usr_0.0.0_${usr_verity_part_uuid}.verity"
+chmod 0644 "{install_dir}/usr_0.0.0_${usr_verity_part_uuid}.verity"
+ln -s "usr_0.0.0_${usr_verity_part_uuid}.verity" '{install_dir}/usr.verity'
+'''

@@ -1,0 +1,52 @@
+[package]
+name = "ncurses"
+version = "6.5"
+about = "System V Release 4.0 curses emulation library"
+
+[sources]
+"ncurses-6.5.tar.gz" = { uri = "https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+shared = { default = "OFF", option = "--without-shared" }
+widec = { default = "ON", option = "--enable-widec" }
+
+[build-configuration]
+inherit = "autotools"
+configure = [
+    "--with-normal",
+    "--without-cxx-binding",
+    "--without-debug",
+    "--without-ada",
+    "--without-manpages",
+    "--without-tests",
+    "--disable-stripping",
+    "--enable-pc-files",
+    "--with-pkg-config-libdir=/usr/lib/pkgconfig",
+]
+install = """
+set -e
+cd "{install_dir}/usr/lib"
+for lib in ncurses tinfo form menu panel; do
+  if [ -f "lib${lib}w.a" ]; then
+    ln -sf "lib${lib}w.a" "lib${lib}.a"
+  fi
+  if [ -f "lib${lib}w.so" ]; then
+    ln -sf "lib${lib}w.so" "lib${lib}.so"
+  fi
+done
+[ -f libncursesw.a ] && ln -sf libncursesw.a libcurses.a
+[ -f libncursesw.so ] && ln -sf libncursesw.so libcurses.so
+if [ -d "{install_dir}/usr/include/ncursesw" ]; then
+  for h in "{install_dir}/usr/include/ncursesw"/*.h; do
+    ln -sf "ncursesw/$(basename "$h")" "{install_dir}/usr/include/$(basename "$h")"
+  done
+fi
+"""

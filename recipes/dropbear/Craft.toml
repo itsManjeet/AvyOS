@@ -1,0 +1,23 @@
+[package]
+name = "dropbear"
+version = "2024.86"
+about = "Lightweight SSH server and client"
+
+[sources]
+"dropbear-2024.86.tar.bz2" = { uri = "https://matt.ucc.asn.au/dropbear/releases/dropbear-2024.86.tar.bz2" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+zlib = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+static = { default = "ON", option = "--enable-static" }
+zlib = { default = "ON", option = "--enable-zlib" }
+
+[build-configuration]
+inherit = "autotools"

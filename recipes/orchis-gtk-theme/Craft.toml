@@ -1,0 +1,23 @@
+[package]
+name = "orchis-gtk-theme"
+version = "2024-05-05"
+about = "Orchis is a [Material Design](https://material.io) theme for GNOME/GTK based desktop environments."
+
+[build-dependencies]
+sassc = "*"
+librsvg = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/themes
+./parse-sass.sh
+./install.sh            \
+  --size standard       \
+  --name Orchis         \
+  --round 3px           \
+  --theme all           \
+  --color light dark    \
+  --tweaks primary      \
+  --dest {install_dir}/usr/share/themes
+'''

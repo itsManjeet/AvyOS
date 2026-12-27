@@ -1,0 +1,10 @@
+[package]
+name = "tcc"
+version = "0.9.27"
+about = "Tiny C Compiler"
+
+[sources]
+"tcc-0.9.27.tar.bz2" = { uri = "https://download.savannah.nongnu.org/releases/tinycc/tcc-0.9.27.tar.bz2" }
+
+[build-dependencies]
+libc = "*"

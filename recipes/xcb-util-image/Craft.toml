@@ -1,0 +1,15 @@
+[package]
+name = "xcb-util-image"
+version = "0.4.1"
+about = "Additional extensions to the XCB library"
+
+[sources]
+"xcb-util-image-0.4.1.tar.xz" = { uri = "https://xcb.freedesktop.org/dist/xcb-util-image-0.4.1.tar.xz" }
+
+[dependencies]
+libxcb = "*"
+xcb-util = "*"
+
+[build-dependencies]
+xorgproto = "*"
+util-macros = "*"

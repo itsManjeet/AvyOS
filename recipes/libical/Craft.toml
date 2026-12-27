@@ -1,0 +1,24 @@
+[package]
+name = "libical"
+version = "3.0.20"
+about = "Implementation of the iCalendar protocols and data formats"
+
+[sources]
+"libical-3.0.20.tar.gz" = { uri = "https://github.com/libical/libical/releases/download/v3.0.20/libical-3.0.20.tar.gz" }
+
+[dependencies]
+glib = "*"
+icu = "*"
+libxml2 = "*"
+
+[build-dependencies]
+python-gobject = "*"
+
+[host-dependencies]
+cmake = "*"
+gtk-doc = "*"
+vala = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_LIBEXECDIR=/usr/lib", "-DSHARED_ONLY=yes", "-DICAL_GLIB_VAPI=false", "-DICAL_BUILD_DOCS=no", "-DGOBJECT_INTROSPECTION=false"]

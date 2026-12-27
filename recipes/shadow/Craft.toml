@@ -1,0 +1,29 @@
+[package]
+name = "shadow"
+version = "4.19.4"
+about = "Programs for handling passwords in a secure way"
+
+[sources]
+"shadow-4.19.4.tar.xz" = { uri = "https://github.com/shadow-maint/shadow/releases/download/4.19.4/shadow-4.19.4.tar.xz" }
+
+[dependencies]
+acl = "*"
+libcap = "*"
+pam = "*"
+bash = "*"
+libxcrypt = "*"
+
+[build-configuration]
+configure = ["--with-libpam", "--with-group-name-max-length=32", "--without-selinux", "--without-libbsd", "--with-bcrypt", "--with-yescrypt", "--without-audit"]
+install = '''
+mv {install_dir}/usr/sbin/* {install_dir}/usr/bin/
+rmdir {install_dir}/usr/sbin
+'''
+# pre-script: sed -i "s/groups\$(EXEEXT) //" src/Makefile.in
+# pre-script: find man -name Makefile.in -exec sed -i "s/groups\.1 / /"   {} \;
+# pre-script: find man -name Makefile.in -exec sed -i "s/getspnam\.3 / /" {} \;
+# pre-script: find man -name Makefile.in -exec sed -i "s/passwd\.5 / /"   {} \;
+# pre-script: sed -e "s@#ENCRYPT_METHOD DES@ENCRYPT_METHOD SHA512@" \
+# pre-script:     -e "s@/var/spool/mail@/var/mail@"                 \
+# pre-script:     -e "/PATH=/{s@/sbin:@@;s@/bin:@@}"                \
+# pre-script:     -i etc/login.defs

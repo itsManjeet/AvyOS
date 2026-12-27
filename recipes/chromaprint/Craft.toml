@@ -1,0 +1,18 @@
+[package]
+name = "chromaprint"
+version = "1.6.0"
+about = "Library for extracting fingerprints from any audio source"
+
+[sources]
+"chromaprint-1.6.0.tar.gz" = { uri = "https://github.com/acoustid/chromaprint/archive/v1.6.0/chromaprint-1.6.0.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+ffmpeg = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DBUILD_TESTS=ON", "-DBUILD_TOOLS=ON", "-Wno-dev"]

@@ -1,0 +1,24 @@
+[package]
+name = "guile"
+version = "3.0.11"
+about = "Portable, embeddable Scheme implementation written in C"
+
+[sources]
+"guile-3.0.11.tar.gz" = { uri = "https://ftp.gnu.org/pub/gnu/guile/guile-3.0.11.tar.gz" }
+
+[dependencies]
+gc = "*"
+libgmp = "*"
+libffi = "*"
+libtool = "*"
+libunistring = "*"
+ncurses = "*"
+texinfo = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--disable-error-on-warning"]
+install = '''
+rm "${install-root}"/usr/lib/libguile-2.?.so.*-gdb.scm
+'''
+# pre-script: sed -e '/test-out-of-memory/d' -i test-suite/standalone/Makefile.am
+# pre-script: autoreconf -if

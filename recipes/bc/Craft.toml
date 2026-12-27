@@ -1,0 +1,16 @@
+[package]
+name = "bc"
+version = "1.07.1"
+about = "An arbitrary precision calculator language"
+
+[sources]
+"bc-1.07.1.tar.gz" = { uri = "https://ftp.gnu.org/gnu/bc/bc-1.07.1.tar.gz" }
+
+[dependencies]
+readline = "*"
+
+[build-dependencies]
+ed = "*"
+
+[build-configuration]
+configure = ["--with-readline"]

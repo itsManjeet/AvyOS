@@ -1,0 +1,13 @@
+[package]
+name = "zsh-autosuggestions"
+version = "0.7.1"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/ohmyzsh/custom/plugins/zsh-autosuggestions
+cp -r *  {install_dir}/usr/share/ohmyzsh/custom/plugins/zsh-autosuggestions/
+'''

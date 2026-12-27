@@ -1,0 +1,18 @@
+[package]
+name = "kross"
+version = "6.2.0"
+about = "KF5 kross"
+
+[sources]
+"kross-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kross-6.2.0.tar.xz" }
+"1-kross-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/portingAids/kross-6.2.0.tar.xz" }
+
+[dependencies]
+kparts = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

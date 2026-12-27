@@ -1,0 +1,18 @@
+[package]
+name = "zenity"
+version = "4.2.2"
+about = "GNOME port of dialog which allows you to display GTK+ dialog boxes from the command line and shell scripts"
+
+[sources]
+"zenity-4.2.2.tar.xz" = { uri = "https://download.gnome.org/sources/zenity/4.2/zenity-4.2.2.tar.xz" }
+
+[dependencies]
+gtk4 = "*"
+libadwaita = "*"
+pango = "*"
+
+[host-dependencies]
+itstool = "*"
+
+[build-configuration]
+configure = ["-Dmanpage=false"]

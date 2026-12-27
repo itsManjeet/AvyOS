@@ -1,0 +1,38 @@
+[package]
+name = "xfdesktop"
+version = "4.20.2"
+release = "8"
+about = "Xfce desktop manager"
+
+[sources]
+"xfdesktop-4.20.2.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.2.tar.bz2" }
+
+[dependencies]
+libwnck = "*"
+libnotify = "*"
+startup-notification = "*"
+thunar = "*"
+exo = "*"
+libxfce4windowing = "*"
+garcon = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Ddefault-backdrop-filename=backgrounds/default.jpg"]
+install = '''
+install -vDm 0644 /dev/stdin {install_dir}/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml << "EOF"
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="desktop-icons" type="empty">
+    <property name="icon-size" type="uint" value="64"/>
+    <property name="gravity" type="int" value="1"/>
+    <property name="file-icons" type="empty">
+      <property name="show-filesystem" type="bool" value="false"/>
+    </property>
+  </property>
+  <property name="desktop-menu" type="empty">
+    <property name="show" type="bool" value="false"/>
+  </property>
+</channel>
+EOF
+'''

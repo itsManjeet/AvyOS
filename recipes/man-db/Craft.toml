@@ -1,0 +1,18 @@
+[package]
+name = "man-db"
+version = "2.13.1"
+about = "Programs for finding and viewing man pages"
+
+[sources]
+"man-db-2.13.1.tar.xz" = { uri = "https://download-mirror.savannah.gnu.org/releases/man-db/man-db-2.13.1.tar.xz" }
+
+[dependencies]
+bash = "*"
+gdbm = "*"
+groff = "*"
+less = "*"
+libpipeline = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--disable-setuid", "--enable-cache-owner=bin"]

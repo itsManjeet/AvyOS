@@ -1,0 +1,17 @@
+[package]
+name = "gnome-autoar"
+version = "0.4.5"
+about = "Package provides a framework for automatic archive extraction, compression, and management"
+
+[sources]
+"gnome-autoar-0.4.5.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-autoar/0.4/gnome-autoar-0.4.5.tar.xz" }
+
+[dependencies]
+libarchive = "*"
+gtk3 = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dvapi=true", "-Dtests=true"]

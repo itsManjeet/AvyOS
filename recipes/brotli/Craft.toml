@@ -1,0 +1,21 @@
+[package]
+name = "brotli"
+version = "1.2.0"
+about = "Generic purpose lossless compression algorithm"
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+
+[build-dependencies]
+gcc = "*"
+python-setuptools = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=True"]
+install = "python setup.py install --skip-build -O1 --root={install_dir}"
+# pre-script: python setup.py build

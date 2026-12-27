@@ -1,0 +1,13 @@
+[package]
+name = "libmpd"
+version = "11.8.17"
+about = "Signal based wrapper around libmpdclient"
+
+[sources]
+"libmpd-11.8.17.tar.gz" = { uri = "https://download.sarine.nl/Programs/gmpc/11.8/libmpd-11.8.17.tar.gz" }
+"0001-fix-return-value.patch" = { path = "0001-fix-return-value.patch", patch = true, strip = 1 }
+"0002-include-config.h.patch" = { path = "0002-include-config.h.patch", patch = true, strip = 1 }
+"0003-fix-comparison.patch" = { path = "0003-fix-comparison.patch", patch = true, strip = 1 }
+
+[dependencies]
+glib = "*"

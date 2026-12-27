@@ -1,0 +1,16 @@
+[package]
+name = "gdb"
+version = "17.1"
+about = "GNU debugger"
+
+[sources]
+"gdb-17.1.tar.xz" = { uri = "https://ftp.gnu.org/gnu/gdb/gdb-17.1.tar.xz" }
+
+[dependencies]
+python-six = "*"
+
+[host-dependencies]
+texinfo = "*"
+
+[build-configuration]
+configure = ["--with-system-readline", "--with-python=/usr/bin/python3", "--disable-nls"]

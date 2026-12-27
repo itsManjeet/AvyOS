@@ -1,0 +1,32 @@
+[package]
+name = "runc"
+version = "1.4.2"
+release = "1"
+about = "A lightweight universal runtime container"
+
+[sources]
+"runc-1.4.2.tar.gz" = { uri = "https://github.com/opencontainers/runc/archive/v1.4.2/runc-1.4.2.tar.gz" }
+
+[dependencies]
+libseccomp = "*"
+
+[host-dependencies]
+go = "*"
+git = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export GO111MODULE=auto
+mkdir -p src/github.com/opencontainers
+cd src/github.com/opencontainers
+ln -sf {build_dir}/runc-1.4.2 runc
+cd runc
+export GOPATH={build_dir}
+export BUILDTAGS="seccomp"
+make COMMIT=b9ee9c6314599f1b4a7f497e1f1f856fe433d3b7
+
+install -D -m 0755 runc {install_dir}/usr/bin/runc
+#install -d -m 0755 {install_dir}/usr/share/man/man8
+# install -m 0644 {build_dir}/man8/* {install_dir}/usr/share/man/man8/
+'''

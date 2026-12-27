@@ -1,0 +1,10 @@
+[package]
+name = "libpipeline"
+version = "1.5.8"
+about = "Library for manipulating pipelines of subprocesses in a flexible and convenient way"
+
+[sources]
+"libpipeline-1.5.8.tar.gz" = { uri = "https://download.savannah.gnu.org/releases/libpipeline/libpipeline-1.5.8.tar.gz" }
+
+[dependencies]
+libc = "*"

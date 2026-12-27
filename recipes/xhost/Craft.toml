@@ -1,0 +1,14 @@
+[package]
+name = "xhost"
+version = "1.0.10"
+about = "Server access control program for X"
+
+[sources]
+"xhost-1.0.10.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xhost-1.0.10.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+libxmu = "*"
+
+[build-dependencies]
+util-macros = "*"

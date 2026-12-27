@@ -1,0 +1,16 @@
+[package]
+name = "cargo-c"
+version = "0.10.22"
+release = "2"
+about = "cargo subcommand to build and install C-ABI compatible dynamic and static libraries"
+
+[sources]
+"cargo-c-0.10.22.tar.gz" = { uri = "https://github.com/lu-zero/cargo-c/archive/v0.10.22/cargo-c-0.10.22.tar.gz" }
+
+[dependencies]
+rustc = "*"
+libssh = "*"
+
+[build-configuration]
+install = "install -D -v -m 755 target/release/cargo-{capi,cbuild,cinstall,ctest} -t {install_dir}/usr/bin"
+env = { LIBSSH2_SYS_USE_PKG_CONFIG = "1", LIBSQLITE3_SYS_USE_PKG_CONFIG = "1" }

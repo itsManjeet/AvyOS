@@ -1,0 +1,58 @@
+[package]
+name = "swayfx"
+version = "0.5.3"
+about = "Sway, but with eye candy!"
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+libevdev = "*"
+libinput = "*"
+json-c = "*"
+scenefx = "*"
+systemd = "*"
+wayland = "*"
+wlroots = "*"
+libxcb = "*"
+libxkbcommon = "*"
+pango = "*"
+pcre = "*"
+seatd = "*"
+
+[build-dependencies]
+scdoc = "*"
+setconf = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-Dsd-bus-provider=libsystemd", "-Dwerror=false", "-Db_ndebug=true"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/etc/sway/config.d/50-systemd-user.conf << "EOF"
+exec systemctl --user set-environment XDG_CURRENT_DESKTOP=sway
+exec systemctl --user import-environment DISPLAY \
+                                         SWAYSOCK \
+                                         WAYLAND_DISPLAY \
+                                         XDG_CURRENT_DESKTOP
+
+exec hash dbus-update-activation-environment 2>/dev/null && \
+     dbus-update-activation-environment --systemd DISPLAY \
+                                                  SWAYSOCK \
+                                                  XDG_CURRENT_DESKTOP=sway \
+                                                  WAYLAND_DISPLAY
+
+EOF
+
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/share/xdg-desktop-portal/sway-portals.conf << "EOF"
+[preferred]
+default=gtk
+org.freedesktop.impl.portal.ScreenCast=wlr
+org.freedesktop.impl.portal.Screenshot=wlr
+EOF
+
+install -v -D -m 0644 LICENSE -t {install_dir}/usr/share/doc/swayfx/
+'''
+# pre-script: sed -i "s/branch \\\'@1@\\\'/avyos/g" meson.build

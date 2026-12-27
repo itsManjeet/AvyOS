@@ -1,0 +1,35 @@
+[package]
+name = "evolution-data-server"
+version = "3.60.1"
+about = "A unified backend for programs that work with contacts, tasks, and calendar information"
+
+[sources]
+"evolution-data-server-3.60.1.tar.xz" = { uri = "https://download.gnome.org/sources/evolution-data-server/3.60/evolution-data-server-3.60.1.tar.xz" }
+
+[dependencies]
+gcr = "*"
+libical = "*"
+libsecret = "*"
+nss = "*"
+sqlite = "*"
+gnome-online-accounts = "*"
+gobject-introspection = "*"
+gtk3 = "*"
+icu = "*"
+libcanberra = "*"
+libgdata = "*"
+libgweather = "*"
+libldap = "*"
+enchant = "*"
+krb5 = "*"
+
+[build-dependencies]
+openldap = "*"
+
+[host-dependencies]
+vala = "*"
+gtk-doc = "*"
+gperf = "*"
+
+[build-configuration]
+configure = ["-DPORT=GTK", "-DENABLE_VALA_BINDINGS=ON", "-DENABLE_INSTALLED_TESTS=ON", "-DENABLE_GOOGLE=ON", "-DWITH_OPENLDAP=ON", "-DWITH_KRB5=ON", "-DENABLE_OAUTH2_WEBKITGTK4=OFF", "-DENABLE_INTROSPECTION=ON", "-DENABLE_GTK_DOC=OFF", "-DLIBEXEC_INSTALL_DIR=/usr/lib", "-DSYSCONF_INSTALL_DIR=/etc"]

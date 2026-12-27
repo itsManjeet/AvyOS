@@ -1,0 +1,31 @@
+[package]
+name = "gdm"
+version = "46.2"
+about = "A system service that is responsible for providing graphical logins and managing local and remote displays"
+
+[sources]
+"gdm-46.2.tar.xz" = { uri = "https://download.gnome.org/sources/gdm/46.2/gdm-46.2.tar.xz" }
+
+[dependencies]
+accountsservice = "*"
+gtk3 = "*"
+iso-codes = "*"
+libcanberra = "*"
+libdaemon = "*"
+pam = "*"
+systemd = "*"
+dconf = "*"
+
+[host-dependencies]
+itstool = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dgdm-xsession=true", "-Ddefault-pam-config=lfs"]
+install = '''
+install -Dm644 /dev/stdin {install_dir}/usr/lib/sysusers.d/gdm.conf << "EOF"
+g gdm 21 -
+u gdm 21 "Gnome Display Manager" /var/lib/gdm
+EOF
+
+sed -e "/user = gdm/ s/^#*/#/" -i {install_dir}/etc/pam.d/gdm-launch-environment
+'''

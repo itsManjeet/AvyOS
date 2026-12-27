@@ -1,0 +1,13 @@
+[package]
+name = "uchardet"
+version = "0.0.8"
+about = "An encoding detectory library"
+
+[sources]
+"uchardet-0.0.8.tar.xz" = { uri = "https://www.freedesktop.org/software/uchardet/releases/uchardet-0.0.8.tar.xz" }
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBUILD_STATIC=OFF", "-Wno-dev"]

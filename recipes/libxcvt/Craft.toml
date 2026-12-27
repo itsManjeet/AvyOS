@@ -1,0 +1,10 @@
+[package]
+name = "libxcvt"
+version = "0.1.3"
+about = "Library providing a standalone version of the X server implementation of the VESA CVT standard timing modelines generator"
+
+[sources]
+"libxcvt-0.1.3.tar.xz" = { uri = "https://xorg.freedesktop.org/releases/individual/lib/libxcvt-0.1.3.tar.xz" }
+
+[dependencies]
+libc = "*"

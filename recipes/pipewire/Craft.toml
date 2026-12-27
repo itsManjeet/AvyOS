@@ -1,0 +1,20 @@
+[package]
+name = "pipewire"
+version = "1.6.4"
+about = "A server and user-space API to handle multimedia pipelines"
+
+[sources]
+"pipewire-1.6.4.tar.bz2" = { uri = "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.4/pipewire-1.6.4.tar.bz2" }
+
+[dependencies]
+bluez = "*"
+ffmpeg = "*"
+gstreamer = "*"
+libva = "*"
+pulseaudio = "*"
+sbc = "*"
+sdl = "*"
+v4l-utils = "*"
+
+[build-configuration]
+configure = ["-Dsession-managers=[]", "--buildtype=release"]

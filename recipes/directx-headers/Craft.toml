@@ -1,0 +1,11 @@
+[package]
+name = "directx-headers"
+version = "1.619.1"
+about = "DirectX headers for using D3D12"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dbuild-test=false"]

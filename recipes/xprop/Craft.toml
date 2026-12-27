@@ -1,0 +1,13 @@
+[package]
+name = "xprop"
+version = "1.2.8"
+about = "Property displayer for X"
+
+[sources]
+"xprop-1.2.8.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xprop-1.2.8.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+util-macros = "*"

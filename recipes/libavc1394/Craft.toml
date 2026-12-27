@@ -1,0 +1,13 @@
+[package]
+name = "libavc1394"
+version = "0.5.4"
+about = "A library to control A/V devices using the 1394ta AV/C commands"
+
+[sources]
+"libavc1394-0.5.4.tar.gz" = { uri = "https://downloads.sourceforge.net/sourceforge/libavc1394/libavc1394-0.5.4.tar.gz" }
+
+[dependencies]
+libraw1394 = "*"
+
+[build-configuration]
+configure = ["--mandir=/usr/share/mad", "--disable-static"]

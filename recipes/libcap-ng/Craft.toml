@@ -1,0 +1,18 @@
+[package]
+name = "libcap-ng"
+version = "0.9.3"
+about = "A library for Linux that makes using posix capabilities easy"
+
+[sources]
+"libcap-ng-0.9.3.tar.gz" = { uri = "https://github.com/stevegrubb/libcap-ng/archive/v0.9.3/libcap-ng-0.9.3.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+python = "*"
+swig = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-static=no", "--without-python", "--with-python3", "CFLAGS=$CFLAGS -Wno-implicit-function-declaration"]

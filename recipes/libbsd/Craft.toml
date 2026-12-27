@@ -1,0 +1,11 @@
+[package]
+name = "libbsd"
+version = "0.12.2"
+about = "Provides useful functions commonly found on BSD systems like strlcpy"
+
+[sources]
+"libbsd-0.12.2.tar.xz" = { uri = "https://libbsd.freedesktop.org/releases/libbsd-0.12.2.tar.xz" }
+
+[dependencies]
+libc = "*"
+libmd = "*"

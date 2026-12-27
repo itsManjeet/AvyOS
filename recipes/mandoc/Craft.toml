@@ -1,0 +1,20 @@
+[package]
+name = "mandoc"
+version = "1.14.6"
+about = "An utility to format manual pages"
+
+[sources]
+"mandoc-1.14.6.tar.gz" = { uri = "https://mandoc.bsd.lv/snapshots/mandoc-1.14.6.tar.gz" }
+
+[dependencies]
+zlib = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure
+make mandoc
+
+install -v -D -m 0755 mandoc -t {install_dir}/usr/bin
+install -v -D -m 0644 mandoc.1 -t {install_dir}/usr/share/man/man1
+'''

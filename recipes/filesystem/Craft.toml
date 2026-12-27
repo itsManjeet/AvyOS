@@ -1,0 +1,84 @@
+[package]
+name = "filesystem"
+version = "3.0"
+release = "2"
+about = "avyos filesystem"
+
+[sources]
+env-generator = { path = "env-generator", extract = false }
+fstab = { path = "fstab", extract = false }
+group = { path = "group", extract = false }
+gshadow = { path = "gshadow", extract = false }
+"host.conf" = { path = "host.conf", extract = false }
+hosts = { path = "hosts", extract = false }
+inputrc = { path = "inputrc", extract = false }
+issue = { path = "issue", extract = false }
+"nsswitch.conf" = { path = "nsswitch.conf", extract = false }
+passwd = { path = "passwd", extract = false }
+profile = { path = "profile", extract = false }
+securetty = { path = "securetty", extract = false }
+shadow = { path = "shadow", extract = false }
+shells = { path = "shells", extract = false }
+sysusers = { path = "sysusers", extract = false }
+tmpfiles = { path = "tmpfiles", extract = false }
+
+[dependencies]
+iana-etc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+for d in boot dev etc home mnt usr var opt srv/http run; do
+  install -dm755 {install_dir}/$d
+done
+
+install -d -m555 {install_dir}/proc
+install -d -m555 {install_dir}/sys
+install -d -m0750 {install_dir}/root
+install -d -m1777 {install_dir}/tmp
+
+install -d {install_dir}/etc/{ld.so.conf.d,skel,profile.d} {install_dir}/usr/share/factory//etc
+
+for f in fstab group host.conf hosts issue nsswitch.conf \
+         passwd securetty shells profile inputrc ; do
+  install -m644 /external/filesystem/$f {install_dir}/etc
+  install -m644 /external/filesystem/$f {install_dir}/usr/share/factory//etc
+done
+
+echo "en_IN.utf-8" > {install_dir}/etc/locale.conf
+
+ln -s ../proc/self/mounts {install_dir}/etc/mtab
+for f in gshadow shadow; do
+  install -m600 /external/filesystem/$f {install_dir}/etc
+  install -m600 /external/filesystem/$f {install_dir}/usr/share/factory//etc
+done
+for d in cache local opt log/old lib/misc empty; do
+  install -d -m755 {install_dir}/var/$d
+done
+install -d -m1777 {install_dir}/var/{tmp,spool/mail}
+
+install -d -m755 {install_dir}/var/games
+ln -s spool/mail {install_dir}/var/mail
+ln -s ../run {install_dir}/var/run
+ln -s ../run/lock {install_dir}/var/lock
+
+for d in bin include lib share/{misc,pixmaps} src; do
+  install -d -m755 {install_dir}/usr/$d
+done
+
+for d in {1..8}; do
+  install -d -m755 {install_dir}/usr/share/man/man$d
+done
+
+ln -s usr/lib {install_dir}/lib
+ln -s usr/lib {install_dir}/lib64
+ln -s lib {install_dir}/usr/lib64
+
+ln -s usr/bin {install_dir}/bin
+ln -s usr/bin {install_dir}/sbin
+ln -s bin {install_dir}/usr/sbin
+
+install -D -m644 /external/filesystem/sysusers {install_dir}/usr/lib/sysusers.d/avyos.conf
+install -D -m644 /external/filesystem/tmpfiles {install_dir}/usr/lib/tmpfiles.d/avyos.conf
+install -D -m755 /external/filesystem/env-generator {install_dir}/usr/lib/systemd/system-environment-generators/10-avyos
+'''

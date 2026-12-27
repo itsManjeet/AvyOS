@@ -1,0 +1,38 @@
+[package]
+name = "cifs-utils"
+version = "7.5"
+about = "CIFS filesystem user-space tools"
+
+[sources]
+"cifs-utils-7.5.tar.bz2" = { uri = "https://download.samba.org/pub/linux-cifs/cifs-utils/cifs-utils-7.5.tar.bz2" }
+
+[dependencies]
+libcap = "*"
+keyutils = "*"
+krb5 = "*"
+pam = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -e 's|cd \$(ROOTSBINDIR)|cd $(DESTDIR)$(ROOTSBINDIR)|g' Makefile.am
+autoreconf -i
+./configure --prefix=/usr \
+  --with-libcap=yes \
+  --sbindir=/usr/bin \
+  --disable-systemd
+
+make
+
+make DESTDIR={install_dir} ROOTSBINDIR=/usr/bin install
+
+
+mkdir -p {install_dir}/etc/request-key.d
+install -m 0644 contrib/request-key.d/cifs.idmap.conf {install_dir}/etc/request-key.d
+install -m 0644 contrib/request-key.d/cifs.spnego.conf {install_dir}/etc/request-key.d
+
+chmod +s {install_dir}/usr/bin/mount.cifs
+
+mkdir -p {install_dir}/etc/cifs-utils
+ln -s /usr/lib/cifs-utils/idmapwb.so {install_dir}/etc/cifs-utils/idmap-plugin
+'''

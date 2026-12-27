@@ -1,0 +1,10 @@
+[package]
+name = "raft"
+version = "0.13.0"
+about = "C implementation of the raft consensus protocol"
+
+[dependencies]
+libuv = "*"
+
+[build-configuration]
+# pre-script: autoreconf -i

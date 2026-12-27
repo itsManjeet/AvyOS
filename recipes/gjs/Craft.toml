@@ -1,0 +1,24 @@
+[package]
+name = "gjs"
+version = "1.88.0"
+about = "A set of Javascript bindings for GNOME"
+
+[sources]
+"gjs-1.88.0.tar.xz" = { uri = "https://download.gnome.org/sources/gjs/1.88/gjs-1.88.0.tar.xz" }
+
+[dependencies]
+cairo = "*"
+dbus = "*"
+spidermonkey = "*"
+gtk3 = "*"
+gtk4 = "*"
+
+[build-dependencies]
+sysprof = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]
+install = "ln -sfv gjs-console {install_dir}/usr/bin/gjs"

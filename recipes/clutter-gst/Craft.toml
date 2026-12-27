@@ -1,0 +1,15 @@
+[package]
+name = "clutter-gst"
+version = "3.0.27"
+about = "An integration library for using GStreamer with Clutter"
+
+[sources]
+"clutter-gst-3.0.27.tar.xz" = { uri = "https://download.gnome.org/sources/clutter-gst/3.0/clutter-gst-3.0.27.tar.xz" }
+
+[dependencies]
+clutter = "*"
+gstreamer = "*"
+libgudev = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

@@ -1,0 +1,17 @@
+[package]
+name = "appstream-glib"
+version = "0.8.3"
+about = "Objects and methods for reading and writing AppStream metadata"
+
+[sources]
+"appstream-glib-0.8.3.tar.xz" = { uri = "http://people.freedesktop.org/~hughsient/appstream-glib/releases/appstream-glib-0.8.3.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+libyaml = "*"
+librsvg = "*"
+curl = "*"
+snowball = "*"
+
+[build-configuration]
+configure = ["-Drpm=false"]

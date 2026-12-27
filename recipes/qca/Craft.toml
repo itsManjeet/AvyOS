@@ -1,0 +1,17 @@
+[package]
+name = "qca"
+version = "2.3.10"
+about = "A straightforward and cross-platform crypto API, using Qt datatypes and conventions"
+
+[sources]
+"qca-2.3.10.tar.xz" = { uri = "https://download.kde.org/stable/qca/2.3.10/qca-2.3.10.tar.xz" }
+
+[dependencies]
+qt = "*"
+
+[host-dependencies]
+cmake = "*"
+which = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DQCA_MAN_INSTALL_DIR:PATH=/usr/share/man", "-DQT6=ON"]

@@ -1,0 +1,7 @@
+[package]
+name = "libepoxy"
+version = "1.5.10"
+about = "Library for handling OpenGL function pointer management"
+
+[dependencies]
+mesa = "*"

@@ -1,0 +1,10 @@
+[package]
+name = "libmnl"
+version = "1.0.5"
+about = "Minimalistic user-space library oriented to Netlink developers"
+
+[sources]
+"libmnl-1.0.5.tar.bz2" = { uri = "https://www.netfilter.org/projects/libmnl/assets/libmnl-1.0.5.tar.bz2" }
+
+[dependencies]
+libc = "*"

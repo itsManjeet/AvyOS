@@ -1,0 +1,10 @@
+[package]
+name = "parallel"
+version = "20260422"
+about = "A shell tool for executing jobs in parallel"
+
+[sources]
+"parallel-20260422.tar.bz2" = { uri = "https://ftp.gnu.org/gnu/parallel/parallel-20260422.tar.bz2" }
+
+[dependencies]
+libc = "*"

@@ -1,0 +1,32 @@
+[package]
+name = "grub-i386"
+version = "2.12"
+about = "GRand Unified Bootloader"
+
+[sources]
+"grub-2.12.tar.xz" = { uri = "http://ftp.gnu.org/gnu/grub/grub-2.12.tar.xz" }
+
+[dependencies]
+gettext = "*"
+bash = "*"
+xz = "*"
+freetype = "*"
+libisoburn = "*"
+dosfstools = "*"
+
+[host-dependencies]
+python = "*"
+flex = "*"
+m4 = "*"
+bison = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-werror", "--disable-efiemu", "--with-platform=pc", "--target=i386", "--disable-nls", "--sysconfdir=/etc", "CFLAGS=-Os", "CXXFLAGS=${CFLAGS}"]
+install = '''
+rm -rf {install_dir}/etc {install_dir}/usr/bin {install_dir}/usr/sbin
+rm -rf {install_dir}/usr/share/grub/grub-mkconfig_lib
+rm -rf {install_dir}/usr/share/info
+'''
+# pre-script: echo depends bli part_gpt > grub-core/extra_deps.lst
+env = { PYTHON = "python3" }

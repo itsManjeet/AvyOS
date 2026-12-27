@@ -1,0 +1,19 @@
+[package]
+name = "xdg-desktop-portal-xapp"
+version = "1.1.3"
+about = "A backend implementation for xdg-desktop-portal using GTK and various pieces of Cinnamon/MATE/Xfce4 infrastructure"
+
+[sources]
+"xdg-desktop-portal-xapp-1.1.3.tar.gz" = { uri = "https://github.com/linuxmint/xdg-desktop-portal-xapp/archive/1.1.3/xdg-desktop-portal-xapp-1.1.3.tar.gz" }
+
+[dependencies]
+xdg-desktop-portal = "*"
+xapp = "*"
+
+[build-configuration]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/share/xdg-desktop-portal/xapp-portals.conf << "EOF"
+[preferred]
+default=xapp
+EOF
+'''

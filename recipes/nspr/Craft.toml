@@ -1,0 +1,15 @@
+[package]
+name = "nspr"
+version = "4.39"
+about = "Netscape Portable Runtime (NSPR)"
+
+[sources]
+"nspr-4.39.tar.gz" = { uri = "https://archive.mozilla.org/pub/nspr/releases/v4.39/src/nspr-4.39.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--with-mozilla", "--with-pthreads", "--enable-64bit"]
+# pre-script: sed -ri "/^RELEASE/s/^/#/" pr/src/misc/Makefile.in
+# pre-script: sed -i "s#\$(LIBRARY) ##"   config/rules.mk

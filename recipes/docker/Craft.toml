@@ -1,0 +1,74 @@
+[package]
+name = "docker"
+version = "27.1.1"
+about = "Pack, ship and run any application as a lightweight container"
+
+[sources]
+"moby-27.1.1.tar.gz" = { uri = "https://github.com/moby/moby/archive/v27.1.1/moby-27.1.1.tar.gz" }
+"cli-27.1.1.tar.gz" = { uri = "https://github.com/docker/cli/archive/v27.1.1/cli-27.1.1.tar.gz" }
+tini-static-amd64 = { uri = "https://github.com/krallin/tini/releases/download/v%{tini-version}/tini-static-amd64" }
+
+[dependencies]
+containerd = "*"
+runc = "*"
+lvm2 = "*"
+btrfs-progs = "*"
+cgroupfs-mount = "*"
+
+[host-dependencies]
+go = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export PATH=/usr/lib/go/bin:$PATH
+export GO111MODULE=auto
+export GOPATH={build_dir}
+export DOCKER_GITCOMMIT=1a79695
+export DOCKER_BUILDTAGS='seccomp'
+export DISABLE_WARN_OUTSIDE_CONTAINER=1
+export CGO_CFLAGS="${CFLAGS}"
+export CGO_CXXFLAGS="${CXXFLAGS}"
+export CGO_LDFLAGS="${LDFLAGS}"
+export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw -ldflags=-linkmode=external"
+
+mkdir -p src/github.com/docker
+
+pushd src/github.com/docker
+ln -s {build_dir}/moby-27.1.1/cli-27.1.1 cli
+pushd cli
+make VERSION=27.1.1 GITCOMMIT=${DOCKER_GITCOMMIT} dynbinary
+popd
+popd
+
+pushd src/github.com/docker
+ln -s {build_dir}/moby-27.1.1 docker
+pushd docker
+VERSION=27.1.1 hack/make.sh dynbinary
+popd
+popd
+
+cd {build_dir}/moby-27.1.1
+
+install -D -m 0755 cli-27.1.1/build/docker {install_dir}/usr/bin/docker
+install -D -m 0755 bundles/dynbinary-daemon/dockerd \
+    {install_dir}/usr/bin/dockerd
+install -D -m 0755 bundles/dynbinary-daemon/docker-proxy \
+    {install_dir}/usr/bin/docker-proxy
+
+install -Dm755 tini-static-amd64 "{install_dir}/usr/bin/docker-init"
+
+ln -s containerd {install_dir}/usr/bin/docker-containerd
+ln -s containerd-shim {install_dir}/usr/bin/docker-containerd-shim
+ln -s ctr {install_dir}/usr/bin/docker-containerd-ctr
+ln -s runc {install_dir}/usr/bin/docker-runc
+
+mkdir -p {install_dir}/usr/lib/docker/cli-plugins
+install -D -m 0755 contrib/check-config.sh {install_dir}/usr/share/docker/check-config.sh
+install -D -m 0755 contrib/init/systemd/docker.{service,socket} -t {install_dir}/usr/lib/systemd/system/
+install -D -m 0644 contrib/udev/80-docker.rules {install_dir}/usr/lib/udev/rules.d/80-docker.rules
+
+install -D -m 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/docker.conf << "EOF"
+g docker 72
+EOF
+'''

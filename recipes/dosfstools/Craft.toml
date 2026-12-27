@@ -1,0 +1,13 @@
+[package]
+name = "dosfstools"
+version = "4.2"
+about = "Package contains various utilities for use with the FAT family of file systems"
+
+[sources]
+"dosfstools-4.2.tar.gz" = { uri = "https://github.com/dosfstools/dosfstools/releases/download/v4.2/dosfstools-4.2.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--enable-compat-symlinks", "--mandir=/usr/share/man", "--docdir=/usr/share/doc/dosfstools"]

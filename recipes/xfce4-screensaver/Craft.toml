@@ -1,0 +1,27 @@
+[package]
+name = "xfce4-screensaver"
+version = "4.20.2"
+about = "Xfce ScreenSaver"
+
+[sources]
+"xfce4-screensaver-4.20.2.tar.xz" = { uri = "https://archive.xfce.org/src/apps/xfce4-screensaver/4.20/xfce4-screensaver-4.20.2.tar.xz" }
+
+[dependencies]
+libxklavier = "*"
+libxscrnsaver = "*"
+libwnck = "*"
+garcon = "*"
+dbus-glib = "*"
+python = "*"
+python-gobject = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+install = '''
+install -vDm644 /dev/stdin {install_dir}/etc/pam.d/xfce4-screensaver << "EOF"
+auth  include   system-auth
+-auth optional  pam_gnome_keygring.so
+EOF
+'''

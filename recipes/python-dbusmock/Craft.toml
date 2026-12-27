@@ -1,0 +1,14 @@
+[package]
+name = "python-dbusmock"
+version = "0.31.1"
+about = "Mock D-Bus objects for tests"
+
+[sources]
+"dist.python-dbusmock-0.31.1.tar.gz" = { uri = "https://github.com/martinpitt/python-dbusmock/releases/download/0.31.1/dist.python-dbusmock-0.31.1.tar.gz" }
+
+[dependencies]
+python-dbus = "*"
+python-gobject = "*"
+
+[build-dependencies]
+python-setuptools = "*"

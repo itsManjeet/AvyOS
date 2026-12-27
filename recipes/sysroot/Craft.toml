@@ -1,0 +1,19 @@
+[package]
+name = "sysroot"
+version = "2.0.9"
+release = "2"
+about = "Package Management and Updater Daemon"
+
+[dependencies]
+libc = "*"
+libyaml-cpp = "*"
+curl = "*"
+ostree = "*"
+
+[host-dependencies]
+git = "*"
+
+[build-configuration]
+# pre-script: for i in $(find . -type f -name "*.cpp" -o -name "*.h"); do
+# pre-script:   sed -i 's/avyos/avyos/g' $i
+# pre-script: done

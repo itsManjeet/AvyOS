@@ -1,0 +1,27 @@
+[package]
+name = "weston"
+version = "15.0.1"
+about = "reference implementation of wayland compositor"
+
+[sources]
+"weston-15.0.1.tar.xz" = { uri = "https://gitlab.freedesktop.org/wayland/weston/-/releases/15.0.1/downloads/weston-15.0.1.tar.xz" }
+
+[dependencies]
+cairo = "*"
+dbus = "*"
+glib = "*"
+libdrm = "*"
+wayland = "*"
+seatd = "*"
+graphite2 = "*"
+libxkbcommon = "*"
+libinput = "*"
+libjpeg-turbo = "*"
+libwebp = "*"
+mesa = "*"
+lcms = "*"
+pango = "*"
+pipewire = "*"
+
+[build-configuration]
+configure = ["-Db_lto=false", "-Dbackend-drm-screencast-vaapi=false", "-Dbackend-rdp=false", "-Dbackend-vnc=false", "-Dxwayland=false", "-Dremoting=false"]

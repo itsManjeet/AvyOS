@@ -1,0 +1,29 @@
+[package]
+name = "virt-manager"
+version = "5.1.0"
+about = "Desktop user interface for managing virtual machines"
+
+[sources]
+"virt-manager-5.1.0.tar.xz" = { uri = "https://github.com/virt-manager/virt-manager/releases/download/v5.1.0/virt-manager-5.1.0.tar.xz" }
+
+[dependencies]
+gtk-vnc = "*"
+gtksourceview4 = "*"
+libvirt-glib = "*"
+python-cairo = "*"
+spice-gtk = "*"
+libosinfo = "*"
+libisoburn = "*"
+python-libvirt = "*"
+python-requests = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+configure = ["-Ddefault-hvs=qemu,lxc", "-Dcompile-schemas=false", "-Dupdate-icon-cache=false", "-Dtests=disabled"]
+install = '''
+python -m compileall {install_dir}/usr/share/virt-manager
+python -O -m compileall {install_dir}/usr/share/virt-manager
+'''
+# pre-script: pip install docutils

@@ -1,0 +1,11 @@
+[package]
+name = "libxau"
+version = "1.0.12"
+about = "X11 authorisation library"
+
+[sources]
+"libXau-1.0.12.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXau-1.0.12.tar.xz" }
+
+[dependencies]
+libc = "*"
+xorgproto = "*"

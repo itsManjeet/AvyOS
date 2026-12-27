@@ -1,0 +1,16 @@
+[package]
+name = "xfce4-screenshooter"
+version = "1.11.3"
+about = "xfce screenshooter"
+
+[sources]
+"xfce4-screenshooter-1.11.3.tar.xz" = { uri = "https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.3.tar.xz" }
+
+[dependencies]
+libsoup3 = "*"
+libxfce4ui = "*"
+libxfce4util = "*"
+xfce4-panel = "*"
+
+[build-dependencies]
+perl-locale-gettext = "*"

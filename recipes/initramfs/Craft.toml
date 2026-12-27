@@ -1,0 +1,20 @@
+[package]
+name = "initramfs"
+version = "0.3.0"
+about = "avyos initramfs tool"
+
+[sources]
+"init.in" = { path = "init.in", extract = false }
+
+[dependencies]
+bash = "*"
+kmod = "*"
+cpio = "*"
+zstd = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -v -D -m 644 /external/init.in.sh  {install_dir}/usr/share/initramfs/init.in
+install -v -D -m 755 /external/mkinitramfs.sh  {install_dir}/usr/bin/mkinitramfs
+'''

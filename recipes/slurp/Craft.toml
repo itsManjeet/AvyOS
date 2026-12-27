@@ -1,0 +1,19 @@
+[package]
+name = "slurp"
+version = "1.5.0"
+about = "Select a region in a Wayland compositor"
+
+[sources]
+"slurp-1.5.0.tar.gz" = { uri = "https://github.com/emersion/slurp/releases/download/v1.5.0/slurp-1.5.0.tar.gz" }
+
+[dependencies]
+cairo = "*"
+libxkbcommon = "*"
+wayland = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"

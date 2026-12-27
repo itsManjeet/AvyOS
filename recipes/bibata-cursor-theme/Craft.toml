@@ -1,0 +1,14 @@
+[package]
+name = "bibata-cursor-theme"
+version = "2.0.7"
+about = "Material based cursor theme"
+
+[build-dependencies]
+python-pip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/icons/bibata-cursor-theme/
+mv cursors cursor.theme index.theme {install_dir}/usr/share/icons/bibata-cursor-theme/
+'''

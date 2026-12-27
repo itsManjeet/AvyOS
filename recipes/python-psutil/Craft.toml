@@ -1,0 +1,8 @@
+[package]
+name = "python-psutil"
+version = "5.9.6"
+about = "A cross platform process and system utilities module for python"
+
+[dependencies]
+python = "*"
+python-setuptools = "*"

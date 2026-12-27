@@ -1,0 +1,35 @@
+[package]
+name = "spice-vdagent"
+version = "0.23.0"
+about = "Spice agent for linux guests"
+
+[sources]
+"spice-vdagent-0.23.0.tar.bz2" = { uri = "https://www.spice-space.org/download/releases/spice-vdagent-0.23.0.tar.bz2" }
+
+[dependencies]
+alsa-lib = "*"
+dbus = "*"
+glib = "*"
+gtk3 = "*"
+libdrm = "*"
+libpciaccess = "*"
+libxfixes = "*"
+libxinerama = "*"
+libxrandr = "*"
+systemd = "*"
+
+[build-dependencies]
+spice-protocol = "*"
+
+[build-configuration]
+configure = ["--with-session-info=systemd", "--with-init-script=systemd"]
+install = '''
+[ -d {install_dir} ] && rm -r {install_dir}/var
+install -dm 755 {install_dir}/etc/conf.d/
+echo 'SPICE_VDAGENTD_EXTRA_ARGS=""' > "{install_dir}/etc/conf.d/spice-vdagentd"
+
+# install -v -D -m 0755 -t {install_dir}/etc/modules-load.d/ /external/10-uinput.conf
+'''
+# pre-script: sed -i 's|/etc/sysconfig/spice-vdagentd|/etc/conf.d/spice-vdagentd| \
+# pre-script:         s|/usr/sbin/spice-vdagentd|/usr/bin/spice-vdagentd|' data/spice-vdagentd.service
+# pre-script: sed -i 's|/etc/sysconfig/spice-vdagentd|/etc/conf.d/spice-vdagentd|' data/spice-vdagentd.1.in

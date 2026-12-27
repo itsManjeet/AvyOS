@@ -1,0 +1,17 @@
+[package]
+name = "xiccd"
+version = "0.4.1"
+about = "Simple bridge between colord and X"
+
+[sources]
+"v0.4.1.tar.gz" = { uri = "https://github.com/agalakhov/xiccd/archive/v0.4.1.tar.gz" }
+
+[dependencies]
+colord = "*"
+libxrandr = "*"
+
+[build-configuration]
+# pre-script: aclocal
+# pre-script: autoconf
+# pre-script: 
+# pre-script: automake --add-missing --foreign --force --copy

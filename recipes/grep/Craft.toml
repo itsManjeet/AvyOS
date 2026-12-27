@@ -1,0 +1,13 @@
+[package]
+name = "grep"
+version = "3.12"
+about = "Programs for searching through the contents of files"
+
+[sources]
+"grep-3.12.tar.xz" = { uri = "https://ftp.gnu.org/gnu/grep/grep-3.12.tar.xz" }
+
+[dependencies]
+pcre2 = "*"
+
+[build-configuration]
+# pre-script: sed -i "s/echo/#echo/" src/egrep.sh

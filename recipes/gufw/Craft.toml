@@ -1,0 +1,30 @@
+[package]
+name = "gufw"
+version = "26.04"
+about = "Uncomplicated way to manage linux firwall"
+
+[sources]
+"gufw-26.04.tar.gz" = { uri = "https://github.com/costales/gufw/archive/26.04/gufw-26.04.tar.gz" }
+
+[dependencies]
+desktop-file-utils = "*"
+gtk3 = "*"
+polkit = "*"
+python = "*"
+python-gobject = "*"
+ufw = "*"
+enchant = "*"
+webkitgtk = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+python-distutils-extra = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+# pre-script: PYTHONVERSION="$(python -c 'import sys; print("{}.{}".format(sys.version_info.major, sys.version_info.minor))')"
+# pre-script: sed 's|/usr/share/gufw/gufw/gufw.py $1|/usr/lib/python'"${PYTHONVERSION}"'/site-packages/gufw/gufw.py "$@"|' -i bin/gufw-pkexec
+# pre-script: 
+# pre-script: sed -i 's/4.0/4.1/g' gufw/gufw/view/gufw.py

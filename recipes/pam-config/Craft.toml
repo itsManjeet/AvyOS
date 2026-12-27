@@ -1,0 +1,12 @@
+[package]
+name = "pam-config"
+version = "0.0.1"
+release = "2"
+about = "avyos pam configuration module"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -v -D -m 644 -t {install_dir}/etc/pam.d/ /external/pam/*"

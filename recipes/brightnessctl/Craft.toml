@@ -1,0 +1,12 @@
+[package]
+name = "brightnessctl"
+version = "0.5.1"
+about = "Lightweight brightness control tool"
+
+[dependencies]
+systemd = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make && make DESTDIR={install_dir} install"
+env = { ENABLE_SYSTEMD = "1" }

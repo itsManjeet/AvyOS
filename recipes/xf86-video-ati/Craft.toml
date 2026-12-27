@@ -1,0 +1,14 @@
+[package]
+name = "xf86-video-ati"
+version = "19.1.0"
+about = "X.Org Video Driver for ATI Radeon video cards including all chipsets ranging from R100 to the \"Volcanic Islands\" chipsets"
+
+[sources]
+"xf86-video-ati-19.1.0.tar.bz2" = { uri = "https://www.x.org/pub/individual/driver/xf86-video-ati-19.1.0.tar.bz2" }
+"xf86-video-ati-19.1.0-upstream_fixes-1.patch" = { path = "xf86-video-ati-19.1.0-upstream_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+xserver = "*"

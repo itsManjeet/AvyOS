@@ -1,0 +1,13 @@
+[package]
+name = "gdbm"
+version = "1.26"
+about = "GNU Database Manager"
+
+[sources]
+"gdbm-1.26.tar.gz" = { uri = "https://ftp.gnu.org/gnu/gdbm/gdbm-1.26.tar.gz" }
+
+[dependencies]
+readline = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-libgdm-compat"]

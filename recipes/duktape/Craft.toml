@@ -1,0 +1,20 @@
+[package]
+name = "duktape"
+version = "2.7.0"
+about = "Embeddable Javascript engine"
+
+[sources]
+"duktape-2.7.0.tar.xz" = { uri = "https://duktape.org/duktape-2.7.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's/^#undef DUK_USE_FASTINT$/#define DUK_USE_FASTINT/' src/duk_config.h
+sed -i 's/duktape\.c/& -lm/' Makefile.sharedlibrary
+
+make ${MAKEFLAGS} -f Makefile.sharedlibrary INSTALL_PREFIX=/usr
+make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr DESTDIR={install_dir} install
+'''

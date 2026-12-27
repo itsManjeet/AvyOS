@@ -1,0 +1,10 @@
+[package]
+name = "libgcrypt"
+version = "1.12.2"
+about = "General purpose crypto library based on the code used in GnuPG"
+
+[sources]
+"libgcrypt-1.12.2.tar.bz2" = { uri = "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.2.tar.bz2" }
+
+[dependencies]
+libgpg-error = "*"

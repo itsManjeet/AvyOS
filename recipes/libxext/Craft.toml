@@ -1,0 +1,14 @@
+[package]
+name = "libxext"
+version = "1.3.7"
+about = "X11 miscellaneous extensions library"
+
+[sources]
+"libXext-1.3.7.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXext-1.3.7.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"

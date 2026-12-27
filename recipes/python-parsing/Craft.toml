@@ -1,0 +1,18 @@
+[package]
+name = "python-parsing"
+version = "2.4.7"
+release = "0"
+about = "General parsing module for python"
+
+[sources]
+"pyparsing-2.4.7.tar.gz" = { uri = "https://github.com/pyparsing/pyparsing/releases/download/pyparsing_2.4.7/pyparsing-2.4.7.tar.gz" }
+
+[dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+python3 setup.py build
+python3 setup.py install --root={install_dir} --optimize=1
+'''

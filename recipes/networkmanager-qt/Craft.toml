@@ -1,0 +1,17 @@
+[package]
+name = "networkmanager-qt"
+version = "6.2.0"
+about = "KF5 networkmanager-qt"
+
+[sources]
+"networkmanager-qt-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/networkmanager-qt-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+networkmanager = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

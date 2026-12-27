@@ -1,0 +1,12 @@
+[package]
+name = "xfce4-weather-plugin"
+version = "0.12.0"
+about = "A weather plugin for the Xfce4 panel"
+
+[sources]
+"xfce4-weather-plugin-0.12.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-weather-plugin/0.12/xfce4-weather-plugin-0.12.0.tar.xz" }
+
+[dependencies]
+libsoup3 = "*"
+libxml2 = "*"
+xfce4-panel = "*"

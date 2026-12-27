@@ -1,0 +1,18 @@
+[package]
+name = "pango"
+version = "1.57.1"
+about = "Library for laying out and rendering text"
+
+[sources]
+"pango-1.57.1.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/pango/-/archive/1.57.1/pango-1.57.1.tar.gz" }
+
+[dependencies]
+fontconfig = "*"
+fribidi = "*"
+glib = "*"
+cairo = "*"
+gobject-introspection = "*"
+harfbuzz = "*"
+
+[build-configuration]
+configure = ["-Dintrospection=enabled"]

@@ -1,0 +1,21 @@
+[package]
+name = "highlight"
+version = "4.19"
+about = "An utility that converts source code to formatted text with syntax highlighting"
+
+[sources]
+"highlight-4.19.tar.bz2" = { uri = "http://www.andre-simon.de/zip/highlight-4.19.tar.bz2" }
+
+[dependencies]
+lua = "*"
+
+[build-dependencies]
+boost = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "/GZIP/s/^/#/" makefile
+make
+make doc_dir=/usr/share/doc/highlight install DESTDIR={install_dir}
+'''

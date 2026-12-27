@@ -1,0 +1,21 @@
+[package]
+name = "pcsclite"
+version = "1.9.8"
+about = "PC/SC Architecture smartcard middleware library"
+
+[sources]
+"pcsc-lite-1.9.8.tar.bz2" = { uri = "https://pcsclite.apdu.fr/assets/pcsc-lite-1.9.8.tar.bz2" }
+
+[dependencies]
+systemd = "*"
+python = "*"
+
+[host-dependencies]
+pkg-config = "*"
+
+[build-configuration]
+configure = ["--enable-filter", "--enable-ipcdir=/run/pcscd", "--enable-libudev", "--enable-usbdropdir=/usr/lib/pcsc/drivers/", "--with-systemdsystemunitdir=/usr/lib/systemd/system"]
+install = '''
+install -D -m 0644 COPYING {install_dir}/usr/share/doc/pcsclite/LICENSE
+install -d {install_dir}/usr/lib/pcsc/drivers/
+'''

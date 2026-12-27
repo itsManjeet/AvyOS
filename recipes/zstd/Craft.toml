@@ -1,0 +1,23 @@
+[package]
+name = "zstd"
+version = "1.5.7"
+about = "Real-time compression algorithm, providing high compression ratios."
+
+[sources]
+"zstd-1.5.7.tar.gz" = { uri = "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz" }
+
+[dependencies]
+xz = "*"
+zlib = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+set -e
+TARGET="{target}"
+CC_CMD="clang ${TARGET:+--target=$TARGET} --sysroot={sysroot} -B{sysroot}/usr/lib -B{sysroot}/lib"
+export LDFLAGS="-fuse-ld=lld"
+make -j{jobs} CC="$CC_CMD" AR=llvm-ar RANLIB=llvm-ranlib
+make PREFIX=/usr DESTDIR="{install_dir}" CC="$CC_CMD" AR=llvm-ar RANLIB=llvm-ranlib install
+rm -f "{install_dir}/usr/lib/libzstd.a"
+'''

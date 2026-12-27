@@ -1,0 +1,16 @@
+[package]
+name = "x264"
+version = "20240216"
+about = "Package provides a library for encoding video streams into the H.264/MPEG-4 AVC format"
+
+[sources]
+"x264-20240216.tar.xz" = { uri = "https://anduin.linuxfromscratch.org/BLFS/x264/x264-20240216.tar.xz" }
+
+[build-dependencies]
+l-smash = "*"
+
+[host-dependencies]
+nasm = "*"
+
+[build-configuration]
+configure = ["--enable-shared"]

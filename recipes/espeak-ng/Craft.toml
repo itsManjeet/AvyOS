@@ -1,0 +1,13 @@
+[package]
+name = "espeak-ng"
+version = "1.51.1"
+about = "Multi-lingual software speech synthesizer"
+
+[sources]
+"espeak-ng-1.51.1.tar.gz" = { uri = "https://github.com/espeak-ng/espeak-ng/archive/1.51.1/espeak-ng-1.51.1.tar.gz" }
+
+[dependencies]
+pcaudiolib = "*"
+
+[build-configuration]
+inherit = "autotools"

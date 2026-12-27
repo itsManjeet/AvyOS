@@ -1,0 +1,29 @@
+[package]
+name = "seatd"
+version = "0.9.3"
+release = "2"
+about = "A minimal seat management daemon and universal seat management library"
+
+[sources]
+"seatd-0.9.3.tar.gz" = { uri = "https://github.com/kennylevinsen/seatd/archive/0.9.3/seatd-0.9.3.tar.gz" }
+
+[dependencies]
+systemd = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Dexamples=disabled", "-Dserver=enabled", "-Dlibseat-logind=systemd"]
+install = '''
+install -Dm644 contrib/systemd/seatd.service \
+  -t {install_dir}/usr/lib/systemd/system/
+
+install -Dm644 /dev/stdin {install_dir}/usr/lib/systemd/system-preset/seatd.preset << "EOF"
+enable seatd
+EOF
+
+install -Dm644 /dev/stdin {install_dir}/usr/lib/sysusers.d/seatd.conf << "EOF"
+g seat - -
+EOF
+'''

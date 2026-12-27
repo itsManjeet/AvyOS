@@ -1,0 +1,11 @@
+[package]
+name = "webp-pixbuf-loader"
+version = "0.2.7"
+about = "WebM GDK Pixbuf loader library"
+
+[sources]
+"webp-pixbuf-loader-0.2.7.tar.gz" = { uri = "https://github.com/aruiz/webp-pixbuf-loader/archive/0.2.7/webp-pixbuf-loader-0.2.7.tar.gz" }
+
+[dependencies]
+gdk-pixbuf = "*"
+libwebp = "*"

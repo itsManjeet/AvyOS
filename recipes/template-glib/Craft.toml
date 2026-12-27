@@ -1,0 +1,16 @@
+[package]
+name = "template-glib"
+version = "3.40.0"
+about = "A templating library for GLib"
+
+[sources]
+"template-glib-3.40.0.tar.xz" = { uri = "https://download.gnome.org/sources/template-glib/3.40/template-glib-3.40.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+gobject-introspection = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+meson = "*"
+vala = "*"

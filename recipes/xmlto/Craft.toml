@@ -1,0 +1,15 @@
+[package]
+name = "xmlto"
+version = "0.0.29"
+about = "A front-end to a XSL toolchain. It chooses an appropriate stylesheet for the conversion you want and applies it using an external XSLT processor"
+
+[sources]
+"xmlto-0.0.29.tar.gz" = { uri = "https://anduin.linuxfromscratch.org/BLFS/xmlto/xmlto-0.0.29.tar.gz" }
+
+[dependencies]
+docbook-xsl = "*"
+
+[build-configuration]
+inherit = "autotools"
+# pre-script: autoreconf -fiv
+env = { LINKS = "/usr/bin/links" }

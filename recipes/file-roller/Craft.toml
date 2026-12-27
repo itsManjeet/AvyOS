@@ -1,0 +1,23 @@
+[package]
+name = "file-roller"
+version = "44.6"
+about = "An archive manager for GNOME with support for tar, bzip2, gzip, zip, jar, compress, lzop, zstd, and many other archive formats"
+
+[sources]
+"file-roller-44.6.tar.xz" = { uri = "https://download.gnome.org/sources/file-roller/44/file-roller-44.6.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+dconf = "*"
+libportal = "*"
+cpio = "*"
+json-glib = "*"
+libarchive = "*"
+libnotify = "*"
+libadwaita = "*"
+
+[host-dependencies]
+itstool = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dpackagekit=false"]

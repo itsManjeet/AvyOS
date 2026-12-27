@@ -1,0 +1,16 @@
+[package]
+name = "at-spi2-core"
+version = "2.60.3"
+about = "Service Provider Interface for the Assistive Technologies"
+
+[sources]
+"at-spi2-core-2.60.3.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/at-spi2-core/-/archive/2.60.3/at-spi2-core-2.60.3.tar.gz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+libx11 = "*"
+libxtst = "*"
+xprop = "*"
+libxml2 = "*"
+gobject-introspection = "*"

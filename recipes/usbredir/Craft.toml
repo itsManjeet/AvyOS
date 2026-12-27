@@ -1,0 +1,14 @@
+[package]
+name = "usbredir"
+version = "0.15.0"
+about = "USB traffic redirection protocol"
+
+[sources]
+"usbredir-0.15.0.tar.xz" = { uri = "https://spice-space.org/download/usbredir/usbredir-0.15.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+libusb = "*"
+
+[host-dependencies]
+meson = "*"

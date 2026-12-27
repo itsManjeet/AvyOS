@@ -1,0 +1,19 @@
+[package]
+name = "exiv2"
+version = "0.28.8"
+about = "Library and a command line utility for managing image and video metadata"
+
+[sources]
+"exiv2-0.28.8.tar.gz" = { uri = "https://github.com/Exiv2/exiv2/archive/v0.28.8/exiv2-0.28.8.tar.gz" }
+
+[dependencies]
+libc = "*"
+brotli = "*"
+inih = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DEXIV2_ENABLE_VIDEO=yes", "-DEXIV2_ENABLE_WEREADY=yes", "-DEXIV2_ENABLE_CURL=yes", "-DEXIV2_BUILD_SAMPLES=no"]

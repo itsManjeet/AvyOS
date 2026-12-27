@@ -1,0 +1,17 @@
+[package]
+name = "p7zip"
+version = "17.06"
+about = "commandline file archive with high compression ratio"
+
+[sources]
+"p7zip-v17.06.tar.gz" = { uri = "https://github.com/p7zip-project/p7zip/archive/v17.06/p7zip-v17.06.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make 7z 7zr 7za
+make install DEST_DIR={install_dir} DEST_HOME=/usr DEST_MAN=/usr/share/man
+'''

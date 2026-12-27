@@ -1,0 +1,39 @@
+[package]
+name = "glew"
+version = "2.3.1"
+about = "OpenGL extension wrangler library"
+
+[sources]
+"glew-2.3.1.tgz" = { uri = "https://downloads.sourceforge.net/glew/glew-2.3.1.tgz" }
+"egl+glx.patch" = { path = "egl+glx.patch", patch = true, strip = 1 }
+"glew-install.patch" = { path = "glew-install.patch", patch = true, strip = 1 }
+
+[dependencies]
+glu = "*"
+libglvnd = "*"
+libx11 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's|lib64|lib|' config/Makefile.linux
+sed -i '/^.PHONY: .*\.pc$/d' Makefile
+
+make STRIP= \
+  LIBDIR=/usr/lib
+
+mv bin/glewinfo bin/glxewinfo
+rm glew.pc
+
+make STRIP= SYSTEM=linux-egl glew.lib.shared bin/glewinfo
+mv bin/glewinfo bin/eglewinfo
+
+make GLEW_DEST={install_dir}/usr \
+  STRIP= \
+  SYSTEM=linux-egl install
+
+install -D -m755 -t {install_dir}/usr/bin \
+  bin/eglewinfo bin/glxewinfo bin/visualinfo
+
+ln -s eglewinfo {install_dir}/usr/bin/glewinfo
+'''

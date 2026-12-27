@@ -1,0 +1,17 @@
+[package]
+name = "autoconf"
+version = "2.73"
+about = "Programs for producing shell scripts that can automatically configure source code"
+
+[sources]
+"autoconf-2.73.tar.xz" = { uri = "https://ftp.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz" }
+
+[dependencies]
+gawk = "*"
+m4 = "*"
+perl = "*"
+
+[build-configuration]
+# pre-script: sed -e 's/SECONDS|/&SHLVL|/'               \
+# pre-script:     -e '/BASH_ARGV=/a\        /^SHLVL=/ d' \
+# pre-script:     -i.orig tests/local.at

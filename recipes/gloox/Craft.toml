@@ -1,0 +1,11 @@
+[package]
+name = "gloox"
+version = "1.0.28"
+about = "C++ libraries for development of jabber client/component/server"
+
+[sources]
+"gloox-1.0.28.tar.bz2" = { uri = "https://camaya.net/download/gloox-1.0.28.tar.bz2" }
+
+[dependencies]
+gnutls = "*"
+libidn2 = "*"

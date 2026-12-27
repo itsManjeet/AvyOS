@@ -1,0 +1,21 @@
+[package]
+name = "gnome-desktop"
+version = "44.5"
+about = "A library that provides an API shared by several applications on the GNOME Desktop"
+
+[sources]
+"gnome-desktop-44.5.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-desktop/44.5/gnome-desktop-44.5.tar.xz" }
+
+[dependencies]
+gsettings-desktop-schemas = "*"
+gtk3 = "*"
+gtk4 = "*"
+iso-codes = "*"
+libseccomp = "*"
+libxml2 = "*"
+xkeyboard-config = "*"
+bubblewrap = "*"
+gobject-introspection = "*"
+
+[host-dependencies]
+itstool = "*"

@@ -1,0 +1,13 @@
+[package]
+name = "xcmsdb"
+version = "1.0.7"
+about = "Device Color Characterization utility for X Color Management System"
+
+[sources]
+"xcmsdb-1.0.7.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xcmsdb-1.0.7.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+util-macros = "*"

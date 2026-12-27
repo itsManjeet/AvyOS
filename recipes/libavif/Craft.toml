@@ -1,0 +1,14 @@
+[package]
+name = "libavif"
+version = "1.4.1"
+about = "A library used for encoding and decoding AVIF files"
+
+[sources]
+"libavif-1.4.1.tar.gz" = { uri = "https://github.com/AOMediaCodec/libavif/archive/v1.4.1/libavif-1.4.1.tar.gz" }
+
+[dependencies]
+libaom = "*"
+gdk-pixbuf = "*"
+
+[build-configuration]
+configure = ["-DAVIF_CODEC_AOM=ON", "-DAVIF_BUILD_GDK_PIXBUF=ON", "-DAVIF_LIBYUV=OFF"]

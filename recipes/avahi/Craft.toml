@@ -1,0 +1,27 @@
+[package]
+name = "avahi"
+version = "0.8"
+about = "A system which facilitates service discovery on a local network"
+
+[sources]
+"avahi-0.8.tar.gz" = { uri = "https://github.com/lathiat/avahi/releases/download/v0.8/avahi-0.8.tar.gz" }
+
+[dependencies]
+expat = "*"
+libdaemon = "*"
+glib = "*"
+libcap = "*"
+gdbm = "*"
+dbus = "*"
+libevent = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["with_dbus_sys=/usr/share/dbus-1/system.d", "--enable-compat-libdns_sd", "--with-distro=lfs", "--with-avahi-priv-access-group=network", "--with-autoipd-user=avahi", "--with-autoipd-group=avahi", "--with-systemdsystemunitdir=/usr/lib/systemd/system", "--disable-gtk", "--disable-gtk3", "--disable-qt3", "--disable-qt4", "--disable-qt5", "--disable-python", "--disable-static", "--disable-pygobject", "--disable-python-dbus", "--disable-mono", "--disable-mono-doc"]
+install = '''
+ln -s avahi-compat-libdns_sd/dns_sd.h "{install_dir}/usr/include/dns_sd.h"
+'''
+env = { NOCONFIGURE = "1" }

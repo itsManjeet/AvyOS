@@ -1,0 +1,15 @@
+[package]
+name = "sysprof"
+version = "50.0"
+about = "A statistical and system-wide profiler for Linux"
+
+[sources]
+"sysprof-50.0.tar.xz" = { uri = "https://download.gnome.org/sources/sysprof/50.0/sysprof-50.0.tar.xz" }
+
+[dependencies]
+json-glib = "*"
+libdazzle = "*"
+polkit = "*"
+
+[build-configuration]
+# pre-script: mkdir -p /usr/local/include

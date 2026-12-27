@@ -1,0 +1,14 @@
+[package]
+name = "adobe-source-code-pro-fonts"
+version = "2.042"
+about = "Monospaced font family for user interface and coding environment"
+
+[sources]
+"1.026R-vf.tar.gz" = { uri = "https://github.com/adobe-fonts/source-code-pro/archive/refs/tags/2.042R-u/1.062R-i/1.026R-vf.tar.gz" }
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -D -t {install_dir}/usr/share/fonts/source-code-pro-fonts -m644 OTF/*.otf"

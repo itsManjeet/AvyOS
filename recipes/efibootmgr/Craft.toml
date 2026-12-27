@@ -1,0 +1,21 @@
+[package]
+name = "efibootmgr"
+version = "18"
+about = "Package provides tools and libraries to manipulate EFI variables"
+
+[sources]
+"efibootmgr-18.tar.gz" = { uri = "https://github.com/rhboot/efibootmgr/archive/18/efibootmgr-18.tar.gz" }
+
+[dependencies]
+efivar = "*"
+popt = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -e "/extern int efi_set_verbose/d" -i src/efibootmgr.c
+# efivar-38 or later
+sed 's/-Werror//' -i Make.defaults
+make EFIDIR=avyos libdir=/usr/lib sbindir=/usr/bin -j1
+make install EFIDIR=avyos DESTDIR={install_dir} libdir=/usr/lib sbindir=/usr/bin
+'''

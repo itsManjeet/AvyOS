@@ -1,0 +1,18 @@
+[package]
+name = "milou"
+version = "6.0.5"
+about = "Plasma milou"
+
+[sources]
+"milou-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/milou-6.0.5.tar.xz" }
+
+[dependencies]
+krunner = "*"
+kitemmodels = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,15 @@
+[package]
+name = "libxrandr"
+version = "1.5.5"
+about = "xorg library libXrandr"
+
+[sources]
+"libXrandr-1.5.5.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXrandr-1.5.5.tar.xz" }
+
+[dependencies]
+libxext = "*"
+libxrender = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"

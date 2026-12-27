@@ -1,0 +1,15 @@
+[package]
+name = "sshfs"
+version = "3.7.3"
+about = "FUSE client based on the SSH File Transfer Protocol"
+
+[sources]
+"sshfs-3.7.3.tar.xz" = { uri = "https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.3/sshfs-3.7.3.tar.xz" }
+
+[dependencies]
+fuse = "*"
+glib = "*"
+openssh = "*"
+
+[host-dependencies]
+meson = "*"

@@ -1,0 +1,19 @@
+[package]
+name = "plasma-sdk"
+version = "6.0.5"
+about = "Plasma plasma-sdk"
+
+[sources]
+"plasma-sdk-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/plasma-sdk-6.0.5.tar.xz" }
+
+[dependencies]
+perl = "*"
+plasma-framework = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+ktexteditor = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

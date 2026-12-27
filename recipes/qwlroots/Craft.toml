@@ -1,0 +1,17 @@
+[package]
+name = "qwlroots"
+version = "2024-01-10"
+about = "Qt wrapper over wlroots <3"
+
+[sources]
+"dd9c126499ed474eb7a7534c945798c4b07ef4b7.tar.gz" = { uri = "https://github.com/vioken/qwlroots/archive/dd9c126499ed474eb7a7534c945798c4b07ef4b7.tar.gz" }
+
+[dependencies]
+wlroots = "*"
+qt = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[build-configuration]
+install = "install -v -D -m 0755 {src_dir}/examples/tinywl/tinywl {install_dir}/usr/bin/tinywl-cpp"

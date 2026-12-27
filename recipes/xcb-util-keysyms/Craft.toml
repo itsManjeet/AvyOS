@@ -1,0 +1,14 @@
+[package]
+name = "xcb-util-keysyms"
+version = "0.4.1"
+about = "Additional extensions to the XCB library"
+
+[sources]
+"xcb-util-keysyms-0.4.1.tar.xz" = { uri = "https://xcb.freedesktop.org/dist/xcb-util-keysyms-0.4.1.tar.xz" }
+
+[dependencies]
+libxcb = "*"
+
+[build-dependencies]
+xorgproto = "*"
+util-macros = "*"

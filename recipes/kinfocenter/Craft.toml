@@ -1,0 +1,21 @@
+[package]
+name = "kinfocenter"
+version = "6.6.4"
+about = "Plasma kinfocenter"
+
+[sources]
+"kinfocenter-6.6.4.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.6.4/kinfocenter-6.6.4.tar.xz" }
+
+[dependencies]
+glu = "*"
+mesa = "*"
+desktop-file-utils = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+plasma-framework = "*"
+kcmutils = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

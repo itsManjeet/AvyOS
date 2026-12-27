@@ -1,0 +1,13 @@
+[package]
+name = "xkbcomp"
+version = "1.5.0"
+about = "xorg apps xkbcomp"
+
+[sources]
+"xkbcomp-1.5.0.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xkbcomp-1.5.0.tar.xz" }
+
+[dependencies]
+libxkbfile = "*"
+
+[build-dependencies]
+util-macros = "*"

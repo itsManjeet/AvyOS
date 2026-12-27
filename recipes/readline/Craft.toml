@@ -1,0 +1,24 @@
+[package]
+name = "readline"
+version = "8.2.13"
+about = "GNU readline line editing library"
+
+[sources]
+"readline-8.2.13.tar.gz" = { uri = "https://ftp.gnu.org/gnu/readline/readline-8.2.13.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+ncurses = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+static = { default = "ON", option = "--enable-static" }
+shared = { default = "OFF", option = "--disable-shared" }
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--with-curses", "bash_cv_wcwidth_broken=no"]

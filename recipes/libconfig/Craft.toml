@@ -1,0 +1,11 @@
+[package]
+name = "libconfig"
+version = "1.8.2"
+about = "C/C++ configuration file library"
+
+[host-dependencies]
+texinfo = "*"
+
+[build-configuration]
+inherit = "autotools"
+# pre-script: autoreconf -fiv

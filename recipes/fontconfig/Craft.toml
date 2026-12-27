@@ -1,0 +1,17 @@
+[package]
+name = "fontconfig"
+version = "2.17.1"
+about = "Library and support programs used for configuring and customizing font access"
+
+[sources]
+"fontconfig-2.17.1.tar.gz" = { uri = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.17.1/fontconfig-2.17.1.tar.gz" }
+
+[dependencies]
+freetype = "*"
+
+[host-dependencies]
+gperf = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--sysconfdir=/etc"]

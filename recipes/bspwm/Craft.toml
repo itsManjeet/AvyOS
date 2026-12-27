@@ -1,0 +1,21 @@
+[package]
+name = "bspwm"
+version = "0.9.12"
+about = "Tiling window manager based on binary space partitioning"
+
+[dependencies]
+xcb-util = "*"
+xcb-util-keysyms = "*"
+xcb-util-wm = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export CFLAGS+=' -fcommon'
+
+make PREFIX=/usr
+
+make PREFIX=/usr DESTDIR={install_dir} install
+
+install -Dm644 LICENSE {install_dir}/usr/share/licenses/bspwm/LICENSE
+'''

@@ -1,0 +1,20 @@
+[package]
+name = "dbus-c++"
+version = "0.9.1"
+about = "A C++ API for D-BUS"
+
+[sources]
+"libdbus-c++-0.9.1.tar.gz" = { uri = "https://sourceforge.net/projects/dbus-cplusplus/assets/dbus-c++/0.9.1/libdbus-c++-0.9.1.tar.gz" }
+
+[dependencies]
+dbus = "*"
+libgcc = "*"
+glib = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--disable-ecore", "--enable-glib"]
+# pre-script: # patch -Np0 -i /external/dbus-c++/gcc47.patch
+# pre-script: # patch -Np1 -i /external/dbus-c++/disable-threading.patch
+# pre-script: # patch -Np1 -i /external/dbus-c++/fix-writechar.patch
+# pre-script: # patch -Np1 -i /external/dbus-c++/template-operators.patch
+# pre-script: autoreconf -vi

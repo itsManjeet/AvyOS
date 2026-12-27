@@ -1,0 +1,22 @@
+[package]
+name = "libfprint"
+version = "1.94.10"
+about = "Library for fingerprint readers"
+
+[sources]
+"libfprint-v1.94.10.tar.gz" = { uri = "https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v1.94.10/libfprint-v1.94.10.tar.gz" }
+
+[dependencies]
+libgudev = "*"
+libgusb = "*"
+nss = "*"
+pixman = "*"
+systemd = "*"
+
+[build-dependencies]
+cairo = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+meson = "*"
+gtk-doc = "*"

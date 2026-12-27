@@ -1,0 +1,19 @@
+[package]
+name = "gtksourceview5"
+version = "5.12.1"
+about = "Libraries used for extending the GTK+ text functions to include syntax highlighting"
+
+[sources]
+"gtksourceview-5.12.1.tar.xz" = { uri = "https://download.gnome.org/sources/gtksourceview/5.12/gtksourceview-5.12.1.tar.xz" }
+
+[dependencies]
+gtk4 = "*"
+pcre2 = "*"
+
+[build-dependencies]
+libxml2 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+gtk-doc = "*"

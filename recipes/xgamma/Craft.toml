@@ -1,0 +1,14 @@
+[package]
+name = "xgamma"
+version = "1.0.8"
+about = "Alter a monitor's gamma correction"
+
+[sources]
+"xgamma-1.0.8.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xgamma-1.0.8.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+libxxf86vm = "*"
+
+[build-dependencies]
+util-macros = "*"

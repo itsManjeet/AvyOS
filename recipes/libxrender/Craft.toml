@@ -1,0 +1,13 @@
+[package]
+name = "libxrender"
+version = "0.9.12"
+about = "xorg library libXrender"
+
+[sources]
+"libXrender-0.9.12.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXrender-0.9.12.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+xorgproto = "*"

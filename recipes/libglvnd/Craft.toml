@@ -1,0 +1,15 @@
+[package]
+name = "libglvnd"
+version = "1.7.0"
+about = "The GL Vendor Neutral Dispatch library"
+
+[sources]
+"libglvnd-v1.7.0.tar.gz" = { uri = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.0/libglvnd-v1.7.0.tar.gz" }
+
+[build-dependencies]
+libxext = "*"
+libx11 = "*"
+xorgproto = "*"
+
+[build-configuration]
+configure = ["-Dgles1=false"]

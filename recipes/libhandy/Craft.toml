@@ -1,0 +1,18 @@
+[package]
+name = "libhandy"
+version = "1.8.3"
+about = "Provides additional GTK UI widgets for use in developing user interfaces"
+
+[sources]
+"libhandy-1.8.3.tar.xz" = { uri = "https://download.gnome.org/sources/libhandy/1.8/libhandy-1.8.3.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+
+[host-dependencies]
+vala = "*"
+gobject-introspection = "*"
+meson = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

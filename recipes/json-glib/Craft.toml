@@ -1,0 +1,13 @@
+[package]
+name = "json-glib"
+version = "1.10.8"
+about = "serialization and deserialization support for the JavaScript"
+
+[sources]
+"json-glib-1.10.8.tar.xz" = { uri = "https://download.gnome.org/sources/json-glib/1.10/json-glib-1.10.8.tar.xz" }
+
+[dependencies]
+glib = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

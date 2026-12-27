@@ -1,0 +1,14 @@
+[package]
+name = "jansson"
+version = "2.15.0"
+about = "Package contains a library used to encode, decode, and manipulate JSON data"
+
+[sources]
+"jansson-2.15.0.tar.gz" = { uri = "https://github.com/akheron/jansson/releases/download/v2.15.0/jansson-2.15.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static"]

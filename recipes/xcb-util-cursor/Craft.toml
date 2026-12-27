@@ -1,0 +1,15 @@
+[package]
+name = "xcb-util-cursor"
+version = "0.1.6"
+about = "Additional extensions to the XCB library"
+
+[sources]
+"xcb-util-cursor-0.1.6.tar.xz" = { uri = "https://xcb.freedesktop.org/dist/xcb-util-cursor-0.1.6.tar.xz" }
+
+[dependencies]
+libxcb = "*"
+xcb-util-image = "*"
+xcb-util-renderutil = "*"
+
+[build-dependencies]
+xorgproto = "*"

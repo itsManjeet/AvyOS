@@ -1,0 +1,10 @@
+[package]
+name = "libassuan"
+version = "3.0.2"
+about = "An inter process communication library"
+
+[sources]
+"libassuan-3.0.2.tar.bz2" = { uri = "https://www.gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.2.tar.bz2" }
+
+[dependencies]
+libgpg-error = "*"

@@ -1,0 +1,29 @@
+[package]
+name = "yodl"
+version = "4.05.01"
+about = "Implements a predocument language and tools to process it"
+
+[sources]
+"yodl-4.05.01.tar.gz" = { uri = "https://gitlab.com/fbb-git/yodl/-/archive/4.05.01/yodl-4.05.01.tar.gz" }
+
+[dependencies]
+bash = "*"
+
+[host-dependencies]
+icmake = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cd yodl
+
+./build programs
+./build macros
+./build man
+./build html
+
+./build install programs {install_dir}
+./build install macros {install_dir}
+./build install man {install_dir}
+./build install html {install_dir}
+'''

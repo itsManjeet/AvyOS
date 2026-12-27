@@ -1,0 +1,38 @@
+[package]
+name = "enlightenment"
+version = "0.27.1"
+about = "Enlightenment window manager"
+
+[sources]
+"enlightenment-0.27.1.tar.xz" = { uri = "https://download.enlightenment.org/rel/apps/enlightenment/enlightenment-0.27.1.tar.xz" }
+
+[dependencies]
+alsa-lib = "*"
+bc = "*"
+bluez = "*"
+efl = "*"
+hicolor-icon-theme = "*"
+libexif = "*"
+pulseaudio = "*"
+librsvg = "*"
+libxkbcommon = "*"
+pam = "*"
+liberation-fonts = "*"
+udisks = "*"
+util-linux = "*"
+wayland = "*"
+xwayland = "*"
+acpid = "*"
+connman = "*"
+fprintd = "*"
+geoclue = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-Dwl=true"]

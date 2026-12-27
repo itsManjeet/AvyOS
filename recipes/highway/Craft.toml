@@ -1,0 +1,17 @@
+[package]
+name = "highway"
+version = "1.4.0"
+about = "A C++ library that provides portable SIMD/vector intrinsics"
+
+[sources]
+"highway-1.4.0.tar.gz" = { uri = "https://github.com/google/highway/archive/1.4.0/highway-1.4.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DBUILD_TESTING=OFF", "-DBUILD_SHARED_LIBS=ON"]

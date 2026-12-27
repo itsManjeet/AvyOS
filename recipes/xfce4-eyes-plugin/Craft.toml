@@ -1,0 +1,13 @@
+[package]
+name = "xfce4-eyes-plugin"
+version = "4.7.0"
+about = "A rolling eyes (following mouse pointer) plugin for the Xfce panel"
+
+[sources]
+"xfce4-eyes-plugin-4.7.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-eyes-plugin/4.7/xfce4-eyes-plugin-4.7.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"

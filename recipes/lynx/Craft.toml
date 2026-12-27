@@ -1,0 +1,13 @@
+[package]
+name = "lynx"
+version = "2.9.2"
+about = "A text based web browser"
+
+[sources]
+"lynx2.9.2.tar.bz2" = { uri = "https://invisible-mirror.net/archives/lynx/tarballs/lynx2.9.2.tar.bz2" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--with-zlib", "--with-ssl", "--with-bzlib", "--with-screen=ncursesw", "--enable-locale-charset", "--enable-ipv6", "--enable-nls"]

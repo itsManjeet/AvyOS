@@ -1,0 +1,10 @@
+[package]
+name = "diffutils"
+version = "3.12"
+about = "Programs that show the differences between files or directories"
+
+[sources]
+"diffutils-3.12.tar.xz" = { uri = "https://ftp.gnu.org/gnu/diffutils/diffutils-3.12.tar.xz" }
+
+[dependencies]
+bash = "*"

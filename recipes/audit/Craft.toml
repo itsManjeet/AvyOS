@@ -1,0 +1,24 @@
+[package]
+name = "audit"
+version = "4.1.4"
+about = "Userspace components of the audit framework"
+
+[sources]
+"audit-4.1.4.tar.gz" = { uri = "https://people.redhat.com/sgrubb/audit/audit-4.1.4.tar.gz" }
+
+[dependencies]
+libc = "*"
+krb5 = "*"
+libcap-ng = "*"
+libldap = "*"
+
+[build-dependencies]
+openldap = "*"
+linux-headers = "*"
+
+[host-dependencies]
+python = "*"
+swig = "*"
+
+[build-configuration]
+configure = ["--libexecdir=/usr/lib/audit", "--enable-gssapi-krb5=yes", "--enable-systemd=yes", "--with-libcap-ng=yes"]

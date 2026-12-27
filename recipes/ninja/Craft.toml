@@ -1,0 +1,18 @@
+[package]
+name = "ninja"
+version = "1.13.2"
+about = "Small build system with a focus on speed."
+
+[sources]
+"ninja-1.13.2.tar.gz" = { uri = "https://github.com/ninja-build/ninja/archive/v1.13.2/ninja-1.13.2.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+python3 configure.py --bootstrap --verbose
+
+install -vDm 755 ninja {install_dir}/usr/bin/ninja
+'''

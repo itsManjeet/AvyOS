@@ -1,0 +1,33 @@
+[package]
+name = "gnome-settings-daemon"
+version = "50.1"
+about = "Daemon responsible for setting various parameters of a GNOME Session"
+
+[sources]
+"gnome-settings-daemon-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-settings-daemon/50.1/gnome-settings-daemon-50.1.tar.xz" }
+
+[dependencies]
+alsa-lib = "*"
+colord = "*"
+fontconfig = "*"
+gcr = "*"
+geoclue = "*"
+geocode-glib = "*"
+gnome-desktop = "*"
+lcms = "*"
+ibus = "*"
+libcanberra = "*"
+libgweather = "*"
+libnotify = "*"
+librsvg = "*"
+libwacom = "*"
+pulseaudio = "*"
+systemd = "*"
+upower = "*"
+cups = "*"
+networkmanager = "*"
+nss = "*"
+wayland = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dwwan=false"]

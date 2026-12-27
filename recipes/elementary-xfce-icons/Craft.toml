@@ -1,0 +1,19 @@
+[package]
+name = "elementary-xfce-icons"
+version = "0.15.2"
+about = "Elementary icon theme with improved Xfce support"
+
+[dependencies]
+adwaita-icon-theme = "*"
+
+[build-dependencies]
+gtk3 = "*"
+optipng = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr
+make
+make DESTDIR={install_dir} install
+'''

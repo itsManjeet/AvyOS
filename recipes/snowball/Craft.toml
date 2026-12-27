@@ -1,0 +1,26 @@
+[package]
+name = "snowball"
+version = "2.2.0"
+about = "String processing language for creating stemming algorithms"
+
+[sources]
+"dynamiclib.diff" = { path = "dynamiclib.diff", extract = false }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+patch -Np1 -i /external/snowball/dynamiclib.diff
+make
+
+install -Dt {install_dir}/usr/bin/ snowball stemwords
+install -Dt {install_dir}/usr/share/doc/snowball/LICENSE -m644 COPYING
+install -Dt {install_dir}/usr/include -m644 include/libstemmer.h
+
+install -Dm644 libstemmer.so.0 {install_dir}/usr/lib/libstemmer.so.0.0.0
+ln -s libstemmer.so.0.0.0 {install_dir}/usr/lib/libstemmer.so.0
+ln -s libstemmer.so.0 {install_dir}/usr/lib/libstemmer.so
+install -Dt {install_dir}/usr/share/doc/libstemmer/LICENSE -m644 COPYING
+'''

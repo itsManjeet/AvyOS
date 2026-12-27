@@ -1,0 +1,13 @@
+[package]
+name = "libxkbfile"
+version = "1.2.0"
+about = "xorg library libxkbfile"
+
+[sources]
+"libxkbfile-1.2.0.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libxkbfile-1.2.0.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+util-macros = "*"

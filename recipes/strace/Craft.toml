@@ -1,0 +1,18 @@
+[package]
+name = "strace"
+version = "7.0"
+about = "A diagnostic, debugging and instructional userspace tracer"
+
+[sources]
+"strace-7.0.tar.xz" = { uri = "https://github.com/strace/strace/releases/download/v7.0/strace-7.0.tar.xz" }
+
+[dependencies]
+perl = "*"
+llvm-runtime = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+configure = ["--enable-mpers=no"]
+env = { CC = "clang", CXX = "clang++" }

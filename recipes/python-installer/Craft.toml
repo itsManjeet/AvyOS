@@ -1,0 +1,20 @@
+[package]
+name = "python-installer"
+version = "1.0.0"
+about = "Low-level library for installing from a Python wheel"
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-flit-core = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+python -m flit_core.wheel
+
+PYTHONPATH="${PWD}/src:${PYTHONPATH}" \
+python -m installer --destdir {install_dir} \
+  dist/installer-1.0.0-py3-none-any.whl
+'''

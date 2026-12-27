@@ -1,0 +1,10 @@
+[package]
+name = "libbytesize"
+version = "2.12"
+about = "A library which facilitates the common operations with sizes in bytes"
+
+[sources]
+"libbytesize-2.12.tar.gz" = { uri = "https://github.com/storaged-project/libbytesize/releases/download/2.12/libbytesize-2.12.tar.gz" }
+
+[dependencies]
+pcre2 = "*"

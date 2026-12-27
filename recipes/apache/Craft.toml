@@ -1,0 +1,35 @@
+[package]
+name = "apache"
+version = "2.4.67"
+about = "Apache HTTP server version 2.4.x"
+
+[sources]
+"httpd-2.4.67.tar.bz2" = { uri = "https://www.apache.org/dist/httpd/httpd-2.4.67.tar.bz2" }
+
+[dependencies]
+apr = "*"
+apr-util = "*"
+pcre = "*"
+openssl = "*"
+libxml2 = "*"
+
+[build-configuration]
+configure = ["--enable-authz-fcgi", "--enable-layout=avyos", "--enable-mods-shared=all cgi", "--enable-mpms-shared=all", "--enable-suexec=shared", "--with-apr=/usr/bin/apr-1-config", "--with-apr-util=/usr/bin/apu-1-config", "--with-suexec-bin=/usr/lib/httpd/suexec", "--with-suexec-caller=apache", "--with-suexec-docroot=/srv/www", "--with-suexec-logfile=/var/log/httpd/suexec.log", "--with-suexec-uidmin=100", "--with-suexec-userdir=public_html"]
+install = '''
+install -v -d -m 0755 {install_dir}/run/httpd
+# mv -v {install_dir}/usr/bin/suexec {install_dir}/usr/lib/httpd/suexec
+# chgrp 25 {install_dir}/usr/lib/httpd/suexec
+# chmod 4754 {install_dir}/usr/lib/httpd/suexec
+# install -v -d -m 0755 -o 25 -g 25 {install_dir}/srv/www
+#install -v -D -m 0644 /external/apache/service {install_dir}/usr/lib/systemd/system/httpd.service
+'''
+# pre-script: patch -Np1 -i httpd-2.4.67-avyos_layout-1.patch
+# pre-script: sed '/dir.*CFG_PREFIX/s@^@#@' -i support/apxs.in
+# pre-script: 
+# pre-script: sed -e '/HTTPD_ROOT/s:${ap_prefix}:/etc/httpd:'       \
+# pre-script:     -e '/SERVER_CONFIG_FILE/s:${rel_sysconfdir}/::'   \
+# pre-script:     -e '/AP_TYPES_CONFIG_FILE/s:${rel_sysconfdir}/::' \
+# pre-script:     -i configure
+# pre-script: 
+# pre-script: sed -e '/encoding.h/a # include <libxml/xmlstring.h>' \
+# pre-script:     -i modules/filters/mod_xml2enc.c

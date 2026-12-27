@@ -1,0 +1,14 @@
+[package]
+name = "libisoburn"
+version = "1.5.8"
+about = "A frontend for libraries libburn and libisofs"
+
+[sources]
+"libisoburn-1.5.8.tar.gz" = { uri = "https://files.libburnia-project.org/releases/libisoburn-1.5.8.tar.gz" }
+
+[dependencies]
+libburn = "*"
+libisofs = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-pkg-check-modules", "CFLAGS= -I/usr/include -L/usr/lib"]

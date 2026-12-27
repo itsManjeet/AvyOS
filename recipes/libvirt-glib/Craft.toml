@@ -1,0 +1,20 @@
+[package]
+name = "libvirt-glib"
+version = "5.0.0"
+about = "GLib bindings for libvirt"
+
+[sources]
+"libvirt-glib-5.0.0.tar.xz" = { uri = "https://libvirt.org/sources/glib/libvirt-glib-5.0.0.tar.xz" }
+
+[dependencies]
+libvirt = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+intltool = "*"
+meson = "*"
+vala = "*"
+python = "*"
+
+[build-configuration]
+configure = ["--buildtype=plain"]

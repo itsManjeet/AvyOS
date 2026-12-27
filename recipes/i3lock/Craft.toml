@@ -1,0 +1,18 @@
+[package]
+name = "i3lock"
+version = "2.16"
+about = "Improved screenlocker based on XCB and PAM"
+
+[sources]
+"i3lock-2.16.tar.xz" = { uri = "https://i3wm.org/i3lock/i3lock-2.16.tar.xz" }
+
+[dependencies]
+cairo = "*"
+libev = "*"
+pam = "*"
+libxkbcommon = "*"
+xcb-util-image = "*"
+xcb-util-xrm = "*"
+
+[build-configuration]
+# pre-script: sed -i -e 's:login:system-auth:' pam/i3lock

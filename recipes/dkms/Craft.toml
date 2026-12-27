@@ -1,0 +1,29 @@
+[package]
+name = "dkms"
+version = "3.4.1"
+about = "Dynamic Kernel Modules System"
+
+[dependencies]
+bash = "*"
+coreutils = "*"
+gawk = "*"
+gcc = "*"
+kmod = "*"
+make = "*"
+patch = "*"
+sed = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+for i in dkms{.in,.8.in,_framework.conf,.bash-completion,_common.postinst}; do
+  sed -ri 's,/lib/modules,/boot/modules,g' "$i"
+done
+
+make DESTDIR={install_dir}   \
+  SBIN={install_dir}/usr/bin \
+  BASHDIR={install_dir}/usr/share/bash-completion/completions \
+  KCONF={build_dir}/trash \
+  LIBDIR={build_dir}/trash \
+  install
+'''

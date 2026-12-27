@@ -1,0 +1,23 @@
+[package]
+name = "xdg-desktop-portal-gtk"
+version = "1.15.3"
+about = "A backend implementation of xdg-desktop-portal using GTK"
+
+[sources]
+"xdg-desktop-portal-gtk-1.15.3.tar.xz" = { uri = "https://github.com/flatpak/xdg-desktop-portal-gtk/releases/download/1.15.3/xdg-desktop-portal-gtk-1.15.3.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+xdg-desktop-portal = "*"
+
+[host-dependencies]
+python = "*"
+
+[build-configuration]
+configure = ["-Dwallpaper=disabled"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/share/xdg-desktop-portal/gtk-portals.conf << "EOF"
+[preferred]
+default=gtk
+EOF
+'''

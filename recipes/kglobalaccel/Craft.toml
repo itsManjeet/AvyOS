@@ -1,0 +1,18 @@
+[package]
+name = "kglobalaccel"
+version = "6.2.0"
+about = "KF5 kglobalaccel"
+
+[sources]
+"kglobalaccel-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kglobalaccel-6.2.0.tar.xz" }
+
+[dependencies]
+kconfig = "*"
+kcrash = "*"
+kdbusaddons = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

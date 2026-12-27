@@ -1,0 +1,17 @@
+[package]
+name = "typescript"
+version = "6.0.3"
+about = "TypeScript is a language for application scale JavaScript development"
+
+[dependencies]
+nodejs = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mv {build_dir}/typescript-6.0.3.noextract typescript-6.0.3.tgz
+
+npm install -g --prefix {install_dir}/usr typescript-6.0.3.tgz
+chmod -R u=rwX,go=rX {install_dir}
+chown -R root:root {install_dir}
+'''

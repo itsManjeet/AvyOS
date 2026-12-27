@@ -1,0 +1,19 @@
+[package]
+name = "dpp"
+version = "10.0.13"
+about = "Lightweight and Scalable C++ Discord API Bot Library"
+
+[sources]
+"v10.0.13.tar.gz" = { uri = "https://github.com/brainboxdotcc/DPP/archive/refs/tags/v10.0.13.tar.gz" }
+
+[dependencies]
+libsodium = "*"
+openssl = "*"
+opus = "*"
+zlib = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DDPP_BUILD_TEST=OFF", "-DRUN_LDCONFIG=OFF", "-DCMAKE_INSTALL_MESSAGE=NEVER", "-Wno-dev"]

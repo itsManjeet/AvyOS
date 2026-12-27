@@ -1,0 +1,15 @@
+[package]
+name = "libgxps"
+version = "0.3.2"
+about = "Provides an interface to manipulate XPS documents"
+
+[sources]
+"libgxps-0.3.2.tar.xz" = { uri = "https://download.gnome.org/sources/libgxps/0.3/libgxps-0.3.2.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+lcms = "*"
+libarchive = "*"
+libjpeg-turbo = "*"
+libtiff = "*"
+libxslt = "*"

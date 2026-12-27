@@ -1,0 +1,18 @@
+[package]
+name = "thunar-volman"
+version = "4.20.0"
+about = "Automatic management of removable drives and media for Thunar"
+
+[sources]
+"thunar-volman-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/thunar-volman/4.20/thunar-volman-4.20.0.tar.bz2" }
+
+[dependencies]
+hicolor-icon-theme = "*"
+libxfce4ui = "*"
+exo = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+configure = ["--disable-debug"]

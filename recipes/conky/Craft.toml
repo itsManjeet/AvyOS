@@ -1,0 +1,28 @@
+[package]
+name = "conky"
+version = "1.22.3"
+about = "Lightweight system monitor for X"
+
+[dependencies]
+curl = "*"
+glib = "*"
+imlib2 = "*"
+libx11 = "*"
+libxdamage = "*"
+libxft = "*"
+libxfixes = "*"
+libxinerama = "*"
+lua = "*"
+pulseaudio = "*"
+ncurses = "*"
+desktop-file-utils = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[host-dependencies]
+cmake = "*"
+git = "*"
+
+[build-configuration]
+configure = ["-DMAINTAINER_MODE=ON", "-DBUILD_XSHAPE=ON", "-DBUILD_XDBE=ON", "-DBUILD_CURL=ON", "-DBUILD_IMLIB2=ON", "-DBUILD_CURL=ON", "-DBUILD_RSS=ON", "-DBUILD_WAYLAND=ON", "-DBUILD_WEATHER_METAR=ON", "-DBUILD_PULSEAUDIO=ON", "-DBUILD_JOURNAL=ON", "-DCMAKE_BUILD_TYPE=Release", "-Wno-dev"]

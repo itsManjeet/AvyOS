@@ -1,0 +1,29 @@
+[package]
+name = "nodejs"
+version = "26.1.0"
+about = "A JavaScript runtime built on Chrome's V8 JavaScript engine."
+
+[sources]
+"node-v26.1.0.tar.xz" = { uri = "https://nodejs.org/dist/v26.1.0/node-v26.1.0.tar.xz" }
+
+[dependencies]
+icu = "*"
+libuv = "*"
+nghttp2 = "*"
+
+[host-dependencies]
+which = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr \
+--shared-openssl  \
+--shared-zlib \
+--shared-libuv \
+--shared-nghttp2 \
+--with-intl=system-icu
+
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+'''

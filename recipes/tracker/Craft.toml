@@ -1,0 +1,22 @@
+[package]
+name = "tracker"
+version = "3.7.3"
+about = "The file indexing and search provider used in the GNOME desktop environment"
+
+[sources]
+"tracker-3.7.3.tar.xz" = { uri = "https://download.gnome.org/sources/tracker/3.7/tracker-3.7.3.tar.xz" }
+
+[dependencies]
+json-glib = "*"
+libseccomp = "*"
+libsoup3 = "*"
+icu = "*"
+sqlite = "*"
+python-gobject = "*"
+
+[host-dependencies]
+vala = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Ddocs=false", "-Dman=false"]

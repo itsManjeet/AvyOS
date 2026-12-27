@@ -1,0 +1,19 @@
+[package]
+name = "apr"
+version = "1.7.6"
+about = "Apache portable runtime library"
+
+[sources]
+"apr-1.7.6.tar.bz2" = { uri = "https://archive.apache.org/dist/apr/apr-1.7.6.tar.bz2" }
+
+[dependencies]
+util-linux = "*"
+expat = "*"
+gdbm = "*"
+sqlite = "*"
+
+[build-configuration]
+configure = ["--with-installbuilddir=/usr/share/apr-1"]
+install = '''
+sed -i -r "/^APR_(SOURCE|BUILD)/s|=.*|=|" {install_dir}/usr/bin/apr-1-config
+'''

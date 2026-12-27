@@ -1,0 +1,19 @@
+[package]
+name = "pavucontrol"
+version = "6.2"
+about = "A simple GTK based volume control tool (\"mixer\") for the PulseAudio sound server"
+
+[sources]
+"pavucontrol-6.2.tar.xz" = { uri = "https://freedesktop.org/software/pulseaudio/pavucontrol/pavucontrol-6.2.tar.xz" }
+
+[dependencies]
+gtkmm4 = "*"
+libcanberra = "*"
+"libsigc++" = "*"
+pulseaudio = "*"
+
+[build-dependencies]
+lynx = "*"
+
+[host-dependencies]
+intltool = "*"

@@ -1,0 +1,21 @@
+[package]
+name = "xfce4-session"
+version = "4.20.4"
+about = "A session manager for Xfce"
+
+[sources]
+"xfce4-session-4.20.4.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.4.tar.bz2" }
+"source-system-xinitrc-scripts.patch" = { path = "source-system-xinitrc-scripts.patch", patch = true, strip = 1 }
+
+[dependencies]
+libwnck = "*"
+libxfce4ui = "*"
+desktop-file-utils = "*"
+shared-mime-info = "*"
+polkit-gnome = "*"
+xfdesktop = "*"
+xinit = "*"
+iceauth = "*"
+
+[build-configuration]
+configure = ["--disable-debug", "--disable-legacy-sm"]

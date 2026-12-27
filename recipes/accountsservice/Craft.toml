@@ -1,0 +1,26 @@
+[package]
+name = "accountsservice"
+version = "26.13.3"
+about = "D-Bus interface for user account query and manipulation"
+
+[sources]
+"accountsservice-26.13.3.tar.gz" = { uri = "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/26.13.3/accountsservice-26.13.3.tar.gz" }
+
+[dependencies]
+glib = "*"
+polkit = "*"
+shadow = "*"
+systemd = "*"
+libgcrypt = "*"
+
+[build-dependencies]
+python-packaging = "*"
+
+[host-dependencies]
+xmlto = "*"
+meson = "*"
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["-Dadmin_group=adm"]

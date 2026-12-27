@@ -1,0 +1,14 @@
+[package]
+name = "nghttp2"
+version = "1.69.0"
+about = "An implementation of HTTP/2 and its header compression algorithm, HPACK"
+
+[sources]
+"nghttp2-1.69.0.tar.xz" = { uri = "https://github.com/nghttp2/nghttp2/releases/download/v1.69.0/nghttp2-1.69.0.tar.xz" }
+
+[dependencies]
+libxml2 = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-lib-only"]

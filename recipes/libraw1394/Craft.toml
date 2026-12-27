@@ -1,0 +1,13 @@
+[package]
+name = "libraw1394"
+version = "2.1.2"
+about = "Provides an API to the Linux IEEE1394 (FireWire) driver"
+
+[sources]
+"libraw1394-2.1.2.tar.xz" = { uri = "https://www.kernel.org/pub/linux/libs/ieee1394/libraw1394-2.1.2.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+pkg-config = "*"

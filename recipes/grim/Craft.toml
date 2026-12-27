@@ -1,0 +1,21 @@
+[package]
+name = "grim"
+version = "1.5.0"
+about = "Screenshot utility for Wayland"
+
+[sources]
+"grim-1.5.0.tar.gz" = { uri = "https://git.sr.ht/~emersion/grim/refs/download/v1.5.0/grim-1.5.0.tar.gz" }
+
+[dependencies]
+cairo = "*"
+libjpeg-turbo = "*"
+wayland = "*"
+
+[build-dependencies]
+pango = "*"
+scdoc = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"

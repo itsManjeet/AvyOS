@@ -1,0 +1,17 @@
+[package]
+name = "fluent-wallpaper"
+version = "2023-06-20"
+about = "Fluent wallpapers collection"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i '4d' install-wallpapers.sh
+WALLPAPER_DIR={install_dir}/usr/share/backgrounds ./install-wallpapers.sh -t building
+WALLPAPER_DIR={install_dir}/usr/share/backgrounds ./install-wallpapers.sh -t mountain
+
+ln -sv Fluent-building-day.png {install_dir}/usr/share/backgrounds/default.png
+'''

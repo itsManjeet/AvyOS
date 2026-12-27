@@ -1,0 +1,29 @@
+[package]
+name = "polkit"
+version = "127"
+about = "Toolkit for defining and handling authorizations"
+
+[dependencies]
+glib = "*"
+duktape = "*"
+pam = "*"
+systemd = "*"
+intltool = "*"
+gobject-introspection = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dexamples=false", "-Dgtk_doc=true", "-Dos_type=lfs", "-Dman=true", "-Dsession_tracking=logind", "-Dtests=false"]
+install = '''
+install -d -m 755 {install_dir}/etc/polkit-1/rules.d {install_dir}/usr/share/polkit-1/rules.d
+install -Dm644 /dev/stdin "{install_dir}/usr/lib/sysusers.d/polkit.conf" <<END
+u polkitd 102 "PolicyKit Daemon"
+m polkitd proc
+END
+'''

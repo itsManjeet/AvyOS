@@ -1,0 +1,10 @@
+[package]
+name = "libtool"
+version = "2.5.4"
+about = "GNU generic library support script"
+
+[sources]
+"libtool-2.5.4.tar.xz" = { uri = "https://ftp.gnu.org/gnu/libtool/libtool-2.5.4.tar.xz" }
+
+[dependencies]
+libc = "*"

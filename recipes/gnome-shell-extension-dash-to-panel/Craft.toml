@@ -1,0 +1,17 @@
+[package]
+name = "gnome-shell-extension-dash-to-panel"
+version = "43"
+release = "0"
+about = "Extension for GNOME shell to combine the dash and main panel"
+
+[dependencies]
+gnome-shell = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+patch schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml < /external/gnome-shell-extension-dash-to-panel/elements.patch
+patch schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml < /external/gnome-shell-extension-dash-to-panel/system-defaults.patch
+make VERSION="43" _build
+make DESTDIR={install_dir} install
+'''

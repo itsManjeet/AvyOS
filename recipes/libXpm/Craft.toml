@@ -1,0 +1,14 @@
+[package]
+name = "libXpm"
+version = "3.5.19"
+about = "xorg library libXpm"
+
+[sources]
+"libXpm-3.5.19.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXpm-3.5.19.tar.xz" }
+
+[dependencies]
+libxext = "*"
+libxt = "*"
+
+[build-dependencies]
+util-macros = "*"

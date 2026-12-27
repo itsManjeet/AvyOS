@@ -1,0 +1,10 @@
+[package]
+name = "bubblewrap"
+version = "0.11.2"
+about = "A setuid implementation of user namespaces, or sandboxing, that provides access to a subset of kernel user namespace features"
+
+[sources]
+"bubblewrap-0.11.2.tar.xz" = { uri = "https://github.com/projectatomic/bubblewrap/releases/download/v0.11.2/bubblewrap-0.11.2.tar.xz" }
+
+[dependencies]
+libc = "*"

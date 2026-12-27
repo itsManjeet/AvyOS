@@ -1,0 +1,15 @@
+[package]
+name = "python-pygments"
+version = "2.20.0"
+about = "Python Syntax highlighter"
+
+[sources]
+"python-pygments-2.20.0.tar.gz" = { uri = "https://github.com/pygments/pygments/archive/2.20.0/python-pygments-2.20.0.tar.gz" }
+
+[dependencies]
+python = "*"
+python-hatchling = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"

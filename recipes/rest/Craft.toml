@@ -1,0 +1,18 @@
+[package]
+name = "rest"
+version = "0.10.2"
+about = "A library that was designed to make it easier to access web services"
+
+[sources]
+"rest-0.10.2.tar.xz" = { uri = "https://download.gnome.org/sources/rest/0.10/rest-0.10.2.tar.xz" }
+
+[dependencies]
+libsoup3 = "*"
+gtksourceview5 = "*"
+libadwaita = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-Dgtk_doc=false", "-Dexamples=false", "-Dtests=false"]

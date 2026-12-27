@@ -1,0 +1,14 @@
+[package]
+name = "xfce4-power-manager"
+version = "4.20.0"
+about = "Xfce4 power management tool"
+
+[sources]
+"xfce4-power-manager-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/xfce4-power-manager/4.20/xfce4-power-manager-4.20.0.tar.bz2" }
+
+[dependencies]
+libnotify = "*"
+upower = "*"
+xfce4-panel = "*"
+networkmanager = "*"
+polkit = "*"

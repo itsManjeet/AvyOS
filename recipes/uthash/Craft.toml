@@ -1,0 +1,11 @@
+[package]
+name = "uthash"
+version = "2.3.0"
+about = "C preprocessor implementations of a hash table and a linked list"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -v -D src/*.h -t {install_dir}/usr/include/"

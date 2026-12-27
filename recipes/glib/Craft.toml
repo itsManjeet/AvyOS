@@ -1,0 +1,28 @@
+[package]
+name = "glib"
+version = "2.88.1"
+about = "Package contains low-level libraries useful for providing data structure handling for C, portability wrappers and interfaces for such runtime functionality as an event loop, threads, dynamic loading and an object system"
+
+[sources]
+"glib-2.88.1.tar.xz" = { uri = "https://download.gnome.org/sources/glib/2.88/glib-2.88.1.tar.xz" }
+"gobject-introspection-1.86.0.tar.xz" = { uri = "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz" }
+"0001-glib-compile-schemas-Remove-noisy-deprecation-warnin.patch" = { path = "0001-glib-compile-schemas-Remove-noisy-deprecation-warnin.patch", patch = true, strip = 1 }
+
+[dependencies]
+libffi = "*"
+util-linux = "*"
+zlib = "*"
+libelf = "*"
+libxslt = "*"
+pcre2 = "*"
+
+[build-dependencies]
+python-pip = "*"
+
+[host-dependencies]
+meson = "*"
+gettext = "*"
+
+[build-configuration]
+configure = ["-Dman-pages=disabled", "-Dselinux=disabled", "-Ddtrace=disabled", "-Dglib_debug=disabled", "-Dintrospection=disabled", "--buildtype=release"]
+# pre-script: python -m pip install packaging

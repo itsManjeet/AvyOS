@@ -1,0 +1,22 @@
+[package]
+name = "libgdiplus"
+version = "6.2"
+about = "Open Source Implementation of GDI+ API"
+
+[sources]
+"libgdiplus-6.2.tar.gz" = { uri = "https://github.com/mono/libgdiplus/archive/6.2/libgdiplus-6.2.tar.gz" }
+
+[dependencies]
+cairo = "*"
+freetype = "*"
+giflib = "*"
+glib = "*"
+libexif = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+libtiff = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--with-cairo=system"]
+# pre-script: autoreconf -fiv

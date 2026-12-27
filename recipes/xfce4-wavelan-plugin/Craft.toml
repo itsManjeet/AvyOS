@@ -1,0 +1,13 @@
+[package]
+name = "xfce4-wavelan-plugin"
+version = "0.7.0"
+about = "Plugin to monitor wifi connectivity for the Xfce4 panel"
+
+[sources]
+"xfce4-wavelan-plugin-0.7.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-wavelan-plugin/0.7/xfce4-wavelan-plugin-0.7.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"

@@ -1,0 +1,7 @@
+[package]
+name = "glm"
+version = "1.0.3"
+about = "C++ mathematics library for 3D software"
+
+[host-dependencies]
+unzip = "*"

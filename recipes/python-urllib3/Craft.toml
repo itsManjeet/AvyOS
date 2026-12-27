@@ -1,0 +1,12 @@
+[package]
+name = "python-urllib3"
+version = "1.26.9"
+release = "0"
+about = "HTTP library with thread-safe connection pooling and file post support"
+
+[sources]
+"python-urllib3-1.26.9.tar.gz" = { uri = "https://github.com/urllib3/urllib3/archive/1.26.9/python-urllib3-1.26.9.tar.gz" }
+
+[build-dependencies]
+python-setuptools = "*"
+python-socks = "*"

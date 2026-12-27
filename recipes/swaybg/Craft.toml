@@ -1,0 +1,19 @@
+[package]
+name = "swaybg"
+version = "1.2.2"
+about = "Wallpaper tool for Wayland compositors"
+
+[sources]
+"swaybg-1.2.2.tar.gz" = { uri = "https://github.com/swaywm/swaybg/releases/download/v1.2.2/swaybg-1.2.2.tar.gz" }
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+wayland = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+install = "install -D -m 0644 LICENSE -t {install_dir}/usr/share/licenses/swaybg"

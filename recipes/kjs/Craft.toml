@@ -1,0 +1,19 @@
+[package]
+name = "kjs"
+version = "6.2.0"
+about = "KF5 kjs"
+
+[sources]
+"kjs-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kjs-6.2.0.tar.xz" }
+"1-kjs-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/portingAids/kjs-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+pcre = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

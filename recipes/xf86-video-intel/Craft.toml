@@ -1,0 +1,17 @@
+[package]
+name = "xf86-video-intel"
+version = "20230223"
+about = "X.Org Video Driver for Intel integrated video cards including 8xx, 9xx, Gxx, Qxx and HD graphics processors"
+
+[sources]
+"xf86-video-intel-20230223.tar.xz" = { uri = "http://anduin.linuxfromscratch.org/BLFS/xf86-video-intel/xf86-video-intel-20230223.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+xserver = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-kms-only", "--enable-uxa", "--with-default-dri=3"]

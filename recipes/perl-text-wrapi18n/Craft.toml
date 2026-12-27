@@ -1,0 +1,14 @@
+[package]
+name = "perl-text-wrapi18n"
+version = "0.06"
+about = "Line wrapping module with support for multibyte, fullwidth, and combining characters and languages without whitespaces between words"
+
+[sources]
+"Text-WrapI18N-0.06.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/K/KU/KUBOTA/Text-WrapI18N-0.06.tar.gz" }
+
+[dependencies]
+perl-text-charwidth = "*"
+
+[build-configuration]
+configure = ["INSTALLDIRS=vendor"]
+env = { PERL_MM_USE_DEFAULT = "1" }

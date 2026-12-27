@@ -1,0 +1,15 @@
+[package]
+name = "jetring"
+version = "0.32"
+about = "GPG keyring maintenance using changesets"
+
+[sources]
+"jetring_0.32.tar.xz" = { uri = "https://mirrors.kernel.org/debian/pool/main/j/jetring/jetring_0.32.tar.xz" }
+
+[dependencies]
+gnupg = "*"
+perl = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make DESTDIR={install_dir} install"

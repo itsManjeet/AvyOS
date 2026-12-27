@@ -1,0 +1,16 @@
+[package]
+name = "pugixml"
+version = "1.15"
+about = "Light-weight, simple and fast XML parser for C++ with XPath support"
+
+[sources]
+"pugixml-1.15.tar.gz" = { uri = "https://github.com/zeux/pugixml/releases/download/v1.15/pugixml-1.15.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=ON"]

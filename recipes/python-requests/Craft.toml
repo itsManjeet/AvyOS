@@ -1,0 +1,16 @@
+[package]
+name = "python-requests"
+version = "2.32.3"
+about = "Python HTTP for Humans"
+
+[sources]
+"requests-2.32.3.tar.gz" = { uri = "https://github.com/psf/requests/archive/v2.32.3/requests-2.32.3.tar.gz" }
+"cert.patch" = { path = "cert.patch", patch = true, strip = 1 }
+
+[dependencies]
+python-idna = "*"
+python-urllib3 = "*"
+python-socks = "*"
+
+[build-dependencies]
+python-setuptools = "*"

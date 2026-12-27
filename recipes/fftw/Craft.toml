@@ -1,0 +1,23 @@
+[package]
+name = "fftw"
+version = "3.3.11"
+about = "A library for computing the discrete Fourier transform (DFT)"
+
+[sources]
+"fftw-3.3.11.tar.gz" = { uri = "http://www.fftw.org/fftw-3.3.11.tar.gz" }
+
+[dependencies]
+bash = "*"
+libgcc = "*"
+libc = "*"
+openmpi = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DENABLE_OPENMP=ON", "-DENABLE_THREADS=ON", "-DENABLE_FLOAT=ON", "-DENABLE_LONG_DOUBLE=ON"]
+install = '''
+install -vDm 644 {src_dir}/FFTW3LibraryDepends.cmake -t "{install_dir}/usr/lib/cmake/fftw3/"
+'''
+# pre-script: sed -e 's/3.6.9/3.6.10/' -i CMakeLists.txt

@@ -1,0 +1,13 @@
+[package]
+name = "wayland-protocols"
+version = "1.48"
+about = "Project to define a protocol for a compositor to talk to its clients as well as a library implementation of the protocol"
+
+[sources]
+"wayland-protocols-1.48.tar.xz" = { uri = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.48/downloads/wayland-protocols-1.48.tar.xz" }
+
+[build-dependencies]
+wayland = "*"
+
+[host-dependencies]
+meson = "*"

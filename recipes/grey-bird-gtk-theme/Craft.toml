@@ -1,0 +1,16 @@
+[package]
+name = "grey-bird-gtk-theme"
+version = "3.23.4"
+about = "Desktop Suite for Xfce"
+
+[build-dependencies]
+librsvg = "*"
+sassc = "*"
+gtk3 = "*"
+gdk-pixbuf = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+# pre-script: gdk-pixbuf-query-loaders --update-cache

@@ -1,0 +1,58 @@
+[package]
+name = "openssl"
+version = "3.5.0"
+about = "TLS/SSL and cryptography library"
+
+[sources]
+"openssl-3.5.0.tar.gz" = { uri = "https://github.com/openssl/openssl/releases/download/openssl-3.5.0/openssl-3.5.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+zlib = "*"
+
+[host-dependencies]
+make = "*"
+perl = "*"
+
+[features]
+static = { default = "ON" }
+
+[build-configuration]
+inherit = "script"
+build = """
+set -e
+TARGET="{target}"
+case "$TARGET" in
+  aarch64-*|arm64-*) OSSL_TARGET=linux-aarch64 ;;
+  x86_64-*|amd64-*)  OSSL_TARGET=linux-x86_64 ;;
+  "")                OSSL_TARGET="linux-$(uname -m)" ;;
+  *)                 echo "unsupported target: $TARGET" >&2; exit 1 ;;
+esac
+
+SHARED_FLAG="no-shared"
+[ "${CRAFT_FEATURE_STATIC:-1}" = "0" ] && SHARED_FLAG="shared"
+
+CC_CMD="clang ${TARGET:+--target=$TARGET} --sysroot={sysroot} -B{sysroot}/usr/lib -B{sysroot}/lib -fuse-ld=lld"
+cd "{build_dir}"
+if [ ! -f Makefile ]; then
+  CC="$CC_CMD" AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld \
+  NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip \
+  CFLAGS="-I{sysroot}/usr/include" LDFLAGS="-L{sysroot}/usr/lib -L{sysroot}/lib" \
+  "{src_dir}/Configure" "$OSSL_TARGET" \
+    --prefix=/usr \
+    --libdir=lib \
+    --openssldir=/etc/ssl \
+    "$SHARED_FLAG" \
+    zlib \
+    no-tests \
+    no-docs \
+    no-ui-console
+fi
+
+make -j{jobs} \
+  AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld \
+  NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
+make DESTDIR="{install_dir}" install_sw
+"""

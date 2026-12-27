@@ -1,0 +1,24 @@
+[package]
+name = "folks"
+version = "0.15.6"
+about = "Library to aggregates people into metacontacts"
+
+[sources]
+"folks-0.15.6.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/folks/-/archive/0.15.6/folks-0.15.6.tar.gz" }
+
+[dependencies]
+evolution-data-server = "*"
+libgee = "*"
+libxml2 = "*"
+
+[build-dependencies]
+python-dbusmock = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+vala = "*"
+meson = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-Db_lto=false", "-Ddocs=false", "-Dtelepathy_backend=false"]

@@ -1,0 +1,15 @@
+[package]
+name = "attr"
+version = "2.5.2"
+about = "Utilities to administer the extended attributes on filesystem objects"
+
+[sources]
+"attr-2.5.2.tar.gz" = { uri = "https://download.savannah.gnu.org/releases/attr/attr-2.5.2.tar.gz" }
+"musl-basename.patch" = { path = "musl-basename.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+compiler_rt = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc", "--disable-static"]

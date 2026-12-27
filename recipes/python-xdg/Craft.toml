@@ -1,0 +1,14 @@
+[package]
+name = "python-xdg"
+version = "0.27"
+release = "0"
+about = "Python library to access freedesktop.org standards"
+
+[sources]
+"pyxdg-0.27.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pyxdg/pyxdg-0.27.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

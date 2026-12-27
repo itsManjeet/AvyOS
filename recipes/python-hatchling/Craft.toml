@@ -1,0 +1,18 @@
+[package]
+name = "python-hatchling"
+version = "1.28.0"
+about = "Extensible, standards compliant build backend for python modules"
+
+[sources]
+"hatchling-1.28.0.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/h/hatchling/hatchling-1.28.0.tar.gz" }
+
+[dependencies]
+python = "*"
+python-editables = "*"
+python-pathspec = "*"
+python-pluggy = "*"
+python-trove-classifiers = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"

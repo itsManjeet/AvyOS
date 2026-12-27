@@ -1,0 +1,16 @@
+[package]
+name = "bluez"
+version = "5.86"
+about = "Bluetooth protocol stack"
+
+[sources]
+"bluez-5.86.tar.xz" = { uri = "https://www.kernel.org/pub/linux/bluetooth/bluez-5.86.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+libical = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc", "--disable-manpages", "--enable-library"]
+install = "ln -svf ../lib/bluetooth/bluetoothd {install_dir}/usr/bin/"

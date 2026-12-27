@@ -1,0 +1,15 @@
+[package]
+name = "x265"
+version = "4.2"
+about = "Package provides a library for encoding video streams into the H.265/HEVC format"
+
+[sources]
+"x265_4.2.tar.gz" = { uri = "https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz" }
+
+[host-dependencies]
+nasm = "*"
+cmake = "*"
+
+[build-configuration]
+configure = ["-DGIT_ARCHIVE=1", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", "-W", "no-dev"]
+# pre-script: sed -r '/cmake_policy.*(0025|0054)/d' -i CMakeLists.txt

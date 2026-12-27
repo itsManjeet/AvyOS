@@ -1,0 +1,18 @@
+[package]
+name = "kded"
+version = "6.2.0"
+about = "KF5 kded"
+
+[sources]
+"kded-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kded-6.2.0.tar.xz" }
+
+[dependencies]
+kcrash = "*"
+kservice = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

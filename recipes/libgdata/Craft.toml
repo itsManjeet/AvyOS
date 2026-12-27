@@ -1,0 +1,22 @@
+[package]
+name = "libgdata"
+version = "0.18.1"
+about = "A GLib-based library for accessing online service"
+
+[sources]
+"libgdata-0.18.1.tar.xz" = { uri = "https://download.gnome.org/sources/libgdata/0.18/libgdata-0.18.1.tar.xz" }
+
+[dependencies]
+libsoup = "*"
+gnome-online-accounts = "*"
+gtk3 = "*"
+json-glib = "*"
+gcr = "*"
+
+[host-dependencies]
+vala = "*"
+gtk-doc = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dalways_build_tests=false"]

@@ -1,0 +1,32 @@
+[package]
+name = "gnome-control-center"
+version = "50.1"
+about = "Control Center package contains the GNOME settings manager"
+
+[sources]
+"gnome-control-center-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-control-center/50.1/gnome-control-center-50.1.tar.xz" }
+
+[dependencies]
+accountsservice = "*"
+clutter-gtk = "*"
+colord-gtk = "*"
+gnome-online-accounts = "*"
+gnome-settings-daemon = "*"
+grilo = "*"
+gsound = "*"
+libgtop = "*"
+libpwquality = "*"
+shared-mime-info = "*"
+krb5 = "*"
+udisks = "*"
+cups = "*"
+samba = "*"
+gnome-bluetooth = "*"
+ibus = "*"
+libhandy = "*"
+libnma = "*"
+modemmanager = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]
+# pre-script: sed -i "s|gnome-logo|avyos-logo|g" panels/info-overview/cc-info-overview-panel.c

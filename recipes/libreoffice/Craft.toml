@@ -1,0 +1,118 @@
+[package]
+name = "libreoffice"
+version = "26.2.3.2"
+about = "LibreOffice is a full-featured office suite"
+
+[sources]
+"libreoffice-26.2.3.2.tar.xz" = { uri = "https://download.documentfoundation.org/libreoffice/src/26.2.3/libreoffice-26.2.3.2.tar.xz" }
+"libreoffice-26.2.3.2-boost_fixes-2.patch" = { uri = "https://www.linuxfromscratch.org/patches/blfs/svn/libreoffice-26.2.3.2-boost_fixes-2.patch" }
+
+[dependencies]
+libboost = "*"
+cairo = "*"
+clucene = "*"
+curl = "*"
+dbus = "*"
+desktop-file-utils = "*"
+expat = "*"
+fontconfig = "*"
+freetype = "*"
+libgcc = "*"
+gpgme = "*"
+graphite2 = "*"
+harfbuzz = "*"
+hicolor-icon-theme = "*"
+hunspell = "*"
+lcms = "*"
+libatomic_ops = "*"
+cups = "*"
+libepoxy = "*"
+libldap = "*"
+libpng = "*"
+libx11 = "*"
+libxslt = "*"
+nspr = "*"
+nss = "*"
+shared-mime-info = "*"
+gtk3 = "*"
+glm = "*"
+gstreamer = "*"
+libwebp = "*"
+postgresql = "*"
+redland = "*"
+odbc = "*"
+
+[build-dependencies]
+apache-ant = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+# pre-script: sed -i '/icuuc \\/a zlib\\' writerperfect/Library_wpftdraw.mk
+# pre-script: 
+# pre-script: sed -e "/gzip -f/d"   \
+# pre-script:     -e "s|.1.gz|.1|g" \
+# pre-script:     -i bin/distro-install-desktop-integration
+# pre-script: 
+# pre-script: sed -e "/distro-install-file-lists/d" -i Makefile.in
+# pre-script: 
+# pre-script: mkdir -p external/tarballs
+# pre-script: for i in libreoffice-dictionaries-26.2.3.2 libreoffice-help-26.2.3.2 libreoffice-translations-26.2.3.2 ; do
+# pre-script:   mv $i external/tarballs/$i.tar.xz
+# pre-script: done
+# pre-script: 
+# pre-script: ln -sv src/libreoffice-help-26.2.3.2/helpcontent2/
+# pre-script: ln -sv src/libreoffice-dictionaries-26.2.3.2/dictionaries/
+# pre-script: ln -sv src/libreoffice-translations-26.2.3.2/translations/
+# pre-script: 
+# pre-script: ./autogen.sh
+# pre-script: 
+# pre-script: ./configure --prefix=/usr  \
+# pre-script:     --sysconfdir=/etc  \
+# pre-script:     --with-vendor=avyos         \
+# pre-script:     --with-myspell-dicts        \
+# pre-script:     --with-lang=ALL             \
+# pre-script:     --without-junit             \
+# pre-script:     --without-system-dicts      \
+# pre-script:     --disable-dconf             \
+# pre-script:     --disable-odk               \
+# pre-script:     --disable-kf5               \
+# pre-script:     --disable-gtk3-kde5         \
+# pre-script:     --disable-qt5               \
+# pre-script:     --disable-qt6               \
+# pre-script:     --disable-gtk4              \
+# pre-script:     --enable-release-build=yes  \
+# pre-script:     --enable-python=system      \
+# pre-script:     --with-jdk-home=/usr/lib/openjdk \
+# pre-script:     --with-ant-home=/usr/lib/apache-ant \
+# pre-script:     --with-system-boost         \
+# pre-script:     --with-system-clucene       \
+# pre-script:     --with-system-curl          \
+# pre-script:     --with-system-epoxy         \
+# pre-script:     --with-system-expat         \
+# pre-script:     --with-system-glm           \
+# pre-script:     --with-system-gpgmepp       \
+# pre-script:     --with-system-graphite      \
+# pre-script:     --with-system-harfbuzz      \
+# pre-script:     --with-system-jpeg          \
+# pre-script:     --with-system-lcms2         \
+# pre-script:     --with-system-libatomic_ops \
+# pre-script:     --with-system-libpng        \
+# pre-script:     --with-system-nss           \
+# pre-script:     --with-system-odbc          \
+# pre-script:     --with-system-openldap      \
+# pre-script:     --with-system-openssl       \
+# pre-script:     --with-system-poppler       \
+# pre-script:     --with-system-postgresql    \
+# pre-script:     --with-system-redland       \
+# pre-script:     --with-system-libtiff       \
+# pre-script:     --with-system-libwebp       \
+# pre-script:     --with-system-zlib          \
+# pre-script:     CFLAGS="$CFLAGS -Wno-implicit-function-declaration -Wno-int-conversion -Wno-error "
+# pre-script: 
+# pre-script: sed -i 's#bootstrap: check-if-root compilerplugins#bootstrap: compilerplugins#g' Makefile
+# pre-script: make
+# pre-script: 
+# pre-script: make distro-pack-install DESTDIR={install_dir}
+env = { TAR_OPTIONS = "--no-same-owner" }

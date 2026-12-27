@@ -1,0 +1,21 @@
+[package]
+name = "jq"
+version = "1.8.1"
+about = "cmdline json parser"
+
+[sources]
+"jq-1.8.1.tar.gz" = { uri = "https://github.com/stedolan/jq/releases/download/jq-1.8.1/jq-1.8.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+oniguruma = "*"
+
+[host-dependencies]
+autoconf = "*"
+automake = "*"
+bison = "*"
+flex = "*"
+python = "*"
+
+[build-configuration]
+configure = ["--disable-maintainer-mode"]

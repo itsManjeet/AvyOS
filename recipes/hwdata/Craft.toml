@@ -1,0 +1,17 @@
+[package]
+name = "hwdata"
+version = "0.407"
+about = "hardware identification databases"
+
+[sources]
+"v0.407.tar.gz" = { uri = "https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.407.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr --disable-blacklist
+make DESTDIR={install_dir} install
+'''

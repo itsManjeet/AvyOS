@@ -1,0 +1,16 @@
+[package]
+name = "gnome-shell-extension-arc-menu"
+version = "v20"
+release = "0"
+about = "Application Menu extension for GNOME"
+
+[sources]
+"ArcMenu-v20.tar.gz" = { uri = "https://gitlab.com/arcmenu/ArcMenu/-/archive/v20/ArcMenu-v20.tar.gz" }
+
+[dependencies]
+gnome-menus = "*"
+glib = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make install DESTDIR={install_dir}"

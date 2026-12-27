@@ -1,0 +1,13 @@
+[package]
+name = "libpsl"
+version = "0.21.5"
+about = "A library for accessing and resolving information from the Public Suffix List (PSL)"
+
+[sources]
+"libpsl-0.21.5.tar.gz" = { uri = "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz" }
+
+[dependencies]
+libidn2 = "*"
+
+[build-configuration]
+# pre-script: sed -i "s/env python/&3/" src/psl-make-dafsa

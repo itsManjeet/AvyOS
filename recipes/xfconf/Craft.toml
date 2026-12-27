@@ -1,0 +1,16 @@
+[package]
+name = "xfconf"
+version = "4.20.0"
+about = "Xfce configuration storage system"
+
+[sources]
+"xfconf-4.20.0.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/xfconf/4.20/xfconf-4.20.0.tar.bz2" }
+
+[dependencies]
+libxfce4util = "*"
+
+[build-dependencies]
+python-packaging = "*"
+
+[host-dependencies]
+vala = "*"

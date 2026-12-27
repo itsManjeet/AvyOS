@@ -1,0 +1,17 @@
+[package]
+name = "epdfview"
+version = "20200814"
+about = "Lightweight PDF document viewer"
+
+[sources]
+"epdfview-gtk3-20200814.tar.xz" = { uri = "https://anduin.linuxfromscratch.org/BLFS/epdfview-gtk3/epdfview-gtk3-20200814.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+poppler = "*"
+cups = "*"
+desktop-file-utils = "*"
+hicolor-icon-theme = "*"
+
+[build-configuration]
+configure = ["-Denable-printing=true"]

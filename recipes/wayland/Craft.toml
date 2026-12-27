@@ -1,0 +1,19 @@
+[package]
+name = "wayland"
+version = "1.25.0"
+about = "Computer display server protocol"
+
+[sources]
+"wayland-1.25.0.tar.xz" = { uri = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.25.0/downloads/wayland-1.25.0.tar.xz" }
+
+[dependencies]
+libxml2 = "*"
+expat = "*"
+libc = "*"
+libffi = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Ddocumentation=false", "--buildtype=release"]

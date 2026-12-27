@@ -1,0 +1,16 @@
+[package]
+name = "benchmark"
+version = "1.9.5"
+about = "A microbenchmark support library"
+
+[sources]
+"benchmark-1.9.5.tar.gz" = { uri = "https://github.com/google/benchmark/archive/v1.9.5/benchmark-1.9.5.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBENCHMARK_ENABLE_GTEST_TESTS=OFF", "-DBUILD_SHARED_LIBS=ON"]

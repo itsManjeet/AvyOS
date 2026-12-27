@@ -1,0 +1,13 @@
+[package]
+name = "libva-utils"
+version = "2.23.0"
+about = "Intel VA-API Media Applications and Scripts for libva"
+
+[sources]
+"libva-utils-2.23.0.tar.bz2" = { uri = "https://github.com/intel/libva-utils/releases/download/2.23.0/libva-utils-2.23.0.tar.bz2" }
+
+[dependencies]
+libva = "*"
+
+[build-dependencies]
+mesa = "*"

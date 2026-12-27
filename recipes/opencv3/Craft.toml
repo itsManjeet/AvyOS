@@ -1,0 +1,30 @@
+[package]
+name = "opencv3"
+version = "3.4.16"
+about = "Libraries mainly aimed at real-time computer vision"
+
+[sources]
+"opencv-3.4.16.tar.gz" = { uri = "https://github.com/opencv/opencv/archive/3.4.16/opencv-3.4.16.tar.gz" }
+"opencv_contrib-3.4.16.tar.gz" = { uri = "https://github.com/opencv/opencv_contrib/archive/3.4.16/opencv_contrib-3.4.16.tar.gz" }
+
+[dependencies]
+openblas-lapack = "*"
+ffmpeg = "*"
+gstreamer = "*"
+libexif = "*"
+gtk3 = "*"
+jasper = "*"
+libpng = "*"
+libtiff = "*"
+libwebp = "*"
+xine-lib = "*"
+v4l-utils = "*"
+
+[host-dependencies]
+cmake = "*"
+unzip = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DENABLE_CXX11=ON", "-DBUILD_PREF_TESTS=OFF", "-DWITH_XINE=ON", "-DBUILD_TESTS=OFF", "-DENABLE_PRECOMPILED_HEADERS=OFF", "-DCMAKE_SKIP_RPATH=ON", "-DBUILD_WITH_DEBUG_INFO=OFF", "-Wno-dev"]
+# pre-script: sed -e '/\/avformat.h/i #include <libavcodec/version.h>' \
+# pre-script:   -i modules/videoio/src/ffmpeg_codecs.hpp

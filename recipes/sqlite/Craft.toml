@@ -1,0 +1,22 @@
+[package]
+name = "sqlite"
+version = "3.49.1"
+about = "Self-contained SQL database engine"
+
+[sources]
+"sqlite-autoconf-3490100.tar.gz" = { uri = "https://www.sqlite.org/2025/sqlite-autoconf-3490100.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+static = { default = "ON", option = "--enable-static" }
+shared = { default = "OFF", option = "--disable-shared" }
+
+[build-configuration]
+inherit = "autotools"

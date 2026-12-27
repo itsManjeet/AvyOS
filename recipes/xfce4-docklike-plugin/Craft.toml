@@ -1,0 +1,19 @@
+[package]
+name = "xfce4-docklike-plugin"
+version = "0.5.1"
+about = "A Modern, docklike, minimaslist taskbar for XFCE"
+
+[sources]
+"xfce4-docklike-plugin-0.5.1.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-docklike-plugin/0.5/xfce4-docklike-plugin-0.5.1.tar.xz" }
+
+[dependencies]
+cairo = "*"
+exo = "*"
+glib = "*"
+gtk3 = "*"
+libwnck = "*"
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"
+cmake = "*"

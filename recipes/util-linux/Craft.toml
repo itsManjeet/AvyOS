@@ -1,0 +1,26 @@
+[package]
+name = "util-linux"
+version = "2.42"
+about = "Uilities for handling file systems, consoles, partitions, and messages"
+
+[sources]
+"util-linux-2.42.tar.xz" = { uri = "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.tar.xz" }
+
+[dependencies]
+coreutils = "*"
+libcap = "*"
+file = "*"
+ncurses = "*"
+readline = "*"
+pam = "*"
+shadow = "*"
+
+[build-dependencies]
+gcc = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--disable-chfn-chsh", "--disable-login", "--disable-nologin", "--disable-su", "--disable-setpriv", "--disable-runuser", "--disable-pylibmount", "--disable-static", "--disable-wall", "--without-python", "ADJTIME_PATH=/var/lib/hwclock/adjtime", "--docdir=/usr/share/util-linux-2.42"]
+# pre-script: sed -i '/test_mkfds/s/^/#/' tests/helpers/Makemodule.am

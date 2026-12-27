@@ -1,0 +1,22 @@
+[package]
+name = "graphviz"
+version = "14.1.5"
+about = "Graph visualization software"
+
+[sources]
+"graphviz-14.1.5.tar.bz2" = { uri = "https://gitlab.com/graphviz/graphviz/-/archive/14.1.5/graphviz-14.1.5.tar.bz2" }
+
+[dependencies]
+pango = "*"
+cairo = "*"
+fontconfig = "*"
+libwebp = "*"
+poppler = "*"
+librsvg = "*"
+
+[host-dependencies]
+git = "*"
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"

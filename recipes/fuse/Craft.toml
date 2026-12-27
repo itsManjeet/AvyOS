@@ -1,0 +1,13 @@
+[package]
+name = "fuse"
+version = "3.16.2"
+about = "A simple interface for userspace programs to export a virtual filesystem to the Linux kernel"
+
+[sources]
+"fuse-3.16.2.tar.gz" = { uri = "https://github.com/libfuse/libfuse/releases/download/fuse-3.16.2/fuse-3.16.2.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: sed -i "/^udev/,\$ s/^/#/" util/meson.build

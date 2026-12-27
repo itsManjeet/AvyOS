@@ -1,0 +1,10 @@
+[package]
+name = "libdaemon"
+version = "0.14"
+about = "A lightweight C library that eases the writing of UNIX daemons"
+
+[sources]
+"libdaemon-0.14.tar.gz" = { uri = "http://0pointer.de/lennart/projects/libdaemon/libdaemon-0.14.tar.gz" }
+
+[dependencies]
+libc = "*"

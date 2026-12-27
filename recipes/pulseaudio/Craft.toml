@@ -1,0 +1,22 @@
+[package]
+name = "pulseaudio"
+version = "17.0"
+about = "A sound system for POSIX OSes"
+
+[sources]
+"pulseaudio-17.0.tar.xz" = { uri = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-17.0.tar.xz" }
+
+[dependencies]
+libsndfile = "*"
+alsa-lib = "*"
+dbus = "*"
+glib = "*"
+libcap = "*"
+libxtst = "*"
+libice = "*"
+libsm = "*"
+perl-xml-parser = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dconsolekit=disabled", "-Delogind=disabled", "-Ddatabase=gdbm", "-Dpulsedsp-location=/usr/lib/pulseaudio", "-Dudevrulesdir=/usr/lib/udev/rules.d", "-Dtcpwrap=disabled", "-Dbluez5=disabled", "-Dtests=false", "-Ddoxygen=false"]
+install = "rm -fv {install_dir}/etc/dbus-1/system.d/pulseaudio-system.conf"

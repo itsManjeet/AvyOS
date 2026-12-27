@@ -1,0 +1,18 @@
+[package]
+name = "ttf-noto"
+version = "20201206"
+about = "Noto Fonts"
+
+[sources]
+"v20201206-phase3.tar.gz" = { uri = "https://github.com/googlefonts/noto-fonts/archive/refs/tags/v20201206-phase3.tar.gz" }
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -D -m 644 unhinted/ttf/Noto*/*.tt[fc] -t {install_dir}/usr/share/fonts/noto/
+install -D -m 644 hinted/ttf/Noto*/*.tt[fc] -t {install_dir}/usr/share/fonts/noto/
+install -D -m 644 LICENSE -t {install_dir}/usr/share/licenses/ttf-noto
+'''

@@ -1,0 +1,13 @@
+[package]
+name = "spirv-headers"
+version = "1.4.341.0"
+about = "SPIR-V Headers"
+
+[sources]
+"SPIRV-Headers-1.4.341.0.tar.gz" = { uri = "https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-1.4.341.0/SPIRV-Headers-1.4.341.0.tar.gz" }
+
+[build-dependencies]
+libc = "*"
+
+[host-dependencies]
+cmake = "*"

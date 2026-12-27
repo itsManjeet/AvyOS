@@ -1,0 +1,19 @@
+[package]
+name = "proot"
+version = "5.4.0"
+about = "chroot, mount --bind, and binfmt_misc without privilege/setup"
+
+[dependencies]
+talloc = "*"
+
+[build-dependencies]
+libxslt = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# patch -p1 -i /external/0001-Fix-use-of-size.patch
+
+make -f GNUmakefile -C src
+install -v -D -m 0755 src/proot -t {install_dir}/usr/bin
+'''

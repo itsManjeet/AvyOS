@@ -1,0 +1,14 @@
+[package]
+name = "git"
+version = "2.54.0"
+about = "Directory content manager"
+
+[sources]
+"git-2.54.0.tar.xz" = { uri = "https://www.kernel.org/pub/software/scm/git/git-2.54.0.tar.xz" }
+
+[dependencies]
+curl = "*"
+expat = "*"
+
+[build-configuration]
+configure = ["--with-gitconfig=/etc/gitconfig", "--with-python=python3"]

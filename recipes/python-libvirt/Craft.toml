@@ -1,0 +1,19 @@
+[package]
+name = "python-libvirt"
+version = "12.3.0"
+about = "libvirt python binding"
+
+[sources]
+"libvirt-python-v12.3.0.tar.gz" = { uri = "https://gitlab.com/libvirt/libvirt-python/-/archive/v12.3.0/libvirt-python-v12.3.0.tar.gz" }
+
+[dependencies]
+libvirt = "*"
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+python-build = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "python"

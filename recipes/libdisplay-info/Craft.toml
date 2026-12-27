@@ -1,0 +1,10 @@
+[package]
+name = "libdisplay-info"
+version = "0.3.0"
+about = "EDID and DisplayID library"
+
+[sources]
+"libdisplay-info-0.3.0.tar.xz" = { uri = "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/0.3.0/downloads/libdisplay-info-0.3.0.tar.xz" }
+
+[dependencies]
+hwdata = "*"

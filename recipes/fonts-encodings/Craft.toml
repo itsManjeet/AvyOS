@@ -1,0 +1,12 @@
+[package]
+name = "fonts-encodings"
+version = "1.0.7"
+about = "xorg fonts xorg-fonts-encodings"
+
+[sources]
+"encodings-1.0.7.tar.xz" = { uri = "https://www.x.org/pub/individual/font/encodings-1.0.7.tar.xz" }
+
+[build-dependencies]
+font-util = "*"
+mkfontscale = "*"
+util-macros = "*"

@@ -1,0 +1,14 @@
+[package]
+name = "python-gobject"
+version = "3.56.2"
+about = "Python bindings to the GObject class from GLib"
+
+[sources]
+"pygobject-3.56.2.tar.gz" = { uri = "https://download.gnome.org/sources/pygobject/3.56/pygobject-3.56.2.tar.gz" }
+
+[dependencies]
+gobject-introspection = "*"
+python-cairo = "*"
+
+[build-configuration]
+# pre-script: mv -v tests/test_gdbus.py{,.nouse}

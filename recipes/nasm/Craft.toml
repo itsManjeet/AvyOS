@@ -1,0 +1,10 @@
+[package]
+name = "nasm"
+version = "3.01"
+about = "An 80x86 assembler designed for portability and modularity"
+
+[sources]
+"nasm-3.01.tar.xz" = { uri = "https://www.nasm.us/pub/nasm/releasebuilds/3.01/nasm-3.01.tar.xz" }
+
+[dependencies]
+libc = "*"

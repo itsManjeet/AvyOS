@@ -1,0 +1,23 @@
+[package]
+name = "python-pyproject-hooks"
+version = "1.2.0"
+about = "Library for calling build-backends in pyproject.toml-based projects"
+
+[sources]
+"pyproject_hooks-1.2.0.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pyproject-hooks/pyproject_hooks-1.2.0.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-flit-core = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+python -m flit_core.wheel
+
+python -m installer --destdir {install_dir} \
+  dist/pyproject_hooks-1.2.0-py3-none-any.whl
+'''

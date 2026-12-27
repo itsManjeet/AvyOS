@@ -1,0 +1,14 @@
+[package]
+name = "plasma-pam"
+version = "6.0.5"
+about = "Plasma pam permissions"
+
+[sources]
+"plasma-pam-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/plasma-pam-6.0.5.tar.xz" }
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/etc/pam.d/
+# cp /external/{kde,kde-np,kscreensaver} {install_dir}/etc/pam.d/
+'''

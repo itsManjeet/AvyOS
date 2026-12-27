@@ -1,0 +1,30 @@
+[package]
+name = "ccache"
+version = "4.13.6"
+about = "Compiler cache that speeds up recompilation by caching previous compilations"
+
+[sources]
+"ccache-4.13.6.tar.xz" = { uri = "https://github.com/ccache/ccache/releases/download/v4.13.6/ccache-4.13.6.tar.xz" }
+
+[dependencies]
+fmt = "*"
+libc = "*"
+zstd = "*"
+
+[host-dependencies]
+cmake = "*"
+perl = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-Wno-dev"]
+install = '''
+mkdir -p {install_dir}/usr/lib/ccache/bin
+for p in gcc g++ c++ ; do
+  ln -s /usr/bin/ccache {install_dir}/usr/lib/ccache/bin/$p
+  ln -s /usr/bin/ccache {install_dir}/usr/lib/ccache/bin/{target}-$p
+done
+
+for p in cc clang clang++ ; do
+  ln -s /usr/bin/ccache {install_dir}/usr/lib/ccache/bin/$p
+done
+'''

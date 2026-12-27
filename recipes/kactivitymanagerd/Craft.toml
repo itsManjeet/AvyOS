@@ -1,0 +1,17 @@
+[package]
+name = "kactivitymanagerd"
+version = "6.0.5"
+about = "Plasma kactivitymanagerd"
+
+[sources]
+"kactivitymanagerd-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kactivitymanagerd-6.0.5.tar.xz" }
+
+[dependencies]
+kio = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+boost = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

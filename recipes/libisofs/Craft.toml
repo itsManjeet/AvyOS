@@ -1,0 +1,14 @@
+[package]
+name = "libisofs"
+version = "1.5.8.pl01"
+about = "A library to create an ISO-9660 filesystem with extensions like RockRidge or Joliet"
+
+[sources]
+"libisofs-1.5.8.pl01.tar.gz" = { uri = "https://files.libburnia-project.org/releases/libisofs-1.5.8.pl01.tar.gz" }
+
+[dependencies]
+acl = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

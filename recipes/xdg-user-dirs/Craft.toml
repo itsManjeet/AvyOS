@@ -1,0 +1,21 @@
+[package]
+name = "xdg-user-dirs"
+version = "0.2"
+about = "A tool to help manage well known user directories"
+
+[sources]
+"xdg-user-dirs-v0.2.tar.gz" = { uri = "https://gitlab.freedesktop.org/xdg/xdg-user-dirs/-/archive/v0.2/xdg-user-dirs-v0.2.tar.gz" }
+
+[dependencies]
+libc = "*"
+libxslt = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+env = { NOCONFIGURE = "1" }

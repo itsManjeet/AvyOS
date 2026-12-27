@@ -1,0 +1,29 @@
+[package]
+name = "xarchiver"
+version = "0.5.4.26"
+about = "GTK+ frontend to various command line archivers"
+
+[sources]
+"xarchiver-0.5.4.26.tar.gz" = { uri = "https://github.com/ib/xarchiver/archive/0.5.4.26/xarchiver-0.5.4.26.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+bzip2 = "*"
+cpio = "*"
+gzip = "*"
+lz4 = "*"
+tar = "*"
+zstd = "*"
+lzip = "*"
+p7zip = "*"
+zip = "*"
+unzip = "*"
+binutils = "*"
+xdg-utils = "*"
+
+[host-dependencies]
+xmlto = "*"
+intltool = "*"
+
+[build-configuration]
+configure = ["--libexecdir=/usr/lib/xfce4"]

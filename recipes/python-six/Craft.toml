@@ -1,0 +1,18 @@
+[package]
+name = "python-six"
+version = "1.16.0"
+release = "0"
+about = "Python 2 and 3 compatibility library"
+
+[sources]
+"six-1.16.0.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/s/six/six-1.16.0.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+inherit = "script"
+build = "python3 setup.py install --optimize=1 --root={install_dir}"

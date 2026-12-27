@@ -1,0 +1,14 @@
+[package]
+name = "inxi"
+version = "3.3.40.1"
+about = "Full featured cli system information tool"
+
+[dependencies]
+coreutils = "*"
+pciutils = "*"
+perl = "*"
+procps-ng = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -D -m 0755 inxi -t {install_dir}/usr/bin"

@@ -1,0 +1,17 @@
+[package]
+name = "setconf"
+version = "0.7.7"
+about = "Utility for easily changing settings in configuration files"
+
+[sources]
+"setconf-0.7.7.tar.xz" = { uri = "https://setconf.roboticoverlords.org/setconf-0.7.7.tar.xz" }
+
+[dependencies]
+python = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -v -D -m 0755 setconf.py   {install_dir}/usr/bin/setconf
+install -v -D -m 0644 setconf.1.gz {install_dir}/usr/share/man/man1/setconf.1.gz
+'''

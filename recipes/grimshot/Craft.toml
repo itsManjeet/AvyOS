@@ -1,0 +1,23 @@
+[package]
+name = "grimshot"
+version = "1.11"
+about = "A helper for screenshots within sway"
+
+[dependencies]
+grim = "*"
+jq = "*"
+slurp = "*"
+libnotify = "*"
+wl-clipboard = "*"
+
+[build-dependencies]
+scdoc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+scdoc < grimshot-1.11.1.scd > grimshot.1
+
+install -vDm 0644 grimshot.1 {install_dir}/usr/share/man/man1/grimshot.1
+install -vDm 0755 grimshot-1.11 {install_dir}/usr/bin/grimshot
+'''

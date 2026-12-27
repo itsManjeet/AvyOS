@@ -1,0 +1,21 @@
+[package]
+name = "xapp"
+version = "3.2.2"
+about = "Common library for X-Apps project"
+
+[sources]
+"master.mint21.tar.gz" = { uri = "https://github.com/linuxmint/xapp/archive/refs/tags/master.mint21.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+
+[build-dependencies]
+python-gobject = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dapp-lib-only=true"]

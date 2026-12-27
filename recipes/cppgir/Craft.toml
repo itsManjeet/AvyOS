@@ -1,0 +1,18 @@
+[package]
+name = "cppgir"
+version = "2.0"
+about = "GObject Introspection C++ binding wrapper generator"
+
+[sources]
+"cppgir-v2.0.tar.gz" = { uri = "https://gitlab.com/mnauw/cppgir/-/archive/v2.0/cppgir-v2.0.tar.gz" }
+"expected.hpp" = { uri = "https://github.com/martinmoene/expected-lite/releases/download/v0.6.2/expected.hpp" }
+
+[dependencies]
+fmt = "*"
+libboost = "*"
+
+[build-dependencies]
+boost = "*"
+
+[build-configuration]
+# pre-script: install -v -D -m 0644 -t expected-lite/include/nonstd/ expected.hpp

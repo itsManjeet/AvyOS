@@ -1,0 +1,22 @@
+[package]
+name = "libsecret"
+version = "0.21.7"
+about = "A GObject based library for accessing the Secret Service API"
+
+[sources]
+"libsecret-0.21.7.tar.xz" = { uri = "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.7.tar.xz" }
+
+[dependencies]
+glib = "*"
+
+[build-dependencies]
+libgcrypt = "*"
+python-packaging = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["--buildtype=release", "-Dmanpage=false", "-Dgtk_doc=false"]

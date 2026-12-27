@@ -1,0 +1,33 @@
+[package]
+name = "gnome-software"
+version = "50.1"
+about = "GNOME Software Tools"
+
+[sources]
+"gnome-software-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-software/50/gnome-software-50.1.tar.xz" }
+
+[dependencies]
+appstream = "*"
+dconf = "*"
+gdk-pixbuf = "*"
+gsettings-desktop-schemas = "*"
+gtk4 = "*"
+json-glib = "*"
+hicolor-icon-theme = "*"
+libadwaita = "*"
+libgudev = "*"
+libsoup3 = "*"
+libxmlb = "*"
+pango = "*"
+polkit = "*"
+flatpak = "*"
+llvm-runtime = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+configure = ["-Dpackagekit=false", "-Dtests=false", "-Dmalcontent=false", "-Dfwupd=false", "-Dwebapps=false", "-Dhardcoded_foss_webapps=false", "-Dhardcoded_proprietary_webapps=false", "-Dsystemd-sysupdate=true"]

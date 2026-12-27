@@ -1,0 +1,16 @@
+[package]
+name = "libxml2"
+version = "2.15.3"
+about = "Package contains libraries and utilities used for parsing XML files"
+
+[sources]
+"libxml2-v2.15.3.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.3/libxml2-v2.15.3.tar.gz" }
+
+[dependencies]
+readline = "*"
+python = "*"
+libtool = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static", "--with-history", "--with-python=/usr/bin/python", "--with-threads"]

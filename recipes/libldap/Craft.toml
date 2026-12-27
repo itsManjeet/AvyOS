@@ -1,0 +1,19 @@
+[package]
+name = "libldap"
+version = "2.6.1"
+
+[dependencies]
+cyrus-sasl = "*"
+
+[build-dependencies]
+openldap = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/include/ {install_dir}/usr/lib/pkgconfig
+
+cp /usr/include/{lber,lber_types,ldap,ldap_cdefs,ldap_features,ldap_schema,ldap_utf8,ldif,openldap,slapi-plugin}.h {install_dir}/usr/include/
+cp /usr/lib/lib{lber,ldap}.so* {install_dir}/usr/lib/
+cp /usr/lib/pkgconfig/{lber,ldap}.pc {install_dir}/usr/lib/pkgconfig/
+'''

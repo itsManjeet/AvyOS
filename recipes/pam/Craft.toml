@@ -1,0 +1,21 @@
+[package]
+name = "pam"
+version = "1.7.2"
+about = "Pluggable Authentication Modules library"
+
+[sources]
+"Linux-PAM-1.7.2.tar.xz" = { uri = "https://github.com/linux-pam/linux-pam/releases/download/v1.7.2/Linux-PAM-1.7.2.tar.xz" }
+
+[dependencies]
+libc = "*"
+libxcrypt = "*"
+
+[build-configuration]
+configure = ["-Ddocs=disabled"]
+install = '''
+chmod 4755 "{install_dir}"/usr/bin/unix_chkpwd
+
+install -v -D -m 0755 /dev/stdin {install_dir}/usr/lib/tmpfiles.d/pam.conf << EOF
+d /run/faillock 0755 root root -
+EOF
+'''

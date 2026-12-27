@@ -1,0 +1,14 @@
+[package]
+name = "python-notify2"
+version = "0.3.1"
+about = "Python interface to DBus notifications"
+
+[sources]
+"notify2-0.3.1.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/n/notify2/notify2-0.3.1.tar.gz" }
+
+[dependencies]
+python = "*"
+python-dbus = "*"
+
+[build-dependencies]
+python-setuptools = "*"

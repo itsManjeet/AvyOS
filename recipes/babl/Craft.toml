@@ -1,0 +1,15 @@
+[package]
+name = "babl"
+version = "0.1.126"
+release = "0"
+about = "Dynamic, any to any, pixel format conversion library"
+
+[sources]
+"babl-0.1.126.tar.xz" = { uri = "https://download.gimp.org/pub/babl/0.1/babl-0.1.126.tar.xz" }
+
+[dependencies]
+libc = "*"
+lcms = "*"
+
+[host-dependencies]
+meson = "*"

@@ -1,0 +1,29 @@
+[package]
+name = "apache-ant"
+version = "1.10.14"
+about = "The Apache Ant package is a Java-based build tool"
+
+[sources]
+"apache-ant-1.10.14-src.tar.xz" = { uri = "https://archive.apache.org/dist/ant/source/apache-ant-1.10.14-src.tar.xz" }
+
+[dependencies]
+openjdk = "*"
+glib = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export JAVA_HOME=/usr/lib/openjdk
+export PATH=$PATH:$JAVA_HOME/bin
+
+./bootstrap.sh
+
+./bootstrap/bin/ant -f fetch.xml -Ddest=optional
+
+./build.sh -Ddist.dir={install_dir}/usr/lib/apache-ant
+
+install -vDm0755 /dev/stdin {install_dir}/etc/profile.d/apache-ant.sh << "EOF"
+export PATH=$PATH:/usr/lib/apache-ant/bin
+export ANT_HOME=/usr/lib/apache-ant
+EOF
+'''

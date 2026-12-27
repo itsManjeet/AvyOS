@@ -1,0 +1,25 @@
+[package]
+name = "libexplain"
+version = "1.4"
+about = "A library to explain system class errors"
+
+[sources]
+"libexplain-debian-1.4.D001-10.tar.gz" = { uri = "https://salsa.debian.org/debian/libexplain/-/archive/debian/1.4.D001-10/libexplain-debian-1.4.D001-10.tar.gz" }
+
+[build-dependencies]
+gcc = "*"
+libcap = "*"
+
+[host-dependencies]
+bison = "*"
+groff = "*"
+libtool = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+QUILT_PATCHES=debian/patches quilt push -a
+./configure --prefix=/usr
+make
+make install DESTDIR={install_dir}
+'''

@@ -1,0 +1,15 @@
+[package]
+name = "squashfuse"
+version = "0.6.1"
+about = "FUSE filesystem to mount squashfs archive"
+
+[dependencies]
+fuse2 = "*"
+zstd = "*"
+
+[build-configuration]
+install = '''
+install -D -m 0644 LICENSE -t {install_dir}/usr/share/doc/squashfuse/
+install -D -m 0644 *.h -t {install_dir}/usr/include/squashfuse
+'''
+# pre-script: ./autogen.sh

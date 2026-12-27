@@ -1,0 +1,16 @@
+[package]
+name = "tlp"
+version = "1.10.1"
+about = "Linux advanced power management"
+
+[dependencies]
+pciutils = "*"
+perl = "*"
+systemd = "*"
+networkmanager = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make DESTDIR="{install_dir}" install tlp install-man-tlp install-rdw install-man-rdw
+'''

@@ -1,0 +1,24 @@
+[package]
+name = "openmpi"
+version = "5.0.10"
+about = "High performance message passing library (MPI)"
+
+[sources]
+"openmpi-5.0.10.tar.bz2" = { uri = "https://www.open-mpi.org/software/ompi/v5.0/downloads/openmpi-5.0.10.tar.bz2" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+hwloc = "*"
+libevent = "*"
+libnl = "*"
+openpmix = "*"
+zlib = "*"
+openssh = "*"
+perl = "*"
+
+[build-dependencies]
+inetutils = "*"
+
+[build-configuration]
+configure = ["--enable-builtin-atomics", "--enable-mpi-cxx", "--enable-mpi-fortran=all", "--enable-pretty-print-stacktrace", "--sysconfdir=/etc/openmpi", "--with-hwloc=external", "--with-libevent=external", "--with-pmix=external"]

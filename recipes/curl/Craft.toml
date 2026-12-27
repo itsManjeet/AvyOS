@@ -1,0 +1,30 @@
+[package]
+name = "curl"
+version = "8.12.1"
+about = "Command-line tool and library for transferring data with URLs"
+
+[sources]
+"curl-8.12.1.tar.xz" = { uri = "https://curl.se/download/curl-8.12.1.tar.xz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+zlib = "*"
+openssl = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[features]
+static = { default = "ON", option = "-DBUILD_SHARED_LIBS=OFF" }
+openssl = { default = "ON", option = "-DCURL_USE_OPENSSL=ON" }
+
+[build-configuration]
+inherit = "cmake"
+configure = [
+    "-DBUILD_TESTING=OFF",
+    "-DCURL_USE_LIBPSL=OFF",
+    "-DCURL_DISABLE_LDAP=ON",
+    "-DCURL_DISABLE_LDAPS=ON",
+]

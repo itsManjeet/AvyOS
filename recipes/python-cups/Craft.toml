@@ -1,0 +1,7 @@
+[package]
+name = "python-cups"
+version = "2.0.4"
+about = "Python bindings to libcups"
+
+[dependencies]
+cups = "*"

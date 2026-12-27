@@ -1,0 +1,40 @@
+[package]
+name = "nvidia-settings"
+version = "595.71.05"
+about = "Tool for configuring the NVIDIA graphics driver"
+
+[dependencies]
+gtk3 = "*"
+jansson = "*"
+libvdpau = "*"
+libxv = "*"
+nvidia = "*"
+
+[build-dependencies]
+inetutils = "*"
+jansson = "*"
+libvdpau = "*"
+libxext = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# patch -p0 < /external/libxnvctrl_so.patch
+make PREFIX=/usr
+make -C src/libXNVCtrl PREFIX=/usr
+make DESTDIR={install_dir} PREFIX=/usr install
+
+install -D -m644 doc/nvidia-settings.desktop "{install_dir}/usr/share/applications/nvidia-settings.desktop"
+install -D -m644 doc/nvidia-settings.png "{install_dir}/usr/share/pixmaps/nvidia-settings.png"
+sed \
+  -e 's:__UTILS_PATH__:/usr/bin:' \
+  -e 's:__PIXMAP_PATH__:/usr/share/pixmaps:' \
+  -e 's/__NVIDIA_SETTINGS_DESKTOP_CATEGORIES__/Settings;HardwareSettings;/' \
+  -e 's/Icon=.*/Icon=nvidia-settings/' \
+  -i "{install_dir}/usr/share/applications/nvidia-settings.desktop"
+
+cd src/libXNVCtrl
+install -Dm 644 ./*.h -t "{install_dir}/usr/include/NVCtrl"
+install -d "{install_dir}/usr/lib"
+cp -Pr _out/Linux_x86_64/libXNVCtrl.* -t "{install_dir}/usr/lib"
+'''

@@ -1,0 +1,27 @@
+[package]
+name = "schroot"
+version = "1.6.13-5-5"
+about = "Allows users to execute shell commands under different root filesystems. (Successor to dchroot)"
+
+[sources]
+"schroot_1.6.13-5-5.orig.tar.xz" = { uri = "http://http.debian.net/debian/pool/main/s/schroot/schroot_1.6.13-5-5.orig.tar.xz" }
+"schroot_1.6.13-5-5-{{commit}}.debian.tar.xz" = { uri = "http://http.debian.net/debian/pool/main/s/schroot/schroot_1.6.13-5-5-{{commit}}.debian.tar.xz" }
+
+[dependencies]
+libboost = "*"
+e2fsprogs = "*"
+pam = "*"
+
+[build-dependencies]
+boost = "*"
+cppunit = "*"
+
+[build-configuration]
+configure = ["--enable-dchroot", "--enable-lvm-snapshot", "--enable-btfs-snapshot", "--with-bash-completion-dir=/usr/share/bash-completion/completions/", "BTRFS=/usr/bin/btrfs", "BTRFSCTL=/usr/bin/btrfsctl", "LVCREATE=/usr/bin/lvcreate", "LVREMOVE=/usr/bin/lvremove"]
+install = "# patch -i /external/pam.d.schroot.patch {install_dir}/etc/pam.d/schroot"
+# pre-script: cat ../debian/patches/series | while read p; do
+# pre-script:   patch -p1 -i ../debian/patches/$p
+# pre-script: done
+# pre-script: patch -p1 -i /external/schroot-cppunit.patch
+# pre-script: patch -p1 -i /external/schroot-gcc8-assert-fix.patch
+# pre-script: ./bootstrap

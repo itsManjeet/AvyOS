@@ -1,0 +1,24 @@
+[package]
+name = "mariadb-runtime"
+version = "10.11.8"
+about = "mariadb runtime"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/bin
+mkdir -p {install_dir}/usr/lib/mysql/plugin
+
+for bin in mariadb-config mariadb_config mysql_config ; do
+    cp %{include-root}/usr/bin/$bin {install_dir}/usr/bin/
+done
+
+for lib in mariadb mariadbd mysqlclient mysqlclient_r mysqld ; do
+  cp %{include-root}/usr/lib/lib${lib}.so* {install_dir}/usr/lib/
+done
+
+cp -r %{include-root}/usr/lib/mysql/plugin {install_dir}/usr/lib/mysql
+'''

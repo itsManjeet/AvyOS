@@ -1,0 +1,14 @@
+[package]
+name = "nano"
+version = "9.0"
+about = "Pico editor clone with enhancements"
+
+[sources]
+"nano-9.0.tar.xz" = { uri = "https://www.nano-editor.org/dist/v9/nano-9.0.tar.xz" }
+
+[dependencies]
+file = "*"
+ncurses = "*"
+
+[build-configuration]
+configure = ["--enable-color", "--enable-nanorc", "--enable-multibuffer"]

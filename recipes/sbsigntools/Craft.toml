@@ -1,0 +1,25 @@
+[package]
+name = "sbsigntools"
+version = "0.9.4"
+about = "Tools to add signatures to EFI binaries and Drivers"
+
+[sources]
+"sbsigntool_0.9.4.orig.tar.xz" = { uri = "https://ftp.debian.org/debian/pool/main/s/sbsigntool/sbsigntool_0.9.4.orig.tar.xz" }
+"OpenSSL3.patch" = { path = "OpenSSL3.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+util-linux = "*"
+openssl = "*"
+
+[build-dependencies]
+gnu-efi = "*"
+
+[host-dependencies]
+git = "*"
+help2man = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["CFLAGS=${CFLAGS} -Wno-error=deprecated-declarations -Wno-error"]
+# pre-script: patch -Np1 -i /external/sbsigntools/OpenSSL3.patch

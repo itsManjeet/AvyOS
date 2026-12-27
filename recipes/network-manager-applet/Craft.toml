@@ -1,0 +1,20 @@
+[package]
+name = "network-manager-applet"
+version = "1.36.0"
+about = "NetworkManager Applet provides a tool and a panel applet used to configure\nwired and wireless network connections through GUI"
+
+[sources]
+"network-manager-applet-1.36.0.tar.xz" = { uri = "https://download.gnome.org/sources/network-manager-applet/1.36/network-manager-applet-1.36.0.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+libnma = "*"
+libnotify = "*"
+libsecret = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["--buildtype=release", "-Dappindicator=no", "-Dselinux=false", "-Dteam=false", "-Dwwan=false"]

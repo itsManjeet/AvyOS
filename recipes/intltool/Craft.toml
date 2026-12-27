@@ -1,0 +1,13 @@
+[package]
+name = "intltool"
+version = "0.51.0"
+about = "An internationalization tool used for extracting translatable strings from source files"
+
+[sources]
+"intltool-0.51.0.tar.gz" = { uri = "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz" }
+
+[dependencies]
+perl-xml-parser = "*"
+
+[build-configuration]
+# pre-script: sed -i "s:\\\${:\\\$\\{:" intltool-update.in

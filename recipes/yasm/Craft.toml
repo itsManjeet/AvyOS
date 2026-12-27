@@ -1,0 +1,15 @@
+[package]
+name = "yasm"
+version = "1.3.0"
+about = "A complete rewrite of the NASM-2.15.05 assembler"
+
+[sources]
+"yasm-1.3.0.tar.gz" = { uri = "http://www.tortall.net/projects/yasm/releases/yasm-1.3.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: sed -e 's/def __cplusplus/ defined(__cplusplus) || __STDC_VERSION__ >= 202311L/' \
+# pre-script:   -i libyasm/bitvect.h
+# pre-script: sed -i "s#) ytasm.*#)#" Makefile.in

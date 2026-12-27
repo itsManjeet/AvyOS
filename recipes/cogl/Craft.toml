@@ -1,0 +1,25 @@
+[package]
+name = "cogl"
+version = "1.22.8"
+about = "Modern 3D graphics API with associated utility APIs designed to expose the features of 3D graphics hardware using a direct state access API design, as opposed to the state-machine style of OpenGL"
+
+[sources]
+"cogl-1.22.8.tar.xz" = { uri = "https://download.gnome.org/sources/cogl/1.22/cogl-1.22.8.tar.xz" }
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+glu = "*"
+mesa = "*"
+pango = "*"
+wayland = "*"
+gstreamer = "*"
+sdl = "*"
+sdl2 = "*"
+libxcomposite = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--enable-gles2", "--enable-kms-egl-platform", "--enable-wayland-egl-platform", "--enable-xlib-egl-platform", "--enable-wayland-egl-server"]

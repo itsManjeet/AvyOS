@@ -1,0 +1,20 @@
+[package]
+name = "gnome-terminal"
+version = "3.60.0"
+about = "Package contains the terminal emulator for GNOME Desktop"
+
+[sources]
+"gnome-terminal-3.60.0.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-terminal/3.60/gnome-terminal-3.60.0.tar.xz" }
+
+[dependencies]
+dconf = "*"
+gnome-shell = "*"
+gsettings-desktop-schemas = "*"
+itstool = "*"
+nautilus = "*"
+pcre2 = "*"
+vte = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dsearch_provider=true", "-Dnautilus_extension=true"]
+# pre-script: sed -i -r 's:"(/system):"/org/gnome\1:g' src/external.gschema.xml

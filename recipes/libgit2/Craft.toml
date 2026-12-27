@@ -1,0 +1,21 @@
+[package]
+name = "libgit2"
+version = "1.9.3"
+about = "A linkable library for GIT"
+
+[dependencies]
+libc = "*"
+http-parser = "*"
+libssh = "*"
+openssl = "*"
+pcre = "*"
+
+[host-dependencies]
+cmake = "*"
+python = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DUSE_HTTP_PARSER=system", "-DUSE_SSH=ON", "-DTHREADSAFE=ON", "-Wno-dev"]
+install = '''
+install -vDm 644 AUTHORS README.md -t "{install_dir}/usr/share/doc/libgit2"
+'''

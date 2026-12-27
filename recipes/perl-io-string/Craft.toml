@@ -1,0 +1,10 @@
+[package]
+name = "perl-io-string"
+version = "1.08"
+about = "io::file interface for in-core strings"
+
+[sources]
+"IO-String-1.08.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/G/GA/GAAS/IO-String-1.08.tar.gz" }
+
+[dependencies]
+perl = "*"

@@ -1,0 +1,11 @@
+[package]
+name = "opensans-fonts"
+version = "1.101"
+about = "Sans-serif typeface commissioned by Google"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -vDm644 -t {install_dir}/usr/share/fonts/TTF fonts/ttf/*.ttf"

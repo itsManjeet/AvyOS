@@ -1,0 +1,10 @@
+[package]
+name = "libcdio-paranoia"
+version = "10.2.2.0.2"
+about = "Library for CD-ROM and CD image access"
+
+[sources]
+"libcdio-paranoia-10.2+10.2.2.0.2.tar.bz2" = { uri = "https://ftp.gnu.org/gnu/libcdio/libcdio-paranoia-10.2+10.2.2.0.2.tar.bz2" }
+
+[dependencies]
+libcdio = "*"

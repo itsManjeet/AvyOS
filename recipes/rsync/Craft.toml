@@ -1,0 +1,34 @@
+[package]
+name = "rsync"
+version = "3.4.2"
+about = "Utility to sync large files archives over a network"
+
+[sources]
+"rsync-3.4.2.tar.gz" = { uri = "https://www.samba.org/ftp/rsync/src/rsync-3.4.2.tar.gz" }
+
+[dependencies]
+popt = "*"
+zstd = "*"
+xxhash = "*"
+lz4 = "*"
+
+[build-configuration]
+configure = ["--enable-ipv6", "--disable-debug", "--with-included-popt=no", "--with-included-zlib=no"]
+install = '''
+install -Dm0644 packaging/systemd/rsync.service "{install_dir}/usr/lib/systemd/system/rsyncd.service"
+install -Dm0644 packaging/systemd/rsync.socket "{install_dir}/usr/lib/systemd/system/rsyncd.socket"
+install -Dm0644 packaging/systemd/rsync@.service "{install_dir}/usr/lib/systemd/system/rsyncd@.service"
+
+install -Dm0644 /dev/stdin {install_dir}/etc/rsync.conf << "EOF"
+uid = nobody
+gid = nobody
+use chroot = no
+max connections = 4
+syslog facility = local5
+pid file = /run/rsyncd.pid
+
+[ftp]
+        path = /srv/ftp
+        comment = ftp area
+EOF
+'''

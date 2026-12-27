@@ -1,0 +1,15 @@
+[package]
+name = "xfce4-clipman-plugin"
+version = "1.7.0"
+about = "A clipboard plugin for the Xfce4 panel"
+
+[sources]
+"xfce4-clipman-plugin-1.7.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-clipman-plugin/1.7/xfce4-clipman-plugin-1.7.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+libxtst = "*"
+qrencode = "*"
+
+[host-dependencies]
+intltool = "*"

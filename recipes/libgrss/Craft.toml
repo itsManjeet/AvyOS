@@ -1,0 +1,14 @@
+[package]
+name = "libgrss"
+version = "0.7.0"
+about = "A library designed to manipulate RSS and Atom feeds"
+
+[sources]
+"libgrss-0.7.0.tar.xz" = { uri = "https://download.gnome.org/sources/libgrss/0.7/libgrss-0.7.0.tar.xz" }
+
+[dependencies]
+libsoup = "*"
+
+[build-configuration]
+# pre-script: # patch -Np1 -i /external/libgrss/libgrss-0.7.0-bugfixes-2.patch
+# pre-script: autoreconf -fv

@@ -1,0 +1,23 @@
+[package]
+name = "glfw"
+version = "3.4"
+about = "A free, open source, portable framework for graphical application development"
+
+[dependencies]
+libglvnd = "*"
+libxkbcommon = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+libxi = "*"
+libxinerama = "*"
+libxrandr = "*"
+libxcursor = "*"
+mesa = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=ON"]

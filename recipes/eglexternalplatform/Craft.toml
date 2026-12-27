@@ -1,0 +1,10 @@
+[package]
+name = "eglexternalplatform"
+version = "1.2.1"
+about = "EGL External Platform interface"
+
+[dependencies]
+libglvnd = "*"
+
+[build-configuration]
+configure = ["--includedir", "/usr/include/EGL"]

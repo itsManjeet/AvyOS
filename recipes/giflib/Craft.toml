@@ -1,0 +1,21 @@
+[package]
+name = "giflib"
+version = "6.1.3"
+about = "Libraries for reading and writing GIFs as well as programs for converting and working with GIF files"
+
+[sources]
+"giflib-6.1.3.tar.gz" = { uri = "https://sourceforge.net/projects/giflib/files/giflib-6.x/giflib-6.1.3.tar.gz" }
+
+[build-dependencies]
+imagemagick = "*"
+docbook-xsl = "*"
+
+[host-dependencies]
+xmlto = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+make PREFIX=/usr DESTDIR={install_dir} install
+'''

@@ -1,0 +1,16 @@
+[package]
+name = "libx11"
+version = "1.8.13"
+about = "X11 client-side library"
+
+[sources]
+"libX11-1.8.13.tar.xz" = { uri = "https://www.x.org/archive//individual/lib/libX11-1.8.13.tar.xz" }
+
+[dependencies]
+libc = "*"
+libxcb = "*"
+xorgproto = "*"
+
+[build-dependencies]
+util-macros = "*"
+xtrans = "*"

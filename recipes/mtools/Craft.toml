@@ -1,0 +1,11 @@
+[package]
+name = "mtools"
+version = "4.0.49"
+about = "Utilities to access MS-DOS disks without mounting them"
+
+[sources]
+"mtools-4.0.49.tar.bz2" = { uri = "https://ftp.gnu.org/gnu/mtools/mtools-4.0.49.tar.bz2" }
+
+[dependencies]
+libc = "*"
+bash = "*"

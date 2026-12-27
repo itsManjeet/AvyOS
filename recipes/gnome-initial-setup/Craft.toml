@@ -1,0 +1,27 @@
+[package]
+name = "gnome-initial-setup"
+version = "50.0"
+about = "Simple, easy, and safe way to prepare a new system"
+
+[sources]
+"gnome-initial-setup-50.0.tar.xz" = { uri = "http://ftp.gnome.org/pub/gnome/sources/gnome-initial-setup/50.0/gnome-initial-setup-50.0.tar.xz" }
+
+[dependencies]
+networkmanager = "*"
+accountsservice = "*"
+geocode-glib = "*"
+gnome-online-accounts = "*"
+ibus = "*"
+libgweather = "*"
+libnma = "*"
+upower = "*"
+gdm = "*"
+gnome-desktop = "*"
+gnome-keyring = "*"
+adwaita-icon-theme = "*"
+"webkitgtk-6.0" = "*"
+gstreamer = "*"
+libpwquality = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

@@ -1,0 +1,58 @@
+[package]
+name = "libcxx"
+version = "21.1.8"
+about = "LLVM libunwind, libc++abi, and libc++ runtimes"
+provides = ["libc++"]
+
+[sources]
+"llvm-project-21.1.8.src.tar.xz" = { uri = "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/llvm-project-21.1.8.src.tar.xz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[features]
+musl = { default = "ON", option = "-DLIBCXX_HAS_MUSL_LIBC=ON" }
+
+[build-configuration]
+inherit = "cmake"
+configure = [
+    "-S",
+    "{src_dir}/runtimes",
+    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY",
+    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+    "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH",
+    "-DCMAKE_DISABLE_FIND_PACKAGE_LLVM=ON",
+    "-DCMAKE_DISABLE_FIND_PACKAGE_Clang=ON",
+    "-DLLVM_INCLUDE_TESTS=OFF",
+    "-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx",
+    "-DLIBUNWIND_USE_COMPILER_RT=ON",
+    "-DLIBUNWIND_ENABLE_SHARED=OFF",
+    "-DLIBUNWIND_ENABLE_STATIC=ON",
+    "-DLIBUNWIND_INCLUDE_TESTS=OFF",
+    "-DLIBCXXABI_USE_COMPILER_RT=ON",
+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON",
+    "-DLIBCXXABI_ENABLE_SHARED=OFF",
+    "-DLIBCXXABI_ENABLE_STATIC=ON",
+    "-DLIBCXXABI_INCLUDE_TESTS=OFF",
+    "-DLIBCXX_USE_COMPILER_RT=ON",
+    "-DLIBCXX_ENABLE_SHARED=OFF",
+    "-DLIBCXX_ENABLE_STATIC=ON",
+    "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON",
+    "-DLIBCXX_CXX_ABI=libcxxabi",
+    "-DLIBCXX_INCLUDE_BENCHMARKS=OFF",
+    "-DLIBCXX_INCLUDE_TESTS=OFF",
+    "-DLIBCXX_INSTALL_MODULES=OFF",
+]
+install = """
+set -e
+cd "{install_dir}/usr/lib"
+if [ -f libc++.a ] && [ -f libunwind.a ]; then
+  mv libc++.a libc++_impl.a
+  printf 'GROUP ( libc++_impl.a libunwind.a )\\n' > libc++.a
+fi
+"""

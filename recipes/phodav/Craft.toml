@@ -1,0 +1,25 @@
+[package]
+name = "phodav"
+version = "3.0"
+about = "WebDav server implementation using libsoup (RFC 4918)"
+
+[sources]
+"phodav-3.0.tar.xz" = { uri = "https://download.gnome.org/sources/phodav/3.0/phodav-3.0.tar.xz" }
+
+[dependencies]
+avahi = "*"
+libsoup3 = "*"
+systemd = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+meson = "*"
+xmlto = "*"
+
+[build-configuration]
+install = '''
+install -dm755 "{install_dir}/etc/conf.d/"
+echo 'SPICE_WEBDAVD_EXTRA_ARGS=""' > "{install_dir}/etc/conf.d/spice-webdavd"
+'''
+# pre-script: sed -i 's|/etc/sysconfig/spice-webdavd|/etc/conf.d/spice-webdavd|
+# pre-script:         s|/usr/sbin/spice-webdavd|/usr/bin/spice-webdavd|' data/spice-webdavd.service

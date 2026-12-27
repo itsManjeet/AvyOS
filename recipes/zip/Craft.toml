@@ -1,0 +1,21 @@
+[package]
+name = "zip"
+version = "3.0"
+about = "Compressor/archiver for creating and modifiying zipfiles"
+
+[sources]
+"zip30.tar.gz" = { uri = "https://downloads.sourceforge.net/infozip/zip30.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i '205 s/CC=gcc/CC="gcc -std=gnu89"/' unix/Makefile
+make -f unix/Makefile prefix=/usr generic_gcc
+
+make -f unix/Makefile prefix={install_dir}/usr \
+  MANDIR={install_dir}/usr/share/man/man1 \
+  install
+'''

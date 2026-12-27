@@ -1,0 +1,18 @@
+[package]
+name = "aspell"
+version = "0.60.8.2"
+about = "An interactive spell checking program and the Aspell libraries"
+
+[sources]
+"aspell-0.60.8.2.tar.gz" = { uri = "https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.2.tar.gz" }
+
+[dependencies]
+which = "*"
+
+[build-configuration]
+install = '''
+ln -svfn aspell-0.60 {install_dir}/usr/lib/aspell
+
+install -v -D -m 0755 scripts/ispell -t {install_dir}/usr/bin
+install -v -D -m 0755 scripts/spell -t {install_dir}/usr/bin
+'''

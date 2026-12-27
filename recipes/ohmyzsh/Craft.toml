@@ -1,0 +1,31 @@
+[package]
+name = "ohmyzsh"
+version = "master"
+
+[dependencies]
+zsh = "*"
+zsh-autosuggestions = "*"
+zsh-syntax-highlighting = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/ohmyzsh
+cp -r * {install_dir}/usr/share/ohmyzsh/
+chmod 0755 {install_dir}/usr/share/ohmyzsh
+chmod 0755 {install_dir}/usr/share/ohmyzsh/custom
+
+install -v -D -m 0644 /dev/stdin {install_dir}/etc/zsh/zshrc << "EOF"
+export ZSH=/usr/share/ohmyzsh
+
+ZSH_CACHE_DIR=$HOME/.cache/oh-my-zsh
+[ ! -d $ZSH_CACHE_DIR ] && mkdir -p $ZSH_CACHE_DIR
+
+ZSH_THEME="robbyrussell"
+
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+
+source $ZSH/oh-my-zsh.sh
+
+EOF
+'''

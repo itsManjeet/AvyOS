@@ -1,0 +1,33 @@
+[package]
+name = "gtk4"
+version = "4.22.3"
+about = "Libraries used for creating graphical user interfaces for applications"
+
+[sources]
+"gtk-4.22.3.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/gtk/-/archive/4.22.3/gtk-4.22.3.tar.gz" }
+
+[dependencies]
+fribidi = "*"
+gdk-pixbuf = "*"
+graphene = "*"
+iso-codes = "*"
+libepoxy = "*"
+cairo = "*"
+pango = "*"
+wayland = "*"
+ffmpeg = "*"
+librsvg = "*"
+colord = "*"
+gstreamer = "*"
+tracker = "*"
+libxkbcommon = "*"
+libxinerama = "*"
+sassc = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+shaderc = "*"
+git = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dbroadway-backend=true", "-Dbuild-examples=false", "-Dbuild-tests=false", "-Dcolord=enabled", "-Dintrospection=enabled", "-Dvulkan=enabled", "-Dtracker=enabled"]

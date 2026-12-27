@@ -1,0 +1,16 @@
+[package]
+name = "woff2"
+version = "1.0.2"
+about = "Web Open Font Format 2 reference implementation"
+
+[sources]
+"0001-woff2-workspace.patch" = { path = "0001-woff2-workspace.patch", patch = true, strip = 1 }
+
+[dependencies]
+brotli = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]

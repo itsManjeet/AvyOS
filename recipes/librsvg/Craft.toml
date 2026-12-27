@@ -1,0 +1,25 @@
+[package]
+name = "librsvg"
+version = "2.62.1"
+about = "A library and tools used to manipulate, convert and view Scalable Vector Graphic"
+
+[sources]
+"librsvg-2.62.1.tar.xz" = { uri = "https://download.gnome.org/sources/librsvg/2.62/librsvg-2.62.1.tar.xz" }
+
+[dependencies]
+cairo = "*"
+pango = "*"
+gdk-pixbuf = "*"
+
+[build-dependencies]
+ca-certificates = "*"
+cargo-c = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+rustc = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dpixbuf-loader=enabled"]
+env = { SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt", CURL_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt", CARGO_HTTP_CAINFO = "/etc/ssl/certs/ca-certificates.crt" }

@@ -1,0 +1,17 @@
+[package]
+name = "xinit"
+version = "1.4.4"
+about = "usable script to start the xserver"
+
+[sources]
+"xinit-1.4.4.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xinit-1.4.4.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+xauth = "*"
+
+[build-dependencies]
+util-macros = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc"]

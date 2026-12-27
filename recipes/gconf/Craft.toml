@@ -1,0 +1,18 @@
+[package]
+name = "gconf"
+version = "3.2.6"
+about = "A configuration database system used by many GNOME applications"
+
+[sources]
+"GConf-3.2.6.tar.xz" = { uri = "https://download.gnome.org/sources/GConf/3.2/GConf-3.2.6.tar.xz" }
+
+[dependencies]
+dbus-glib = "*"
+libxml2 = "*"
+gobject-introspection = "*"
+gtk3 = "*"
+polkit = "*"
+
+[build-configuration]
+configure = ["--disable-static", "-disable-orbit"]
+install = "ln -sv gconf.xml.default {install_dir}/etc/gconf/gconf.xml.system"

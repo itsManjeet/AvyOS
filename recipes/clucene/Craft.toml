@@ -1,0 +1,21 @@
+[package]
+name = "clucene"
+version = "2.3.3.4"
+about = "CLucene is a C++ version of Lucene, a high performance text search engine"
+
+[sources]
+"clucene-core-2.3.3.4.tar.gz" = { uri = "https://downloads.sourceforge.net/clucene/clucene-core-2.3.3.4.tar.gz" }
+"clucene-2.3.3.4-contribs_lib-1.patch" = { path = "clucene-2.3.3.4-contribs_lib-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+libboost = "*"
+
+[build-dependencies]
+boost = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DBUILD_CONTRIBS_LIB=ON"]
+# pre-script: sed -i '/Misc.h/a #include <ctime>' src/core/CLucene/document/DateTools.cpp

@@ -1,0 +1,16 @@
+[package]
+name = "libpeas"
+version = "2.2.1"
+about = "GObject based plugins engine,"
+
+[sources]
+"libpeas-2.2.1.tar.xz" = { uri = "https://download.gnome.org/sources/libpeas/2.2/libpeas-2.2.1.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+libxml2 = "*"
+python-gobject = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"

@@ -1,0 +1,15 @@
+[package]
+name = "jsonrpc-glib"
+version = "3.44.2"
+about = "A JSON rpc library for glib"
+
+[sources]
+"jsonrpc-glib-3.44.2.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/jsonrpc-glib/-/archive/3.44.2/jsonrpc-glib-3.44.2.tar.gz" }
+
+[dependencies]
+json-glib = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+meson = "*"
+vala = "*"

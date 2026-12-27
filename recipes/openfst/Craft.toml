@@ -1,0 +1,22 @@
+[package]
+name = "openfst"
+version = "1.8.4"
+release = "0"
+about = "Library for constructing, combining, optimizing and searching weighted finite-state transducers"
+
+[sources]
+"openfst-1.8.4.tar.gz" = { uri = "https://www.openfst.org/twiki/pub/FST/FstDownload/openfst-1.8.4.tar.gz" }
+
+[dependencies]
+libc = "*"
+python = "*"
+
+[build-dependencies]
+gcc = "*"
+
+[host-dependencies]
+automake = "*"
+make = "*"
+
+[build-configuration]
+configure = ["--enable-bin", "--enable-compact-fsts", "--enable-compress", "--enable-const-fsts", "--enable-far", "--enable-linear-fsts", "--enable-lookahead-fsts", "--enable-mpdt", "--enable-ngram-fsts", "--enable-pdt", "--enable-python", "PYTHON=python"]

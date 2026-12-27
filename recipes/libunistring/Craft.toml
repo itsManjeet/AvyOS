@@ -1,0 +1,10 @@
+[package]
+name = "libunistring"
+version = "1.4.2"
+about = "Library for manipulating Unicode strings and C strings"
+
+[sources]
+"libunistring-1.4.2.tar.xz" = { uri = "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz" }
+
+[dependencies]
+libc = "*"

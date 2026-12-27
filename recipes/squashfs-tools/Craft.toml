@@ -1,0 +1,28 @@
+[package]
+name = "squashfs-tools"
+version = "4.7.5"
+about = "Tools for squashfs, a highly compressed read-only filesystem for Linux"
+
+[dependencies]
+lz4 = "*"
+lzo = "*"
+xz = "*"
+zlib = "*"
+zstd = "*"
+
+[host-dependencies]
+which = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make GZIP_SUPPORT=1 \
+  XZ_SUPPORT=1 \
+  LZO_SUPPORT=1 \
+  LZMA_XZ_SUPPORT=1 \
+  LZ4_SUPPORT=1 \
+  ZSTD_SUPPORT=1 \
+  XATTR_SUPPORT=1
+
+make install INSTALL_DIR={install_dir}/usr/bin/
+'''

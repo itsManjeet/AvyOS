@@ -1,0 +1,18 @@
+[package]
+name = "android-udev"
+version = "20220611"
+about = "Udev rules to connect android devices"
+
+[dependencies]
+libmtp = "*"
+systemd = "*"
+
+[host-dependencies]
+unzip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's#adbusers#adm#' 51-android.rules
+install -Dm 644 51-android.rules "{install_dir}"/usr/lib/udev/rules.d/51-android.rules
+'''

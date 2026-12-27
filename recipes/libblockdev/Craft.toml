@@ -1,0 +1,27 @@
+[package]
+name = "libblockdev"
+version = "3.5.0"
+about = "A C library supporting GObject Introspection for manipulation of block devices"
+
+[sources]
+"libblockdev-3.5.0.tar.gz" = { uri = "https://github.com/storaged-project/libblockdev/releases/download/3.5.0/libblockdev-3.5.0.tar.gz" }
+
+[dependencies]
+gobject-introspection = "*"
+libbytesize = "*"
+libyaml = "*"
+parted = "*"
+volume_key = "*"
+cryptsetup = "*"
+keyutils = "*"
+e2fsprogs = "*"
+libnvme = "*"
+json-glib = "*"
+libatasmart = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--with-python3", "--without-nvdimm", "--without-dm"]
+# pre-script: find -name Makefile.in -exec sed -i "s/-Werror//" {} \;

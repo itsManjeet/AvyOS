@@ -1,0 +1,13 @@
+[package]
+name = "libsfdo"
+version = "0.1.4"
+about = "Freedesktop.org specification helper libraries"
+
+[sources]
+"libsfdo-v0.1.4.tar.gz" = { uri = "https://gitlab.freedesktop.org/vyivel/libsfdo/-/archive/v0.1.4/libsfdo-v0.1.4.tar.gz" }
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dexamples=false", "-Dtests=false"]

@@ -1,0 +1,25 @@
+[package]
+name = "evince"
+version = "48.1"
+about = "Document viewer (PDF, PostScript, XPS, djvu, dvi, tiff, cbr, cbz, cb7, cbt)"
+
+[sources]
+"evince-48.1.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/evince/-/archive/48.1/evince-48.1.tar.gz" }
+
+[dependencies]
+dconf = "*"
+gnome-desktop = "*"
+gsettings-desktop-schemas = "*"
+gspell = "*"
+gstreamer = "*"
+gtk3 = "*"
+gvfs = "*"
+libarchive = "*"
+adwaita-icon-theme = "*"
+nautilus = "*"
+libhandy = "*"
+libsecret = "*"
+
+[host-dependencies]
+meson = "*"
+gtk-doc = "*"

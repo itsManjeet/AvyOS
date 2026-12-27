@@ -1,0 +1,10 @@
+[package]
+name = "libsigc++"
+version = "3.8.0"
+about = "A typesafe callback system for standard C++"
+
+[sources]
+"libsigc++-3.8.0.tar.xz" = { uri = "https://github.com/libsigcplusplus/libsigcplusplus/releases/download/3.8.0/libsigc++-3.8.0.tar.xz" }
+
+[dependencies]
+libc = "*"

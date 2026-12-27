@@ -1,0 +1,14 @@
+[package]
+name = "bogofilter"
+version = "1.2.5"
+about = "A mail filter that classifies mail as spam or ham (non-spam) by a statistical analysis of the message's header and content (body)"
+
+[sources]
+"bogofilter-1.2.5.tar.xz" = { uri = "https://downloads.sourceforge.net/bogofilter/bogofilter-1.2.5.tar.xz" }
+
+[dependencies]
+gsl = "*"
+libxml2 = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc/bogofilter"]

@@ -1,0 +1,11 @@
+[package]
+name = "libXft"
+version = "2.3.9"
+about = "Freetyp based font drawing library for X"
+
+[sources]
+"libXft-2.3.9.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXft-2.3.9.tar.xz" }
+
+[dependencies]
+fontconfig = "*"
+libxrender = "*"

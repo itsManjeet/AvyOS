@@ -1,0 +1,10 @@
+[package]
+name = "pamixer"
+version = "1.6"
+about = "Pulseaudio commandline mixer like amixer"
+
+[dependencies]
+pulseaudio = "*"
+
+[build-dependencies]
+cxxopts = "*"

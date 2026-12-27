@@ -1,0 +1,55 @@
+[package]
+name = "qemu"
+version = "11.0.0"
+about = "A full virtualization solution for Linux on x86 hardware containing virtualization extensions"
+
+[sources]
+"qemu-11.0.0.tar.xz" = { uri = "https://download.qemu.org/qemu-11.0.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+fuse = "*"
+gnutls = "*"
+curl = "*"
+libpng = "*"
+alsa-lib = "*"
+gtk3 = "*"
+ncurses = "*"
+sdl2 = "*"
+spice = "*"
+cairo = "*"
+samba = "*"
+libusb = "*"
+usbredir = "*"
+libcacard = "*"
+libslirp = "*"
+dtc = "*"
+
+[build-dependencies]
+spice-protocol = "*"
+
+[host-dependencies]
+pkg-config = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--audio-drv-list=alsa", "--smbd=/usr/bin/smbd", "--enable-modules", "--enable-sdl", "--enable-gtk", "--enable-spice", "--enable-slirp"]
+install = '''
+install -v -D -m 644 /dev/stdin {install_dir}/usr/lib/udev/rules.d/65-kvm.rules << "EOF"
+KERNEL=="vhost-net", GROUP="kvm", MODE="0660", TAG+="uaccess", OPTIONS+="static_node=vhost-net"
+
+EOF
+
+install -v -D -m 644 /dev/stdin {install_dir}/etc/sysctl.d/60-net-forward.conf << "EOF"
+net.ipv4.ip_forward=1
+EOF
+
+install -v -D -m 644 /dev/stdin {install_dir}/etc/qemu/bridge.conf << "EOF"
+allow br0
+EOF
+
+# chgrp kvm {install_dir}/usr/lib/qemu-bridge-helper
+chmod -v 4755 {install_dir}/usr/lib/qemu-bridge-helper
+
+rmdir {install_dir}/var/run
+'''

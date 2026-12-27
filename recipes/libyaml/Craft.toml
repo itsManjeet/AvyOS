@@ -1,0 +1,17 @@
+[package]
+name = "libyaml"
+version = "0.2.5"
+about = "A C library for parsing and emitting YAML (YAML Ain't Markup Language) code"
+
+[sources]
+"libyaml-0.2.5.tar.gz" = { uri = "https://github.com/yaml/libyaml/archive/0.2.5/libyaml-0.2.5.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+libtool = "*"
+
+[build-configuration]
+inherit = "autotools"
+# pre-script: autoreconf -fvi

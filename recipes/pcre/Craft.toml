@@ -1,0 +1,27 @@
+[package]
+name = "pcre"
+version = "8.45"
+about = "Perl Compatible Regular Expression libraries"
+
+[sources]
+"pcre-8.45.tar.bz2" = { uri = "https://sourceforge.net/projects/pcre/files/pcre/8.45/pcre-8.45.tar.bz2" }
+
+[dependencies]
+bash = "*"
+bzip2 = "*"
+readline = "*"
+zlib = "*"
+"libc++" = "*"
+compiler_rt = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = [
+    "--enable-unicode-properties",
+    "--enable-pcre16",
+    "--enable-pcre32",
+    "--enable-pcregrep-libz",
+    # "--enable-pcregrep-libbz2",
+    "--enable-pcretest-libreadline",
+    "--disable-static",
+]

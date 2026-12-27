@@ -1,0 +1,38 @@
+[package]
+name = "perl"
+version = "5.42.2"
+about = "Practical Extraction and Report Language"
+
+[sources]
+"perl-5.42.2.tar.xz" = { uri = "https://www.cpan.org/src/5.0/perl-5.42.2.tar.xz" }
+
+[dependencies]
+gdbm = "*"
+libxcrypt = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+version=5.42.2
+subver=${version%.*}
+
+sh Configure -des \
+  -Dprefix=/usr \
+  -Dvendorprefix=/usr \
+  -Dprivlib=/usr/lib/perl5/$subver/core_perl \
+  -Darchlib=/usr/lib/perl5/$subver/core_perl \
+  -Dsitelib=/usr/lib/perl5/$subver/site_perl \
+  -Dsitearch=/usr/lib/perl5/$subver/site_perl \
+  -Dvendorlib=/usr/lib/perl5/$subver/vendor_perl \
+  -Dvendorarch=/usr/lib/perl5/$subver/vendor_perl \
+  -Dman1dir=/usr/share/man/man1 \
+  -Dman3dir=/usr/share/man/man3 \
+  -Dpager="/usr/bin/less -isR" \
+  -Duseshrplib \
+  -Dusethreads
+
+make ${MAKEFLAGS}
+
+make install DESTDIR={install_dir}
+'''
+env = { BUILD_ZLIB = "False", BUILD_BZIP2 = "0" }

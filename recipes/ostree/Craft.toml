@@ -1,0 +1,31 @@
+[package]
+name = "ostree"
+version = "2026.1"
+about = "Operating system and container binary deployment and upgrade"
+
+[sources]
+"libostree-2026.1.tar.xz" = { uri = "https://github.com/ostreedev/ostree/releases/download/v2026.1/libostree-2026.1.tar.xz" }
+
+[dependencies]
+fuse = "*"
+libc = "*"
+libarchive = "*"
+libsodium = "*"
+libgpg-error = "*"
+openssl = "*"
+util-linux = "*"
+gpgme = "*"
+libsoup3 = "*"
+xz = "*"
+zlib = "*"
+libxml2 = "*"
+
+[build-dependencies]
+e2fsprogs = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--with-dracut", "--with-libsystemd", "--with-systemd", "--with-libarchive", "--with-curl", "--with-modern-grub", "--with-builtin-grub2-mkconfig", "--without-soup", "--without-avahi"]
+install = "install -v -D -m 0755 src/boot/grub2/grub2-15_ostree {install_dir}/etc/grub.d/15_ostree"

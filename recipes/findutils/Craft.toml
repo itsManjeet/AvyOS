@@ -1,0 +1,10 @@
+[package]
+name = "findutils"
+version = "4.10.0"
+about = "Programs to find files"
+
+[sources]
+"findutils-4.10.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/findutils/findutils-4.10.0.tar.xz" }
+
+[dependencies]
+libc = "*"

@@ -1,0 +1,40 @@
+[package]
+name = "flatpak"
+version = "1.16.6"
+about = "Linux application sandboxing and distribution framework"
+
+[sources]
+"flatpak-1.16.6.tar.xz" = { uri = "https://github.com/flatpak/flatpak/releases/download/1.16.6/flatpak-1.16.6.tar.xz" }
+"flathub.flatpakrepo" = { uri = "https://dl.flathub.org/repo/flathub.flatpakrepo" }
+
+[dependencies]
+appstream = "*"
+appstream-glib = "*"
+bubblewrap = "*"
+dbus = "*"
+glib = "*"
+json-glib = "*"
+libarchive = "*"
+ostree = "*"
+polkit = "*"
+python = "*"
+systemd = "*"
+python-parsing = "*"
+xdg-dbus-proxy = "*"
+libseccomp = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["-Ddbus_config_dir=/usr/share/dbus-1/system.d", "-Dselinux_module=disabled", "-Dsystem_bubblewrap=bwrap", "-Dsystem_dbus_proxy=xdg-dbus-proxy", "-Dtests=false"]
+install = '''
+install -v -Dm0755 /dev/stdin {install_dir}/etc/profile.d/flatpak.sh << "EOF"
+append_path "$XDG_DATA_HOME/flatpak/exports/bin"
+append_path "$HOME/.local/share/flatpak/exports/bin"
+append_path "/var/lib/flatpak/exports/bin"
+XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share"
+EOF
+
+install -v -D -t {install_dir}/etc/flatpak/remotes.d flathub.flatpakrepo
+'''

@@ -1,0 +1,20 @@
+[package]
+name = "openpmix"
+version = "6.1.0"
+about = "Extended version of the PMI standard"
+
+[dependencies]
+curl = "*"
+libc = "*"
+hwloc = "*"
+jansson = "*"
+libevent = "*"
+zlib = "*"
+
+[host-dependencies]
+perl = "*"
+python = "*"
+
+[build-configuration]
+configure = ["--with-curl", "--with-jansson"]
+# pre-script: ./autogen.pl

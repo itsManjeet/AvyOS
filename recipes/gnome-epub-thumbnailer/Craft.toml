@@ -1,0 +1,16 @@
+[package]
+name = "gnome-epub-thumbnailer"
+version = "1.8"
+about = "Thumbnailer for EPub and MOBI books"
+
+[sources]
+"gnome-epub-thumbnailer-1.8.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/gnome-epub-thumbnailer/-/archive/1.8/gnome-epub-thumbnailer-1.8.tar.gz" }
+
+[dependencies]
+gdk-pixbuf = "*"
+libarchive = "*"
+librsvg = "*"
+libxml2 = "*"
+
+[build-configuration]
+env = { NOCONFIGURE = "1" }

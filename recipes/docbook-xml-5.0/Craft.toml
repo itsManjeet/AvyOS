@@ -1,0 +1,35 @@
+[package]
+name = "docbook-xml-5.0"
+version = "5.0"
+about = "Package contains document type definitions for verification of XML data files against the DocBook rule set"
+
+[sources]
+"docbook-5.0.zip" = { uri = "https://archive.docbook.org/xml/5.0/docbook-5.0.zip" }
+
+[dependencies]
+libxml2 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -v -d -m 755 {install_dir}/usr/share/xml/docbook/xml-5.0
+cp -rv catalog.xml dtd rng sch xsd {install_dir}/usr/share/xml/docbook/xml-5.0
+
+install -v -d -m 755 {install_dir}/etc/xml
+xmlcatalog --noout --create {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegatePublic"             \
+  "-//OASIS//DTD DocBook XML 5.0//EN                " \
+  "file:///usr/share/xml/docbook/xml-5.0/catalog.xml" \
+  {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegateSystem"             \
+  "http://docbook.org/xml/5.0/dtd/"                   \
+  "file:///usr/share/xml/docbook/xml-5.0/catalog.xml" \
+  {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegateURI"                \
+  "http://docbook.org/xml/5.0"                        \
+  "file:///usr/share/xml/docbook/xml-5.0/catalog.xml" \
+  {install_dir}/etc/xml/catalog
+'''

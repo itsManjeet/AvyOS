@@ -1,0 +1,16 @@
+[package]
+name = "libass"
+version = "0.17.4"
+about = "A portable subtitle renderer for the ASS/SSA"
+
+[sources]
+"libass-0.17.4.tar.xz" = { uri = "https://github.com/libass/libass/releases/download/0.17.4/libass-0.17.4.tar.xz" }
+
+[dependencies]
+freetype = "*"
+fribidi = "*"
+fontconfig = "*"
+harfbuzz = "*"
+
+[host-dependencies]
+nasm = "*"

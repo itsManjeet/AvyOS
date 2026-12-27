@@ -1,0 +1,19 @@
+[package]
+name = "kdeplasma-addons"
+version = "6.6.4"
+about = "Plasma kdeplasma-addons"
+
+[sources]
+"kdeplasma-addons-6.6.4.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.6.4/kdeplasma-addons-6.6.4.tar.xz" }
+
+[dependencies]
+kunitconversion = "*"
+plasma-workspace = "*"
+purpose = "*"
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

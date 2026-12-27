@@ -1,0 +1,17 @@
+[package]
+name = "xf86-input-libinput"
+version = "1.4.0"
+about = "Generic input driver for X.Org server based on libinput"
+
+[sources]
+"xf86-input-libinput-1.4.0.tar.xz" = { uri = "https://xorg.freedesktop.org/releases/individual/driver/xf86-input-libinput-1.4.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+libinput = "*"
+
+[build-dependencies]
+libx11 = "*"
+libxi = "*"
+xserver = "*"
+xorgproto = "*"

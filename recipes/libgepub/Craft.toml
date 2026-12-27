@@ -1,0 +1,18 @@
+[package]
+name = "libgepub"
+version = "0.7.3"
+about = "Simple library to read epub files using glib"
+
+[sources]
+"libgepub-0.7.3.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libgepub/-/archive/0.7.3/libgepub-0.7.3.tar.gz" }
+
+[dependencies]
+libarchive = "*"
+libgcrypt = "*"
+enchant = "*"
+webkitgtk = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+meson = "*"

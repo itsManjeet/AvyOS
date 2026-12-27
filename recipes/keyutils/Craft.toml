@@ -1,0 +1,19 @@
+[package]
+name = "keyutils"
+version = "1.6.3"
+about = "Linux key management utilities"
+
+[sources]
+"keyutils-1.6.3.tar.gz" = { uri = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "s:\$(LIBDIR)/\$(PKGCONFIG_DIR):/usr/lib/pkgconfig:" Makefile
+
+make
+make DESTDIR={install_dir} NO_ARLIB=1 LIBDIR=/usr/lib BINDIR=/usr/bin SBINDIR=/usr/bin install
+'''

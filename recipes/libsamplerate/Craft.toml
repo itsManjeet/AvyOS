@@ -1,0 +1,21 @@
+[package]
+name = "libsamplerate"
+version = "0.2.2"
+about = "An audio sample rate conversion library"
+
+[sources]
+"libsamplerate-0.2.2.tar.xz" = { uri = "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+alsa-lib = "*"
+libsndfile = "*"
+opus = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DBUILD_SHARED_LIBS=ON", "-Wno-dev"]

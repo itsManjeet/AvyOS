@@ -1,0 +1,14 @@
+[package]
+name = "libxfixes"
+version = "6.0.2"
+about = "xorg library libXfixes"
+
+[sources]
+"libXfixes-6.0.2.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXfixes-6.0.2.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"

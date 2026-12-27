@@ -1,0 +1,15 @@
+[package]
+name = "glib-networking"
+version = "2.80.1"
+about = "GLib Networking package contains Network related gio modules for GLib"
+
+[sources]
+"glib-networking-2.80.1.tar.xz" = { uri = "https://download.gnome.org/sources/glib-networking/2.80/glib-networking-2.80.1.tar.xz" }
+
+[dependencies]
+glib = "*"
+gnutls = "*"
+gsettings-desktop-schemas = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dlibproxy=disabled"]

@@ -1,0 +1,32 @@
+[package]
+name = "xfce4-panel-profiles"
+version = "1.1.1"
+release = "2"
+about = "Application to manage xfce panel layouts"
+
+[sources]
+"xfce4-panel-profiles-1.1.1.tar.gz" = { uri = "https://github.com/xfce-mirror/xfce4-panel-profiles/archive/refs/tags/xfce4-panel-profiles-1.1.1.tar.gz" }
+
+[dependencies]
+python-gobject = "*"
+python-psutil = "*"
+xfce4-panel = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i '11d' org.xfce.PanelProfiles.desktop.in
+
+./configure --prefix=/usr --python=python3
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+
+# cleanup default layouts
+rm {install_dir}/usr/share/xfce4-panel-profiles/layouts/*
+
+# Install avyos provided layouts
+cp /external/layouts/*.tar.bz2 {install_dir}/usr/share/xfce4-panel-profiles/layouts/
+
+# Why executable??
+chmod -x {install_dir}/usr/share/icons/hicolor/*/apps/org.xfce.PanelProfiles.*
+'''

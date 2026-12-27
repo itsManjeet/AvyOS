@@ -1,0 +1,13 @@
+[package]
+name = "xf86-video-vmware"
+version = "13.4.0"
+about = "X.Org Video Driver for VMware SVGA virtual video cards"
+
+[sources]
+"xf86-video-vmware-13.4.0.tar.xz" = { uri = "https://www.x.org/pub/individual/driver/xf86-video-vmware-13.4.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+xserver = "*"

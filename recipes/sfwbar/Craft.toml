@@ -1,0 +1,12 @@
+[package]
+name = "sfwbar"
+version = "1.0"
+about = "S* Floating Window taskBar"
+
+[dependencies]
+gtk-layer-shell = "*"
+wayland = "*"
+pulseaudio = "*"
+
+[build-dependencies]
+wayland-protocols = "*"

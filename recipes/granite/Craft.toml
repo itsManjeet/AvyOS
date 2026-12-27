@@ -1,0 +1,21 @@
+[package]
+name = "granite"
+version = "7.8.1"
+about = "Library that extends Gtk+"
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+gtk4 = "*"
+libgee = "*"
+pango = "*"
+
+[build-dependencies]
+sassc = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["-Db_pie=false"]

@@ -1,0 +1,15 @@
+[package]
+name = "xz"
+version = "5.8.3"
+about = "Compressing and Decompressing files"
+
+[sources]
+"xz-5.8.3.tar.xz" = { uri = "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.xz" }
+
+[dependencies]
+libc = "*"
+compiler_rt = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-rpath", "--enable-werror"]

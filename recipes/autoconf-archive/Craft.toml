@@ -1,0 +1,10 @@
+[package]
+name = "autoconf-archive"
+version = "2024.10.16"
+about = "A collection of freely re-usable Autoconf macros"
+
+[sources]
+"autoconf-archive-2024.10.16.tar.xz" = { uri = "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-2024.10.16.tar.xz" }
+
+[dependencies]
+autoconf = "*"

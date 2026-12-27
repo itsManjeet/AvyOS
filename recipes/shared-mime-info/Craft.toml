@@ -1,0 +1,19 @@
+[package]
+name = "shared-mime-info"
+version = "2.4"
+about = "Package contains a MIME database"
+
+[sources]
+"shared-mime-info-2.4.tar.gz" = { uri = "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.4/shared-mime-info-2.4.tar.gz" }
+
+[dependencies]
+glib = "*"
+libxml2 = "*"
+
+[host-dependencies]
+itstool = "*"
+xmlto = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dupdate-mimedb=true"]
+env = { XML_CATALOG_FILES = "/etc/xml/catalog" }

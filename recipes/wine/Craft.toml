@@ -1,0 +1,28 @@
+[package]
+name = "wine"
+version = "11.0"
+about = "A compatibility layer for running Windows programs"
+
+[sources]
+"wine-11.0-rc5.tar.xz" = { uri = "https://dl.winehq.org/wine/source/11.0/wine-11.0-rc5.tar.xz" }
+
+[dependencies]
+desktop-file-utils = "*"
+fontconfig = "*"
+gettext = "*"
+libgcc = "*"
+freetype = "*"
+alsa-lib = "*"
+cups = "*"
+gstreamer = "*"
+pulseaudio = "*"
+sdl2 = "*"
+libxcursor = "*"
+libxi = "*"
+libxrandr = "*"
+libxcomposite = "*"
+libxinerama = "*"
+mesa = "*"
+
+[build-configuration]
+configure = ["--with-x", "--with-gstreamer", "--enable-win64"]

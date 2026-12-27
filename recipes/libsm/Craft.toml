@@ -1,0 +1,15 @@
+[package]
+name = "libsm"
+version = "1.2.6"
+about = "xorg library libsm"
+
+[sources]
+"libSM-1.2.6.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libSM-1.2.6.tar.xz" }
+
+[dependencies]
+libice = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"
+xtrans = "*"

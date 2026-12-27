@@ -1,0 +1,19 @@
+[package]
+name = "raptor"
+version = "2.0.16"
+about = "C library that provides a set of parsers and serializers that generate Resource Description Framework (RDF) triples"
+
+[sources]
+"raptor2-2.0.16.tar.gz" = { uri = "https://download.librdf.org/source/raptor2-2.0.16.tar.gz" }
+
+[dependencies]
+curl = "*"
+libxslt = "*"
+icu = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--with-icu-config=/usr/bin/icu-config"]
+# pre-script: sed -i 's/20627/20627 \&\& LIBXML_VERSION < 21100/' src/raptor_libxml.c

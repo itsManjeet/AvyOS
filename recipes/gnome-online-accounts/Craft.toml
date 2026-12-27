@@ -1,0 +1,17 @@
+[package]
+name = "gnome-online-accounts"
+version = "3.58.1"
+about = "A framework used to access the user's online accounts"
+
+[sources]
+"gnome-online-accounts-3.58.1.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-online-accounts/3.58/gnome-online-accounts-3.58.1.tar.xz" }
+
+[dependencies]
+gcr = "*"
+json-glib = "*"
+rest = "*"
+krb5 = "*"
+
+[host-dependencies]
+vala = "*"
+gobject-introspection = "*"

@@ -1,0 +1,13 @@
+[package]
+name = "xcb-util-errors"
+version = "1.0.1"
+about = "XCB errors library"
+
+[sources]
+"xcb-util-errors-1.0.1.tar.xz" = { uri = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-errors-1.0.1.tar.xz" }
+
+[dependencies]
+libxcb = "*"
+
+[build-dependencies]
+xorgproto = "*"

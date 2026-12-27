@@ -1,0 +1,16 @@
+[package]
+name = "kwallet-pam"
+version = "6.0.5"
+about = "Plasma kwallet-pam"
+
+[sources]
+"kwallet-pam-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kwallet-pam-6.0.5.tar.xz" }
+
+[dependencies]
+kwallet = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

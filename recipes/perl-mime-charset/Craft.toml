@@ -1,0 +1,10 @@
+[package]
+name = "perl-mime-charset"
+version = "1.012.2"
+about = "Charset information for MIME"
+
+[sources]
+"MIME-Charset-1.012.2.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/N/NE/NEZUMI/MIME-Charset-1.012.2.tar.gz" }
+
+[dependencies]
+perl = "*"

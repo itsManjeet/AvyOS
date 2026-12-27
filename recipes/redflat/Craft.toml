@@ -1,0 +1,11 @@
+[package]
+name = "redflat"
+version = "20230207"
+about = "Awesome wm extension library"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/awesome/
+cp -a redflat-067d5833d3e7273319094b3a8b46b3ed38bb26db {install_dir}/usr/share/awesome/redflat
+'''

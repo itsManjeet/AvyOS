@@ -1,0 +1,23 @@
+[package]
+name = "udisks"
+version = "2.11.1"
+about = "A daemon, tools and libraries to access and manipulate disks and storage devices"
+
+[sources]
+"udisks-2.11.1.tar.bz2" = { uri = "https://github.com/storaged-project/udisks/releases/download/udisks-2.11.1/udisks-2.11.1.tar.bz2" }
+
+[dependencies]
+libatasmart = "*"
+libblockdev = "*"
+libgudev = "*"
+libxslt = "*"
+polkit = "*"
+
+[build-dependencies]
+python-packaging = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-available-modules"]

@@ -1,0 +1,13 @@
+[package]
+name = "python-chardet"
+version = "5.2.0"
+about = "Python3 module for character encoding auto-detection"
+
+[sources]
+"chardet-5.2.0.tar.gz" = { uri = "https://pypi.io/packages/source/c/chardet/chardet-5.2.0.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

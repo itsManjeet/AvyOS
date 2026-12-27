@@ -1,0 +1,15 @@
+[package]
+name = "dialog"
+version = "1.320260107"
+about = "A tool to display dialog boxes from shell scripts"
+
+[sources]
+"dialog-1.320260107.tgz" = { uri = "https://invisible-mirror.net/archives/dialog/dialog-1.320260107.tgz" }
+
+[dependencies]
+ncurses = "*"
+libtool = "*"
+
+[build-configuration]
+configure = ["--enable-nls", "--with-libtool", "--with-ncursesw"]
+install = "install -vDm 0644 /external/dialogrc -t {install_dir}/etc/"

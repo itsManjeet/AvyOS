@@ -1,0 +1,10 @@
+[package]
+name = "openjpeg"
+version = "2.5.4"
+about = "An open-source implementation of the JPEG-2000 standard"
+
+[sources]
+"openjpeg-2.5.4.tar.gz" = { uri = "https://github.com/uclouvain/openjpeg/archive/v2.5.4/openjpeg-2.5.4.tar.gz" }
+
+[dependencies]
+libc = "*"

@@ -1,0 +1,19 @@
+[package]
+name = "mousepad"
+version = "0.7.0"
+about = "Simple text editor for xfce"
+
+[sources]
+"mousepad-0.7.0.tar.xz" = { uri = "https://archive.xfce.org/src/apps/mousepad/0.7/mousepad-0.7.0.tar.xz" }
+
+[dependencies]
+gtksourceview4 = "*"
+hicolor-icon-theme = "*"
+libxfce4ui = "*"
+gspell = "*"
+
+[build-dependencies]
+desktop-file-utils = "*"
+
+[host-dependencies]
+intltool = "*"

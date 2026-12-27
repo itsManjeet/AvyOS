@@ -1,0 +1,10 @@
+[package]
+name = "libdatrie"
+version = "0.2.14"
+about = "Implementation of double array structure for representing trie, as proposed by junichi Aoe"
+
+[sources]
+"libdatrie-0.2.14.tar.xz" = { uri = "https://linux.thai.net/pub/thailinux/software/libthai/libdatrie-0.2.14.tar.xz" }
+
+[dependencies]
+libc = "*"

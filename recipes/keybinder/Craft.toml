@@ -1,0 +1,13 @@
+[package]
+name = "keybinder"
+version = "0.3.2"
+about = "A utility library registering global X keyboard shortcuts for GTK+-3"
+
+[sources]
+"keybinder-3.0-0.3.2.tar.gz" = { uri = "https://github.com/kupferlauncher/keybinder/releases/download/keybinder-3.0-v0.3.2/keybinder-3.0-0.3.2.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

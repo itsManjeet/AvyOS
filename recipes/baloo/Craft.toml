@@ -1,0 +1,20 @@
+[package]
+name = "baloo"
+version = "6.26.0"
+release = "0"
+about = "KF5 baloo"
+
+[sources]
+"baloo-6.26.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.26/baloo-6.26.0.tar.xz" }
+
+[dependencies]
+kfilemetadata = "*"
+kidletime = "*"
+kio = "*"
+lmdb = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

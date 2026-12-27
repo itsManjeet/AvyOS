@@ -1,0 +1,10 @@
+[package]
+name = "libev"
+version = "4.33"
+about = "A full featured and high performance event loop"
+
+[sources]
+"libev-4.33.tar.gz" = { uri = "http://dist.schmorp.de/libev/libev-4.33.tar.gz" }
+
+[dependencies]
+libc = "*"

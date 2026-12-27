@@ -1,0 +1,11 @@
+[package]
+name = "triehash"
+version = "0.3-3"
+about = "Generator for order-preserving minimum perfect hash function in C"
+
+[dependencies]
+perl = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -v -D -m 0755 triehash-debian-0.3-3/triehash.pl {install_dir}/usr/bin/triehash"

@@ -1,0 +1,28 @@
+[package]
+name = "android-tools"
+version = "31.0.3p2"
+about = "Android platform tools"
+
+[sources]
+"android-tools-31.0.3p2.tar.xz" = { uri = "https://github.com/nmeum/android-tools/releases/download/31.0.3p2/android-tools-31.0.3p2.tar.xz" }
+
+[dependencies]
+android-udev = "*"
+libusb = "*"
+zstd = "*"
+brotli = "*"
+protobuf = "*"
+pcre2 = "*"
+
+[build-dependencies]
+pcre = "*"
+gtest = "*"
+
+[host-dependencies]
+cmake = "*"
+git = "*"
+go = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release"]

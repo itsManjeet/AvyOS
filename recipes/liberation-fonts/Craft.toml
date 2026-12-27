@@ -1,0 +1,17 @@
+[package]
+name = "liberation-fonts"
+version = "2.1.5"
+about = "Font family which aims at metric compatibility with arial, Times New Roman and Courier New"
+
+[sources]
+"liberation-fonts-ttf-2.1.5.tar.gz" = { uri = "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz" }
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/fonts/liberation-fonts
+mv *.ttf {install_dir}/usr/share/fonts/liberation-fonts/
+'''

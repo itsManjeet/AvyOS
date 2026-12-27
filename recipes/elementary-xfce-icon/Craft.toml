@@ -1,0 +1,25 @@
+[package]
+name = "elementary-xfce-icon"
+version = "0.19"
+about = "Elementary icons forked from upstream, extended and maintained for Xfce"
+
+[dependencies]
+hicolor-icon-theme = "*"
+gtk3 = "*"
+librsvg = "*"
+
+[build-dependencies]
+gdk-pixbuf = "*"
+optipng = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+
+for i in {install_dir}/usr/share/icons/* ;do
+  gtk-update-icon-cache ${i}
+done
+'''

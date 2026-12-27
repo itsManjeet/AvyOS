@@ -1,0 +1,28 @@
+[package]
+name = "fcron"
+version = "3.4.0"
+about = "A periodical command scheduler which aims at replacing Vixie Cron"
+
+[sources]
+"fcron-3.4.0.src.tar.gz" = { uri = "http://fcron.free.fr/archives/fcron-3.4.0.src.tar.gz" }
+
+[dependencies]
+postfix = "*"
+pam = "*"
+systemd = "*"
+vim = "*"
+
+[build-configuration]
+configure = ["--with-piddir=/run", "--with-boot-install=no", "--with-answer-all=no", "--with-systemdsystemunitdir=/usr/lib/systemd/system", "--with-editor=/usr/bin/vim", "--with-sendmail=/usr/bin/sendmail"]
+install = '''
+# install -Dm644 external/fcron.pam {install_dir}/etc/pam.d/fcron
+# install -Dm644 external/fcrontab.pam {install_dir}/etc/pam.d/fcrontab
+# install -v -D -m 755 /external/run-parts.sh {install_dir}/usr/bin/run-parts
+install -d -m755 "{install_dir}/etc/cron.daily"
+install -d -m755 "{install_dir}/etc/cron.hourly"
+install -d -m755 "{install_dir}/etc/cron.monthly"
+install -d -m755 "{install_dir}/etc/cron.weekly"
+'''
+# pre-script: find doc -type f -exec sed -i 's:/usr/local::g' {} \;
+# pre-script: groupadd -g 22 fcron &&
+# pre-script: useradd -d /dev/null -c "Fcron User" -g fcron -s /bin/false -u 22 fcron

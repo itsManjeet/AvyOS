@@ -1,0 +1,14 @@
+[package]
+name = "libpng"
+version = "1.6.58"
+about = "Libraries used by other programs for reading and writing PNG files"
+
+[sources]
+"libpng-1.6.58.tar.xz" = { uri = "https://downloads.sourceforge.net/libpng/libpng-1.6.58.tar.xz" }
+"libpng-1.6.58-apng.patch" = { path = "libpng-1.6.58-apng.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"

@@ -1,0 +1,18 @@
+[package]
+name = "ktextwidgets"
+version = "6.2.0"
+about = "KF5 ktextwidgets"
+
+[sources]
+"ktextwidgets-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/ktextwidgets-6.2.0.tar.xz" }
+
+[dependencies]
+kcompletion = "*"
+kconfigwidgets = "*"
+sonnet = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

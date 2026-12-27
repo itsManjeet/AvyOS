@@ -1,0 +1,22 @@
+[package]
+name = "cdparanoia"
+version = "10.2"
+release = "0"
+about = "A CD audio extraction tool"
+
+[sources]
+"cdparanoia-III-10.2.src.tgz" = { uri = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-10.2.src.tgz" }
+"cdparanoia-III-10.2-gcc_fixes-1.patch" = { uri = "https://www.linuxfromscratch.org/patches/blfs/svn/cdparanoia-III-10.2-gcc_fixes-1.patch" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr --mandir=/usr/share/man
+make -j1
+make install prefix={install_dir}/usr MANDIR={install_dir}/usr/share/man
+
+chmod -v 755 {install_dir}/usr/lib/libcdda_*.so.0.10.2
+'''

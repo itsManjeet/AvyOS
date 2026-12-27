@@ -1,0 +1,11 @@
+[package]
+name = "hicolor-icon-theme"
+version = "0.18"
+about = "Package contains a default fallback theme for implementations of the icon theme specification"
+
+[sources]
+"hicolor-icon-theme-0.18.tar.xz" = { uri = "https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-0.18.tar.xz" }
+
+[host-dependencies]
+meson = "*"
+ninja = "*"

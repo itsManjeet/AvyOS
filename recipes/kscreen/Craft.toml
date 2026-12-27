@@ -1,0 +1,18 @@
+[package]
+name = "kscreen"
+version = "6.0.5"
+about = "Plasma kscreen"
+
+[sources]
+"kscreen-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kscreen-6.0.5.tar.xz" }
+
+[dependencies]
+libkscreen = "*"
+plasma-framework = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kcmutils = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,13 @@
+[package]
+name = "libatomic_ops"
+version = "7.8.2"
+about = "Implementations for atomic memory update operations on a number of architectures"
+
+[sources]
+"libatomic_ops-7.8.2.tar.gz" = { uri = "https://github.com/ivmai/libatomic_ops/releases/download/v7.8.2/libatomic_ops-7.8.2.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--enable-shared"]

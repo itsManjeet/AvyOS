@@ -1,0 +1,12 @@
+[package]
+name = "lightdm-gtk-greeter-settings"
+version = "1.2.3"
+about = "Settings editor for the LightDM GTK+ Greeter"
+
+[sources]
+"lightdm-gtk-greeter-settings-1.2.3.tar.gz" = { uri = "https://github.com/Xubuntu/lightdm-gtk-greeter-settings/releases/download/lightdm-gtk-greeter-settings-1.2.3/lightdm-gtk-greeter-settings-1.2.3.tar.gz" }
+
+[dependencies]
+gtk4 = "*"
+python-gobject = "*"
+python-distutils-extra = "*"

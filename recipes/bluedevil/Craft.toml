@@ -1,0 +1,19 @@
+[package]
+name = "bluedevil"
+version = "6.0.5"
+about = "Plasma bluedevil"
+
+[sources]
+"bluedevil-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/bluedevil-6.0.5.tar.xz" }
+
+[dependencies]
+bluez-qt = "*"
+kdeclarative = "*"
+kcmutils = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+plasma-framework = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

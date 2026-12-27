@@ -1,0 +1,46 @@
+[package]
+name = "zsh"
+version = "5.9.3"
+about = "A very advance and programmable command interpreter (shell) for UNIX"
+
+[sources]
+"zsh-5.9.3.tar.xz" = { uri = "https://www.zsh.org/pub/zsh-5.9.3.tar.xz" }
+profile = { path = "profile", extract = false }
+
+[dependencies]
+gdbm = "*"
+libcap = "*"
+pcre = "*"
+
+[build-dependencies]
+yodl = "*"
+
+[build-configuration]
+configure = [
+    "--docdir=/usr/share/doc/zsh",
+    "--htmldir=/usr/share/doc/zsh/html",
+    "--enable-etcdir=/etc/zsh",
+    "--enable-zshenv=/etc/zsh/shenv",
+    "--enable-zlogin=/etc/zsh/login",
+    "--enable-zlogout=/etc/zsh/logout",
+    "--enable-zprofile=/etc/zsh/profile",
+    "--enable-zshrc=/etc/zsh/zshrc",
+    "--enable-maildir-support",
+    "--with-term-lib=ncursesw",
+    "--enable-multibyte",
+    "--enable-function-subdirs",
+    "--enable-fndir=/usr/share/zsh/functions",
+    "--enable-scriptdir=/usr/share/zsh/scripts",
+    "--with-tcsetpgrp",
+    "--enable-pcre",
+    "--enable-cap",
+    "--enable-zsh-secure-free",
+]
+install = '''
+install -v -D -m 0644 "{pkg_root}/profile" -t "{install_dir}/etc/zsh"
+install -vDm0644 /dev/stdin "{install_dir}/etc/skel/.zshrc" << "EOF"
+EOF
+'''
+# pre-script: sed -i 's#/usr/share/keymaps#/usr/share/kbd/keymaps#g' Completion/Unix/Command/_loadkeys
+# pre-script:
+# pre-script: sed -i 's#/usr/share/misc/usb.ids#/usr/share/hwdata/usb.ids#g' Completion/Linux/Command/_lsusb

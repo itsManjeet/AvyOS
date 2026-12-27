@@ -1,0 +1,11 @@
+[package]
+name = "m4"
+version = "1.4.21"
+release = "1"
+about = "macro processor"
+
+[sources]
+"m4-1.4.21.tar.xz" = { uri = "https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz" }
+
+[dependencies]
+libc = "*"

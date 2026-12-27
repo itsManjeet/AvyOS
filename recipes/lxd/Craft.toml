@@ -1,0 +1,42 @@
+[package]
+name = "lxd"
+version = "6.8"
+about = "Daemon based on liblxc offering a REST API to manage containers"
+
+[sources]
+"lxd-6.8.tar.gz" = { uri = "https://linuxcontainers.org/downloads/lxd/lxd-6.8.tar.gz" }
+
+[dependencies]
+dnsmasq = "*"
+dqlite = "*"
+iptables = "*"
+libuv = "*"
+lxc = "*"
+lxcfs = "*"
+squashfs-tools = "*"
+
+[build-dependencies]
+libseccomp = "*"
+systemd = "*"
+tcl = "*"
+
+[host-dependencies]
+go = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir bin
+echo "verifing modules"
+go mod verify
+
+echo "modules verified"
+
+for tool in lxd lxc lxd-p2c fuidshift ; do
+  go build -v -tags "libsqlite3" -o bin/ ./${tool}/...
+  install -v -p -D -m 0755 bin/${tool} {install_dir}/usr/bin/${tool}
+done
+
+#install -v -D -m 0644 /external/lxd/lxd.{service,socket} -t {install_dir}/usr/lib/systemd/system/
+install -v -d -m 0700 {install_dir}/var/log/lxd
+'''

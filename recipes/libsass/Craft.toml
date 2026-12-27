@@ -1,0 +1,13 @@
+[package]
+name = "libsass"
+version = "3.6.6"
+about = "A CSS pre-processor language"
+
+[sources]
+"libsass-3.6.6.tar.gz" = { uri = "https://github.com/sass/libsass/archive/3.6.6/libsass-3.6.6.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+# pre-script: autoreconf -fi

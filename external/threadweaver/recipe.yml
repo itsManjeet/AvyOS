@@ -1,8 +1,0 @@
-id: threadweaver
-merge: [external/kf5.inc]
-about: KF5 threadweaver
-
-depends:
-  - qt
-build-depends:
-  - extra-cmake-modules

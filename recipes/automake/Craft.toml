@@ -1,0 +1,12 @@
+[package]
+name = "automake"
+version = "1.18.1"
+about = "Programs for generating Makefiles for use with Autoconf"
+
+[sources]
+"automake-1.18.1.tar.xz" = { uri = "https://ftp.gnu.org/gnu/automake/automake-1.18.1.tar.xz" }
+
+[dependencies]
+bash = "*"
+perl = "*"
+autoconf = "*"

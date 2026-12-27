@@ -1,0 +1,21 @@
+[package]
+name = "libdmapsharing"
+version = "3.9.13"
+about = "A library that implements that DMAP family of protocols"
+
+[sources]
+"libdmapsharing-LIBDMAPSHARING_3_9_13.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libdmapsharing/-/archive/LIBDMAPSHARING_3_9_13/libdmapsharing-LIBDMAPSHARING_3_9_13.tar.gz" }
+
+[dependencies]
+avahi = "*"
+gdk-pixbuf = "*"
+gstreamer = "*"
+libsoup = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--with-mdns=avahi", "--enable-gtk-doc", "--disable-tests"]
+env = { NOCONFIGURE = "1" }

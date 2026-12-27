@@ -1,0 +1,10 @@
+[package]
+name = "libatasmart"
+version = "0.19"
+about = "A disk reporting library"
+
+[sources]
+"libatasmart-0.19.tar.xz" = { uri = "http://0pointer.de/public/libatasmart-0.19.tar.xz" }
+
+[dependencies]
+libc = "*"

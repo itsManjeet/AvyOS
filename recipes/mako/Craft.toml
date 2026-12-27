@@ -1,0 +1,44 @@
+[package]
+name = "mako"
+version = "1.11.0"
+about = "Lightweight notification daemon for Wayland"
+
+[sources]
+"mako-1.11.0.tar.gz" = { uri = "https://github.com/emersion/mako/releases/download/v1.11.0/mako-1.11.0.tar.gz" }
+
+[dependencies]
+gdk-pixbuf = "*"
+pango = "*"
+systemd = "*"
+wayland = "*"
+jq = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Dsd-bus-provider=libsystemd"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/systemd/user/mako.service << "EOF"
+[Unit]
+Description=Lightweight Wayland notification daemon
+Documentation=man:mako(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.Notifications
+ExecCondition=/usr/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+ExecStart=/usr/bin/mako -c /etc/mako/config
+ExecReload=/usr/bin/makoctl reload
+SystemdService=mako.service
+
+[Install]
+WantedBy=graphical-session.target
+EOF
+'''

@@ -1,0 +1,17 @@
+[package]
+name = "wvkbd"
+version = "0.19.4"
+about = "On-screen keyboard for wlroots"
+
+[dependencies]
+wayland = "*"
+pango = "*"
+cairo = "*"
+
+[build-dependencies]
+fontconfig = "*"
+libxkbcommon = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make && make PREFIX=/usr DESTDIR={install_dir} install"

@@ -1,0 +1,17 @@
+[package]
+name = "vim"
+version = "9.2.0458"
+about = "Vi Improved, a highly configurable, improved version of the vi text editor"
+
+[dependencies]
+libc = "*"
+acl = "*"
+gawk = "*"
+
+[build-configuration]
+configure = ["--enable-multibyte", "--disable-gui", "--with-x=no"]
+install = '''
+rm {install_dir}/usr/share/applications/ -r
+ln -sv vim {install_dir}/usr/bin/vi
+'''
+# pre-script: echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h

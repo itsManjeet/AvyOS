@@ -1,0 +1,14 @@
+[package]
+name = "libtheora"
+version = "1.2.0"
+about = "A reference implementation of the Theora video compression format being developed by the Xiph.Org Foundation"
+
+[sources]
+"libtheora-1.2.0.tar.xz" = { uri = "https://downloads.xiph.org/releases/theora/libtheora-1.2.0.tar.xz" }
+
+[dependencies]
+libogg = "*"
+libvorbis = "*"
+
+[build-configuration]
+# pre-script: sed -i "s/png_\(sizeof\)/\1/g" examples/png2theora.c

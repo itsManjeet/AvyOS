@@ -1,0 +1,14 @@
+[package]
+name = "perl-term-readkey"
+version = "2.38"
+about = "Provides simple control over teminal driver modes"
+
+[sources]
+"TermReadKey-2.38.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/J/JS/JSTOWE/TermReadKey-2.38.tar.gz" }
+
+[dependencies]
+perl = "*"
+libc = "*"
+
+[build-configuration]
+configure = ["INSTALLDIRS=vendor"]

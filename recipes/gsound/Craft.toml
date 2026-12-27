@@ -1,0 +1,14 @@
+[package]
+name = "gsound"
+version = "1.0.3"
+about = "A  small library for playing system sounds"
+
+[sources]
+"gsound-1.0.3.tar.xz" = { uri = "https://download.gnome.org/sources/gsound/1.0/gsound-1.0.3.tar.xz" }
+
+[dependencies]
+libcanberra = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"

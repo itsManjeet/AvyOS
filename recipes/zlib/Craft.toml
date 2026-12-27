@@ -1,0 +1,22 @@
+[package]
+name = "zlib"
+version = "1.3.1"
+about = "General purpose compression library"
+
+[sources]
+"zlib-1.3.1.tar.gz" = { uri = "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[features]
+static = { default = "ON", option = "-DBUILD_SHARED_LIBS=OFF" }
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DZLIB_BUILD_EXAMPLES=OFF", "-DZLIB_BUILD_TESTING=OFF"]

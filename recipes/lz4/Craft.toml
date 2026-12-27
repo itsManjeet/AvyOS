@@ -1,0 +1,15 @@
+[package]
+name = "lz4"
+version = "1.10.0"
+about = "Extremely fast compression algorithm"
+
+[dependencies]
+diffutils = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make -C lib PREFIX=/usr
+make -C programs PREFIX=/usr lz4 lz4c
+make install PREFIX=/usr DESTDIR={install_dir}
+'''

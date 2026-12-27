@@ -1,0 +1,60 @@
+[package]
+name = "musl"
+version = "1.2.6"
+about = "Standard Libc implementation"
+provides = ["libc"]
+
+[sources]
+"musl-1.2.6.tar.gz" = { uri = "https://github.com/kraj/musl/archive/refs/tags/v1.2.6.tar.gz" }
+
+[dependencies]
+linux-headers = "*"
+
+[features]
+static = { default = "ON", option = "--enable-static" }
+shared = { default = "ON", option = "--disable-shared" }
+
+[build-configuration]
+inherit = "script"
+
+retrigger = "make -C {build_dir} clean"
+
+build = """
+set -e
+TARGET="{target}"
+CC_FLAG="clang ${TARGET:+--target=$TARGET} -fuse-ld=lld"
+
+clang ${TARGET:+--target=$TARGET} -nostdinc -ffreestanding -fno-builtin -O2 -c "{pkg_root}/libcrt.c" -o "{build_dir}/libcrt.o"
+
+EXTRA_FLAGS=""
+[ "${CRAFT_FEATURE_STATIC:-1}" = "1" ] && EXTRA_FLAGS="$EXTRA_FLAGS --enable-static" || EXTRA_FLAGS="$EXTRA_FLAGS --disable-static"
+[ "${CRAFT_FEATURE_SHARED:-0}" = "1" ] && EXTRA_FLAGS="$EXTRA_FLAGS --enable-shared" || EXTRA_FLAGS="$EXTRA_FLAGS --disable-shared"
+
+cd "{build_dir}"
+if [ ! -f config.mak ]; then
+  CC="$CC_FLAG" AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld \
+  NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip READELF=llvm-readelf \
+  LIBCC="{build_dir}/libcrt.o" \
+  "{src_dir}/configure" \
+    --prefix=/usr \
+    --syslibdir=/lib \
+    ${TARGET:+--host=$TARGET} \
+    $EXTRA_FLAGS
+fi
+
+make -j{jobs} \
+  AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld \
+  NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip READELF=llvm-readelf \
+  LIBCC="{build_dir}/libcrt.o"
+
+make DESTDIR="{install_dir}" install \
+  AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld \
+  NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip READELF=llvm-readelf \
+  LIBCC="{build_dir}/libcrt.o"
+
+if [ -f "{install_dir}/usr/lib/libc.so" ]; then
+  for ld in "{install_dir}/lib"/ld-musl-*.so.1; do
+    [ -L "$ld" ] && ln -sf ../usr/lib/libc.so "$ld"
+  done
+fi
+"""

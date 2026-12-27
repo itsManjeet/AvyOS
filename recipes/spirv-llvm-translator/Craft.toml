@@ -1,0 +1,19 @@
+[package]
+name = "spirv-llvm-translator"
+version = "22.1.2"
+about = "SPIR-V llvm translator"
+
+[sources]
+"SPIRV-LLVM-Translator-22.1.2.tar.gz" = { uri = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/v22.1.2/SPIRV-LLVM-Translator-22.1.2.tar.gz" }
+
+[dependencies]
+libxml2 = "*"
+
+[build-dependencies]
+spirv-tools = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_SKIP_INSTALL_RPATH=ON", "-DBUILD_SHARED_LIBS=ON", "-DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr"]

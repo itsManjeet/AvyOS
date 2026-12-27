@@ -1,0 +1,19 @@
+[package]
+name = "kpmcore"
+version = "26.04.1"
+about = "Library for managing partitions"
+
+[sources]
+"kpmcore-26.04.1.tar.xz" = { uri = "https://download.kde.org/stable/release-service/26.04.1/src/kpmcore-26.04.1.tar.xz" }
+
+[dependencies]
+kcoreaddons = "*"
+ki18n = "*"
+kwidgetsaddons = "*"
+polkit-qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DBUILD_TESTING=OFF"]

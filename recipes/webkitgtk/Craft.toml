@@ -1,0 +1,49 @@
+[package]
+name = "webkitgtk"
+version = "2.52.3"
+about = "A port of the portable web rendering engine WebKit"
+
+[sources]
+"webkitgtk-2.52.3.tar.xz" = { uri = "https://webkitgtk.org/releases/webkitgtk-2.52.3.tar.xz" }
+
+[dependencies]
+cairo = "*"
+gstreamer = "*"
+gtk3 = "*"
+harfbuzz = "*"
+libgudev = "*"
+libsecret = "*"
+libsoup3 = "*"
+libtasn1 = "*"
+libwebp = "*"
+libwpe = "*"
+mesa = "*"
+openjpeg = "*"
+sqlite = "*"
+libgcrypt = "*"
+libnotify = "*"
+wpebackend-fdo = "*"
+bubblewrap = "*"
+geoclue = "*"
+libavif = "*"
+libxt = "*"
+libx11 = "*"
+libjxl = "*"
+enchant = "*"
+xdg-dbus-proxy = "*"
+
+[build-dependencies]
+unidef = "*"
+ruby = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+cmake = "*"
+which = "*"
+gperf = "*"
+llvm = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_SKIP_RPATH=ON", "-DPORT=GTK", "-DLIB_INSTALL_DIR=/usr/lib", "-DUSE_LIBBACKTRACE=OFF", "-DUSE_LIBHYPHEN=OFF", "-DUSE_WOFF2=OFF", "-DUSE_GTK4=OFF", "-DUSE_SYSTEM_SYSPROF_CAPTURE=OFF", "-DUSE_SYSPROP_CAPTURE=OFF", "-DENABLE_GAMEPAD=OFF", "-DENABLE_MINIBROWSER=OFF", "-DENABLE_BUBBLEWRAP_SANDBOX=ON", "-DENABLE_DOCUMENTATION=OFF", "-DENABLE_SPEECH_SYNTHESIS=OFF", "-Wno-dev"]
+env = { CC = "clang", CXX = "clang++", CFLAGS = "-march=x86-64 -mtune=generic -O2 -pipe -fstack-protector-strong -D_FORTIFY_SOURCE=2 --param=ssp-buffer-size=4 -fcf-protection=none", CXXFLAGS = "-march=x86-64 -mtune=generic -O2 -pipe -fstack-protector-strong -D_FORTIFY_SOURCE=2 --param=ssp-buffer-size=4 -fcf-protection=none", LDFLAGS = "-Wl,-O1,--sort-common,--as-needed,-z,relro,--hash-style=gnu -fuse-ld=lld" }

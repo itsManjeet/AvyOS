@@ -1,0 +1,15 @@
+[package]
+name = "xine-lib"
+version = "1.2.13"
+about = "Library for interfacing with external plug-ins that allow the flow of information from the source to the audio and video hardware."
+
+[sources]
+"xine-lib-1.2.13.tar.xz" = { uri = "https://downloads.sourceforge.net/xine/xine-lib-1.2.13.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+ffmpeg = "*"
+pulseaudio = "*"
+
+[build-configuration]
+configure = ["--disable-vcd"]

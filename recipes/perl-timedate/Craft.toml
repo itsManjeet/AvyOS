@@ -1,0 +1,13 @@
+[package]
+name = "perl-timedate"
+version = "2.33"
+about = "Date formating subroutines"
+
+[sources]
+"TimeDate-2.33.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.33.tar.gz" }
+
+[dependencies]
+perl = "*"
+
+[build-configuration]
+configure = ["INSTALLDIRS=vendor"]

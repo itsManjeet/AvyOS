@@ -1,0 +1,18 @@
+[package]
+name = "baloo-widgets"
+version = "26.04.1"
+release = "0"
+about = "Widgets for baloo"
+
+[sources]
+"baloo-widgets-26.04.1.tar.xz" = { uri = "https://download.kde.org/stable/release-service/26.04.1/src/baloo-widgets-26.04.1.tar.xz" }
+
+[dependencies]
+baloo = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DBUILD_TESTING=OFF"]

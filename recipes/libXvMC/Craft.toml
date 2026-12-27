@@ -1,0 +1,16 @@
+[package]
+name = "libXvMC"
+version = "1.0.15"
+about = "X11 Video Motion Compensation extension library"
+
+[sources]
+"libXvMC-1.0.15.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXvMC-1.0.15.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+libxext = "*"
+libxv = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static"]

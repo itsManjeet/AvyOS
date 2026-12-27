@@ -1,0 +1,19 @@
+[package]
+name = "python-pefile"
+version = "2024.8.26"
+about = "Python module for reading and working with PE files"
+
+[sources]
+"pefile-2024.8.26.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pefile/pefile-2024.8.26.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"
+python-setuptools = "*"
+python-wheel = "*"
+
+[build-configuration]
+inherit = "python"

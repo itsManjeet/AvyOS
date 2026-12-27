@@ -1,0 +1,14 @@
+[package]
+name = "perl-text-charwidth"
+version = "0.04"
+about = "Perl/CPAN Module Text::CharWidth"
+
+[sources]
+"Text-CharWidth-0.04.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/K/KU/KUBOTA/Text-CharWidth-0.04.tar.gz" }
+
+[dependencies]
+perl = "*"
+
+[build-configuration]
+configure = ["INSTALLDIRS=vendor"]
+env = { PERL_MM_USE_DEFAULT = "1" }

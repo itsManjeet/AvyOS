@@ -1,0 +1,10 @@
+[package]
+name = "libiec61883"
+version = "1.2.0"
+about = "A higher level API for streaming DV, MPEG-2 and audio over Linux IEEE 1394"
+
+[sources]
+"libiec61883-1.2.0.tar.xz" = { uri = "https://www.kernel.org/pub/linux/libs/ieee1394/libiec61883-1.2.0.tar.xz" }
+
+[dependencies]
+libraw1394 = "*"

@@ -1,0 +1,14 @@
+[package]
+name = "xrandr"
+version = "1.5.4"
+about = "Primitive commandline interface to RandR extensions"
+
+[sources]
+"xrandr-1.5.4.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xrandr-1.5.4.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+libxrandr = "*"
+
+[build-dependencies]
+util-macros = "*"

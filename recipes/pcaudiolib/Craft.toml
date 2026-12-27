@@ -1,0 +1,14 @@
+[package]
+name = "pcaudiolib"
+version = "1.3"
+about = "Portable C audio library"
+
+[sources]
+"pcaudiolib-1.3.tar.gz" = { uri = "https://github.com/espeak-ng/pcaudiolib/archive/1.3/pcaudiolib-1.3.tar.gz" }
+
+[dependencies]
+alsa-lib = "*"
+pulseaudio = "*"
+
+[build-configuration]
+inherit = "autotools"

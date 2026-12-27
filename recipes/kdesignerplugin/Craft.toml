@@ -1,0 +1,19 @@
+[package]
+name = "kdesignerplugin"
+version = "6.2.0"
+about = "KF5 kdesignerplugin"
+
+[sources]
+"kdesignerplugin-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kdesignerplugin-6.2.0.tar.xz" }
+"1-kdesignerplugin-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/portingAids/kdesignerplugin-6.2.0.tar.xz" }
+
+[dependencies]
+kconfig = "*"
+kcoreaddons = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,47 @@
+[package]
+name = "glibc"
+version = "2.43"
+release = "2"
+about = "GNU C Library"
+
+[sources]
+"glibc-2.43.tar.xz" = { uri = "https://ftp.gnu.org/gnu/glibc/glibc-2.43.tar.xz" }
+"sdt.h" = { path = "sdt.h", extract = false }
+"sdt-config.h" = { path = "sdt-config.h", extract = false }
+
+[dependencies]
+filesystem = "*"
+
+[build-dependencies]
+"gcc:stage2" = "*"
+
+[build-configuration]
+configure = ["--with-headers=/usr/include", "--with-bugurl=https://github.com/itsmanjeet/avyos/issues", "--enable-bind-now", "--enable-cet", "--enable-fortify-source", "--enable-kernel=5.10", "--enable-stack-protector=strong", "--disable-multi-arch", "--disable-nscd", "--disable-profile", "--disable-werror"]
+install = '''
+make -C {build_dir}/localedata objdir={build_dir}/{src_dir} \
+  DESTDIR={build_dir}/locales install-locale-files
+
+rm -f {install_dir}/etc/ld.so.cache
+rm -f {install_dir}/usr/bin/{tzselect,zdump,zic}
+
+install -dm755 {install_dir}/usr/lib/{locale,systemd/system,tmpfiles.d}
+
+install -m644 posix/gai.conf {install_dir}/etc/gai.conf
+
+sed -e '1,3d' -e 's|/| |g' -e 's| \\||g' \
+  localedata/SUPPORTED > {install_dir}/usr/share/i18n/SUPPORTED
+
+install -dm755 {install_dir}/usr/lib/locale
+cp -r {build_dir}/locales//usr/lib/locale/C.utf8 -t {install_dir}/usr/lib/locale
+
+install -Dm644 sdt.h {install_dir}/usr/include/sys/sdt.h
+install -Dm644 sdt-config.h {install_dir}/usr/include/sys/sdt-config.h
+'''
+# pre-script: echo "slibdir=/usr/lib"      >> configparms
+# pre-script: echo "rtlddir=/usr/lib"      >> configparms
+# pre-script: echo "sbindir=/usr/bin"      >> configparms
+# pre-script: echo "rootsbindir=/usr/bin"  >> configparms
+# pre-script: 
+# pre-script: sed -e '/while..ancount/c\  for (; ancount > 0; --ancount)'  \
+# pre-script:   -e '/binary_hnok..expected/s/expected_name/name_buffer/' \
+# pre-script:   -i resolv/nss_dns/dns-host.c

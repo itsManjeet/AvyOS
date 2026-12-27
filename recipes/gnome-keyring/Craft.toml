@@ -1,0 +1,17 @@
+[package]
+name = "gnome-keyring"
+version = "50.0"
+about = "A daemon that keeps passwords and other secrets for users"
+
+[sources]
+"gnome-keyring-50.0.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-keyring/50/gnome-keyring-50.0.tar.xz" }
+
+[dependencies]
+dbus = "*"
+gcr = "*"
+pam = "*"
+libxslt = "*"
+openssh = "*"
+
+[build-configuration]
+# pre-script: sed -i "s:\"/desktop:\"/org:" schema/*.xml

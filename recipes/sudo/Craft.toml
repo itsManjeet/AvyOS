@@ -1,0 +1,33 @@
+[package]
+name = "sudo"
+version = "1.9.17p2"
+about = "Allows a system administrator to give certain users (or groups of users) the ability to run some (or all) commands as root or another user while logging the commands and arguments"
+
+[sources]
+"sudo-1.9.17p2.tar.gz" = { uri = "https://www.sudo.ws/sudo/dist/sudo-1.9.17p2.tar.gz" }
+
+[dependencies]
+libc = "*"
+pam = "*"
+
+[host-dependencies]
+libtool = "*"
+
+[build-configuration]
+configure = ["--with-secure-path", "--with-all-insults", "--with-env-editor", "--with-pam", "--with-passprompt=[sudo] password for %p: "]
+install = '''
+ln -sfv libsudo_util.so.0.0.0 {install_dir}/usr/lib/sudo/libsudo_util.so.0
+
+cat > {install_dir}/etc/sudoers.d/00-sudo<< "EOF"
+Defaults secure_path="/usr/bin"
+%wheel ALL=(ALL) ALL
+EOF
+
+mkdir -p {install_dir}/etc/pam.d
+cat > {install_dir}/etc/pam.d/sudo << "EOF"
+auth      include     system-auth
+account   include     system-account
+session   required    pam_env.so
+session   include     system-session
+EOF
+'''

@@ -1,0 +1,19 @@
+[package]
+name = "kwrited"
+version = "6.0.5"
+about = "Plasma kwrited"
+
+[sources]
+"kwrited-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kwrited-6.0.5.tar.xz" }
+
+[dependencies]
+kdbusaddons = "*"
+knotifications = "*"
+kpty = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

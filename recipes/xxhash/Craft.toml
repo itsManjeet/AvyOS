@@ -1,0 +1,14 @@
+[package]
+name = "xxhash"
+version = "0.8.3"
+about = "Extremely fast non-cryptographic hash algorithm"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make PREFIX=/usr
+make PREFIX=/usr DESTDIR={install_dir} install
+'''

@@ -1,0 +1,12 @@
+[package]
+name = "2in1"
+version = "0.0.1"
+about = "utilities and services for 2 in 1 laptop devices"
+
+[dependencies]
+xrandr = "*"
+xinput = "*"
+iio-sensor-proxy = "*"
+
+[build-configuration]
+install = 'install -v -D -m 0644 "{pkg_root}/2in1.service" "{install_dir}/usr/lib/systemd/user/2in1.service"'

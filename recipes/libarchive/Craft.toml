@@ -1,0 +1,13 @@
+[package]
+name = "libarchive"
+version = "3.8.7"
+about = "Library provides a single interface for reading/writing various compression formats"
+
+[sources]
+"libarchive-3.8.7.tar.xz" = { uri = "https://github.com/libarchive/libarchive/releases/download/v3.8.7/libarchive-3.8.7.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"

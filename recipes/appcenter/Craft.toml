@@ -1,0 +1,20 @@
+[package]
+name = "appcenter"
+version = "8.4.0"
+about = "Browse and manage apps"
+
+[dependencies]
+appstream = "*"
+flatpak = "*"
+libhandy = "*"
+granite = "*"
+libadwaita = "*"
+gtk4 = "*"
+libportal = "*"
+
+[host-dependencies]
+meson = "*"
+vala = "*"
+
+[build-configuration]
+# pre-script: sed -i 's/.xml.gz/.xml/g' src/Core/FlatpakBackend.vala

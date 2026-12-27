@@ -1,0 +1,42 @@
+[package]
+name = "apparmor"
+version = "5.0.0"
+about = "Mandatory Access Control (MAC) using Linux Security Module (LSM)"
+
+[sources]
+"apparmor-v5.0.0.tar.gz" = { uri = "https://gitlab.com/apparmor/apparmor/-/archive/v5.0.0/apparmor-v5.0.0.tar.gz" }
+
+[dependencies]
+audit = "*"
+bash = "*"
+libgcc = "*"
+pam = "*"
+python = "*"
+python-notify2 = "*"
+python-psutil = "*"
+
+[build-dependencies]
+apache = "*"
+python-setuptools = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+(
+  cd libraries/libapparmor
+  ./configure --prefix=/usr --sbindir=/usr/bin --with-python
+  make $MAKEFLAGS
+)
+
+for target in binutils parser profiles utils changehat/pam_apparmor changehat/mod_apparmor utils/vim ; do
+  make -C $target
+done
+
+make -C libraries/libapparmor DESTDIR="{install_dir}" install
+make -C changehat/pam_apparmor DESTDIR="{install_dir}/usr" install
+make -C changehat/mod_apparmor DESTDIR="{install_dir}" install
+make -C binutils DESTDIR="{install_dir}" SBINDIR="{install_dir}/usr/bin" USR_SBINDIR="{install_dir}/usr/bin" install
+make -C parser -j1 DESTDIR="{install_dir}" SBINDIR="{install_dir}/usr/bin" USR_SBINDIR="{install_dir}/usr/bin" APPARMOR_BIN_PREFIX="{install_dir}/usr/lib/apparmor" install install-systemd
+make -C profiles DESTDIR="{install_dir}" install
+make -C utils DESTDIR="{install_dir}" SBINDIR="{install_dir}/usr/bin" USR_SBINDIR="{install_dir}/usr/bin" BINDIR="{install_dir}/usr/bin" VIM_INSTALL_PATH="{install_dir}/usr/share/vim/vimfiles/syntax" install
+'''

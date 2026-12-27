@@ -1,0 +1,20 @@
+[package]
+name = "libportal"
+version = "0.9.1"
+about = "A library that contains GIO-style async APIs for most Flatpak portals"
+
+[sources]
+"libportal-0.9.1.tar.xz" = { uri = "https://github.com/flatpak/libportal/releases/download/0.9.1/libportal-0.9.1.tar.xz" }
+
+[dependencies]
+glib = "*"
+gtk3 = "*"
+gtk4 = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["-Ddocs=false"]

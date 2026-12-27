@@ -1,0 +1,14 @@
+[package]
+name = "dconf-editor"
+version = "49.0"
+about = "A low-level configuration system editor"
+
+[sources]
+"dconf-editor-49.0.tar.xz" = { uri = "https://download.gnome.org/sources/dconf-editor/49.0/dconf-editor-49.0.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+dconf = "*"
+
+[host-dependencies]
+vala = "*"

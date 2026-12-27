@@ -1,0 +1,28 @@
+[package]
+name = "freeglut"
+version = "3.8.0"
+about = "Provides functionality for small OpenGL programs"
+
+[sources]
+"freeglut-3.8.0.tar.gz" = { uri = "https://downloads.sourceforge.net/freeglut/freeglut-3.8.0.tar.gz" }
+
+[dependencies]
+libglvnd = "*"
+libxi = "*"
+libxrandr = "*"
+
+[build-dependencies]
+glu = "*"
+libxxf86vm = "*"
+mesa = "*"
+
+[host-dependencies]
+cmake = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None", "-DFREEGLUT_BUILD_STATIC_LIBS=OFF"]
+install = '''
+ln -sr {install_dir}/usr/lib/pkgconfig/{glut,freeglut}.pc
+install -v -D -t {install_dir}/usr/share/doc -m 0644 COPYING
+'''

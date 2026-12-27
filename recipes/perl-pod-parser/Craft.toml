@@ -1,0 +1,13 @@
+[package]
+name = "perl-pod-parser"
+version = "1.63"
+about = "Modules for parsing/translating POD format documents"
+
+[sources]
+"Pod-Parser-1.63.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/M/MA/MAREKR/Pod-Parser-1.63.tar.gz" }
+
+[dependencies]
+perl = "*"
+
+[build-configuration]
+configure = ["INSTALLDIRS=vendor"]

@@ -1,0 +1,14 @@
+[package]
+name = "clutter-gtk"
+version = "1.8.4"
+about = "Library providing facilities to integrate Clutter into GTK+ applications"
+
+[sources]
+"clutter-gtk-1.8.4.tar.xz" = { uri = "https://download.gnome.org/sources/clutter-gtk/1.8/clutter-gtk-1.8.4.tar.xz" }
+
+[dependencies]
+clutter = "*"
+gtk3 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

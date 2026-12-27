@@ -1,0 +1,13 @@
+[package]
+name = "mokutil"
+version = "0.7.2"
+about = "Utility for managing Machine Owner Keys (MOK) on Linux"
+
+[dependencies]
+efivar = "*"
+keyutils = "*"
+libxcrypt = "*"
+openssl = "*"
+
+[build-configuration]
+inherit = "autotools"

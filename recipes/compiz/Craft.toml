@@ -1,0 +1,40 @@
+[package]
+name = "compiz"
+version = "0.9.14.2"
+about = "Composite manager for Aiglx and Xgl, with plugins and CCSM"
+
+[sources]
+"compiz-0.9.14.2.tar.xz" = { uri = "https://launchpad.net/compiz/0.9.14/0.9.14.2/+download/compiz-0.9.14.2.tar.xz" }
+
+[dependencies]
+libboost = "*"
+fuse = "*"
+libnotify = "*"
+libwnck = "*"
+libxslt = "*"
+protobuf = "*"
+python-cairo = "*"
+python-gobject = "*"
+xserver = "*"
+xprop = "*"
+gtkmm = "*"
+startup-notification = "*"
+glu = "*"
+metacity = "*"
+
+[build-dependencies]
+boost = "*"
+python-cython = "*"
+python-setuptools = "*"
+
+[host-dependencies]
+cmake = "*"
+intltool = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_CXX_STANDARD=17", "-DCMAKE_BUILD_TYPE=Release", "-DCOMPIZ_BUILD_WITH_RPATH=OFF", "-DCOMPIZ_PACKAGING_ENABLED=ON", "-DBUILD_GTK=ON", "-DBUILD_METACITY=ON", "-DCOMPIZ_DEFAULT_PLUGINS=composite,opengl,decor,resize,place,move,compiztoolbox,staticswitcher,regex,animation,wall,ccp", "-DCOMPIZ_BUILD_TESTING=OFF", "-DCOMPIZ_WERROR=OFF", "-Wno-dev"]
+install = "install -D -m644 COPYING{,.GPL,.LGPL,.MIT} -t {install_dir}/usr/share/licenses/compiz"
+# pre-script: for p in /external/compiz/*.patch ; do
+# pre-script:   echo "Applying $(basename $p)"
+# pre-script:   patch -Np1 -F100 -i $p
+# pre-script: done

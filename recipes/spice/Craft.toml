@@ -1,0 +1,27 @@
+[package]
+name = "spice"
+version = "0.15.2"
+about = "SPICE server"
+
+[sources]
+"spice-0.15.2.tar.bz2" = { uri = "https://www.spice-space.org/download/releases/spice-server/spice-0.15.2.tar.bz2" }
+
+[dependencies]
+glib = "*"
+libjpeg-turbo = "*"
+cyrus-sasl = "*"
+lz4 = "*"
+opus = "*"
+pixman = "*"
+
+[build-dependencies]
+libcacard = "*"
+python-six = "*"
+python-parsing = "*"
+spice-protocol = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--enable-gstreamer=no"]

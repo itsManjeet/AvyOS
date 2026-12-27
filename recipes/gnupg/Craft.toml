@@ -1,0 +1,18 @@
+[package]
+name = "gnupg"
+version = "2.5.19"
+about = "GNU's tool for secure communication and data storage"
+
+[sources]
+"gnupg-2.5.19.tar.bz2" = { uri = "https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.19.tar.bz2" }
+
+[dependencies]
+libassuan = "*"
+libgcrypt = "*"
+libksba = "*"
+npth = "*"
+pinentry = "*"
+
+[build-configuration]
+# pre-script: sed -e "/noinst_SCRIPTS = gpg-zip/c sbin_SCRIPTS += gpg-zip" \
+# pre-script:     -i tools/Makefile.in

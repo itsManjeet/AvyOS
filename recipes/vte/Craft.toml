@@ -1,0 +1,25 @@
+[package]
+name = "vte"
+version = "0.84.0"
+about = "A termcap file implementation for terminal emulators"
+
+[sources]
+"vte-0.84.0.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/vte/-/archive/0.84.0/vte-0.84.0.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+gtk4 = "*"
+libxml2 = "*"
+pcre2 = "*"
+icu = "*"
+gnutls = "*"
+gobject-introspection = "*"
+vala = "*"
+fribidi = "*"
+fast_float = "*"
+fmt = "*"
+simdutf = "*"
+
+[build-configuration]
+configure = ["-Dapp=false", "-Dgtk3=true", "-Dgtk4=true"]
+# pre-script: mkdir -p /usr/local/include

@@ -1,0 +1,15 @@
+[package]
+name = "fcft"
+version = "3.3.3"
+about = "Simple library for font loading and glyph rasterization"
+
+[dependencies]
+fontconfig = "*"
+harfbuzz = "*"
+pixman = "*"
+
+[build-dependencies]
+tllist = "*"
+
+[host-dependencies]
+meson = "*"

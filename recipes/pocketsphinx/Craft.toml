@@ -1,0 +1,19 @@
+[package]
+name = "pocketsphinx"
+version = "5.1.0"
+about = "Lightweight speech recognition engine"
+
+[sources]
+"pocketsphinx-5.1.0.tar.gz" = { uri = "http://downloads.sourceforge.net/project/cmusphinx/pocketsphinx/5.1.0/pocketsphinx-5.1.0.tar.gz" }
+
+[dependencies]
+gstreamer = "*"
+sphinxbase = "*"
+
+[host-dependencies]
+python = "*"
+swig = "*"
+
+[build-configuration]
+install = "install -D -m644 LICENSE {install_dir}/usr/share/licenses/pocketsphinx/LICENSE"
+# pre-script: sed -i '753d' src/gst-plugin/gstpocketsphinx.c

@@ -1,0 +1,17 @@
+[package]
+name = "libboost"
+version = "1.83.0"
+about = "A set of free peer-reviewed portable C++ source libraries"
+
+[dependencies]
+which = "*"
+
+[build-dependencies]
+boost = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/lib/
+cp /usr/lib/libboost_*.so* {install_dir}/usr/lib/
+'''

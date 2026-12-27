@@ -1,0 +1,42 @@
+[package]
+name = "grub"
+version = "2.14"
+about = "GRand Unified Bootloader"
+
+[sources]
+"grub-2.14.tar.xz" = { uri = "http://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz" }
+"update-grub.sh" = { path = "update-grub.sh", extract = false }
+"unicode.pf2" = { path = "unicode.pf2", extract = false }
+"grub.default" = { path = "grub.default", extract = false }
+"grub-2.06-upstream_fixes-1.patch" = { path = "grub-2.06-upstream_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+gettext = "*"
+bash = "*"
+xz = "*"
+efibootmgr = "*"
+freetype = "*"
+libisoburn = "*"
+dosfstools = "*"
+grub-i386 = "*"
+
+[build-dependencies]
+perl-locale-gettext = "*"
+
+[host-dependencies]
+python = "*"
+flex = "*"
+m4 = "*"
+bison = "*"
+
+[build-configuration]
+configure = ["--disable-werror", "--disable-efiemu", "--with-platform=efi", "--target=x86_64", "--sysconfdir=/etc", "--with-bootdir=/boot/", "--enable-quiet-boot", "--enable-quick-boot", "--enable-boot-time", "--disable-silent-rules", "--enable-mm-debug", "--enable-cache-stats", "CFLAGS=-Os", "CXXFLAGS=${CFLAGS}"]
+install = '''
+sed -i 's/ ro / rw /g' {install_dir}/etc/grub.d/10_linux
+
+install -v -D -m 0644  {build_dir}/grub.default {install_dir}/etc/default/grub
+install -v -D -m 0755  {build_dir}/update-grub.sh {install_dir}/usr/bin/update-grub
+install -v -D -m 0644  {build_dir}/unicode.pf2 {install_dir}/usr/share/grub/unicode.pf2
+'''
+# pre-script: sed 's/--image-base/--nonexist-linker-option/' -i configure
+env = { PYTHON = "python3" }

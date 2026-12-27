@@ -1,0 +1,18 @@
+[package]
+name = "geoip-database"
+version = "20260404"
+about = "GeoIP legacy country database (based on GeoLite2 data created by MaxMind)"
+
+[build-dependencies]
+util-linux = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/GeoIP
+for i in IP IPv6 IPCity IPCityv6 IPASNum IPASNumv6 ; do
+  mv {build_dir}/Geo${i}-20260404.dat.cc Geo${i}.dat.gz
+  gzip -d Geo${i}.dat.gz
+  install -m 644 -t {install_dir}/usr/share/GeoIP Geo${i}.dat
+done
+'''

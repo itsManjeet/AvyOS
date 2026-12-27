@@ -1,0 +1,13 @@
+[package]
+name = "cantarell"
+version = "0.303.1"
+about = "Humanist sans serif font"
+
+[sources]
+"cantarell-fonts-0.303.1.tar.xz" = { uri = "https://download.gnome.org/sources/cantarell-fonts/0.303/cantarell-fonts-0.303.1.tar.xz" }
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Duseprebuilt=true"]

@@ -1,0 +1,17 @@
+[package]
+name = "ark"
+version = "26.04.1"
+about = "KF5 archive tool"
+
+[sources]
+"ark-26.04.1.tar.xz" = { uri = "https://download.kde.org/stable/release-service/26.04.1/src/ark-26.04.1.tar.xz" }
+
+[dependencies]
+meta-kf5 = "*"
+libarchive = "*"
+cpio = "*"
+unzip = "*"
+zip = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

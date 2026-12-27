@@ -1,0 +1,10 @@
+[package]
+name = "psmisc"
+version = "23.7"
+about = "Programs for displaying information about running processes"
+
+[sources]
+"psmisc-23.7.tar.xz" = { uri = "https://sourceforge.net/projects/psmisc/assets/psmisc/psmisc-23.7.tar.xz" }
+
+[dependencies]
+ncurses = "*"

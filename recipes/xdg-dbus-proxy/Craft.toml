@@ -1,0 +1,11 @@
+[package]
+name = "xdg-dbus-proxy"
+version = "0.1.7"
+about = "Filtering proxy for D-Bus connections"
+
+[sources]
+"xdg-dbus-proxy-0.1.7.tar.xz" = { uri = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/0.1.7/xdg-dbus-proxy-0.1.7.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"

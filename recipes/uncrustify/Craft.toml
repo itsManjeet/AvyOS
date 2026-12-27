@@ -1,0 +1,17 @@
+[package]
+name = "uncrustify"
+version = "0.82.0"
+about = "A source code beautifier"
+
+[sources]
+"uncrustify-0.82.0.tar.gz" = { uri = "https://github.com/uncrustify/uncrustify/archive/uncrustify-0.82.0.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+
+[host-dependencies]
+cmake = "*"
+python = "*"
+
+[build-configuration]
+install = "install -D -m 0644 -t {install_dir}/usr/share/uncrustify/ etc/*.cfg"

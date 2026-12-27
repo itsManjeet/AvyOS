@@ -1,0 +1,16 @@
+[package]
+name = "ncompress"
+version = "5.0"
+about = "A fast, simple lzw file compressor"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+
+make DESTDIR={install_dir} PREFIX=/usr install_core
+mv {install_dir}/usr/bin/uncompress{,.real}
+'''

@@ -1,0 +1,26 @@
+[package]
+name = "gnome-shell-extension-x11gestures"
+version = "13"
+release = "0"
+about = "Enable GNOME shell multi-touch gesture on X11"
+
+[sources]
+"x11gestures@joseexposito.github.io.zip" = { uri = "https://github.com/JoseExposito/gnome-shell-extension-x11gestures/releases/download/13/x11gestures@joseexposito.github.io.zip" }
+
+[dependencies]
+gnome-shell = "*"
+touchegg = "*"
+
+[host-dependencies]
+unzip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+bsdtar -xf {install_dir}/x11gestures@joseexposito.github.io.zip \
+  -C {install_dir} \
+  -s ":^:usr/share/gnome-shell/extensions/x11gestures@joseexposito.github.io/:"
+
+find "{install_dir}" -type d -exec chmod 755 '{}' +
+find "{install_dir}" -type f -exec chmod 644 '{}' +
+'''

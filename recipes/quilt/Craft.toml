@@ -1,0 +1,16 @@
+[package]
+name = "quilt"
+version = "0.69"
+about = "Manage a series of patches by keeping track of changes each patch makes"
+
+[sources]
+"quilt-0.69.tar.gz" = { uri = "https://savannah.nongnu.org/download/quilt/quilt-0.69.tar.gz" }
+
+[dependencies]
+bash = "*"
+bzip2 = "*"
+diffutils = "*"
+gawk = "*"
+
+[build-configuration]
+configure = ["--without-rpmbuild"]

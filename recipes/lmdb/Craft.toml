@@ -1,0 +1,19 @@
+[package]
+name = "lmdb"
+version = "0.9.35"
+about = "A fast, compact, key-value embedded data store"
+
+[sources]
+"LMDB_0.9.35.tar.gz" = { uri = "https://github.com/LMDB/lmdb/archive/LMDB_0.9.35.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cd libraries/liblmdb
+make
+sed -i "s| liblmdb.a||" Makefile
+make prefix=/usr DESTDIR={install_dir} install
+'''

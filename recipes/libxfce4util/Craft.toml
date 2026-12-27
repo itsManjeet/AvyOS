@@ -1,0 +1,16 @@
+[package]
+name = "libxfce4util"
+version = "4.20.1"
+about = "Xfce4 basic utility library"
+
+[sources]
+"libxfce4util-4.20.1.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/libxfce4util/4.20/libxfce4util-4.20.1.tar.bz2" }
+
+[dependencies]
+glib = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+intltool = "*"
+gtk-doc = "*"

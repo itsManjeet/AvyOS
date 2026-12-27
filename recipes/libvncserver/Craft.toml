@@ -1,0 +1,20 @@
+[package]
+name = "libvncserver"
+version = "0.9.15"
+about = "Cross-platform C libraries that allow you to easily implement VNC server or client functionality"
+
+[sources]
+"LibVNCServer-0.9.15.tar.gz" = { uri = "https://github.com/LibVNC/libvncserver/archive/LibVNCServer-0.9.15.tar.gz" }
+
+[dependencies]
+gnutls = "*"
+libgcrypt = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+openssl = "*"
+
+[build-dependencies]
+sdl2 = "*"
+
+[host-dependencies]
+cmake = "*"

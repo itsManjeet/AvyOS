@@ -1,0 +1,11 @@
+[package]
+name = "mod_wsgi"
+version = "4.9.0"
+about = "Python WSGI adapter module for apache"
+
+[dependencies]
+apache = "*"
+python = "*"
+
+[build-configuration]
+configure = ["--with-python=/usr/bin/python", "--with-apxs=/usr/bin/apxs"]

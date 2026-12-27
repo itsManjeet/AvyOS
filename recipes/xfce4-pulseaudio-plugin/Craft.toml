@@ -1,0 +1,18 @@
+[package]
+name = "xfce4-pulseaudio-plugin"
+version = "0.5.1"
+about = "Pulse audio plugin for xfce4 panel"
+
+[sources]
+"xfce4-pulseaudio-plugin-0.5.1.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-pulseaudio-plugin/0.5/xfce4-pulseaudio-plugin-0.5.1.tar.xz" }
+
+[dependencies]
+keybinder = "*"
+libnotify = "*"
+pavucontrol = "*"
+pulseaudio = "*"
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"
+cmake = "*"

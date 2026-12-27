@@ -1,0 +1,17 @@
+[package]
+name = "python-wheel"
+version = "0.46.3"
+about = "Built-package format for Python"
+
+[sources]
+"wheel-0.46.3.tar.gz" = { uri = "https://pypi.org/packages/source/w/wheel/wheel-0.46.3.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "python"

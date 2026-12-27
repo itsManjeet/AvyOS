@@ -1,0 +1,10 @@
+[package]
+name = "patch"
+version = "2.8"
+about = "A program for modifying or creating files by applying a patch file typically created by the diff program"
+
+[sources]
+"patch-2.8.tar.xz" = { uri = "https://ftp.gnu.org/gnu/patch/patch-2.8.tar.xz" }
+
+[dependencies]
+libc = "*"

@@ -1,0 +1,15 @@
+[package]
+name = "mono"
+version = "6.14.1"
+about = "Free implementation of the .NET platform including runtime and compiler"
+
+[sources]
+"mono-6.14.1.tar.xz" = { uri = "https://download.mono-project.com/sources/mono/mono-6.14.1.tar.xz" }
+
+[dependencies]
+libgdiplus = "*"
+python = "*"
+zlib = "*"
+
+[host-dependencies]
+cmake = "*"

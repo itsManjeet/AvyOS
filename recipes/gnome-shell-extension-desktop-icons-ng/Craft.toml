@@ -1,0 +1,17 @@
+[package]
+name = "gnome-shell-extension-desktop-icons-ng"
+version = "46"
+release = "0"
+about = "A fork from the official desktop icons project, with several enhancements like Drag'n'Drop."
+
+[sources]
+"desktop-icons-ng-46.tar.gz" = { uri = "https://gitlab.com/rastersoft/desktop-icons-ng/-/archive/46/desktop-icons-ng-46.tar.gz" }
+
+[dependencies]
+gnome-shell = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--localedir=share/locale"]

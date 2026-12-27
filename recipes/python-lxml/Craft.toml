@@ -1,0 +1,14 @@
+[package]
+name = "python-lxml"
+version = "6.0.4"
+about = "Python bindings for lxml"
+
+[sources]
+"lxml-6.0.4.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/l/lxml/lxml-6.0.4.tar.gz" }
+
+[dependencies]
+libxslt = "*"
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

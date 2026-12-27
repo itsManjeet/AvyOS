@@ -1,0 +1,30 @@
+[package]
+name = "syslinux"
+version = "6.03"
+about = "Collection of boot loaders that boot from FAT, ext2/3/4 and btrfs filesystems, from CDs and via PXE"
+
+[sources]
+"syslinux-6.03.tar.xz" = { uri = "http://www.kernel.org/pub/linux/utils/boot/syslinux/syslinux-6.03.tar.xz" }
+"fix-build-with-glibc-2.36.patch" = { path = "fix-build-with-glibc-2.36.patch", patch = true, strip = 1 }
+"syslinux-sysmacros.patch" = { path = "syslinux-sysmacros.patch", patch = true, strip = 1 }
+
+[dependencies]
+mtools = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir avyos
+for i in chain.c32 isolinux.bin ldlinux.c32 libutil.c32 reboot.c32 vesamenu.c32 libcom32.c32 poweroff.c32; do
+  cp $(find bios -name $i) avyos
+done
+
+patch -p1 -i /external/syslinux/fix-build-with-glibc-2.36.patch
+patch -p1 -i /external/syslinux/syslinux-sysmacros.patch
+
+export CFLAGS="$CFLAGS -fcommon -Wno-implicit-function-declaration"
+make OPTFLAGS="$CFLAGS" installer
+make OPTFLAGS="$CFLAGS" INSTALLROOT={install_dir} MANDIR=/usr/share/man install
+
+cp avyos/* {install_dir}/usr/share/syslinux
+'''

@@ -1,0 +1,16 @@
+[package]
+name = "libsquash"
+version = "0.8.0"
+about = "Portable, user-land SquashFS that can be easily linked and embedded within your application."
+
+[dependencies]
+zlib = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+install = '''
+install -v -D -m 0644 {src_dir}/libsquash.a -t {install_dir}/usr/lib
+cp -a include {install_dir}/usr
+'''

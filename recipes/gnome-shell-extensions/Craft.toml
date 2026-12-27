@@ -1,0 +1,17 @@
+[package]
+name = "gnome-shell-extensions"
+version = "50.1"
+release = "0"
+about = "Extensions for GNOME shell, including classic mode"
+
+[sources]
+"gnome-shell-extensions-40.4.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-shell-extensions/40/gnome-shell-extensions-40.4.tar.xz" }
+
+[dependencies]
+gnome-shell = "*"
+gnome-menus = "*"
+libgtop = "*"
+
+[build-configuration]
+configure = ["-Dextension_set=all", "-Dclassic_mode=false"]
+# pre-script: patch extensions/user-theme/org.gnome.shell.extensions.user-theme.gschema.xml < /external/gnome-shell-extensions/default.patch

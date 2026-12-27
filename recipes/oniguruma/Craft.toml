@@ -1,0 +1,10 @@
+[package]
+name = "oniguruma"
+version = "6.9.10"
+about = "Regular expressions library"
+
+[sources]
+"onig-6.9.10.tar.gz" = { uri = "https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz" }
+
+[dependencies]
+libc = "*"

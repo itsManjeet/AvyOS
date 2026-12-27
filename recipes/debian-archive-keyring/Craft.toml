@@ -1,0 +1,21 @@
+[package]
+name = "debian-archive-keyring"
+version = "2025.1"
+release = "0"
+about = "GnuPG archive keys of the debian archive"
+
+[sources]
+"debian-archive-keyring_2025.1.tar.xz" = { uri = "https://mirrors.kernel.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2025.1.tar.xz" }
+
+[dependencies]
+gnupg = "*"
+
+[build-dependencies]
+jetring = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make -j1
+make DESTDIR={install_dir} install
+'''

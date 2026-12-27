@@ -1,0 +1,28 @@
+[package]
+name = "ghostscript"
+version = "10.07.0"
+about = "An interpreter for the PostScript language"
+
+[sources]
+"ghostscript-10.07.0.tar.xz" = { uri = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10031/ghostscript-10.07.0.tar.xz" }
+
+[dependencies]
+cairo = "*"
+fontconfig = "*"
+gdk-pixbuf = "*"
+glib = "*"
+lcms = "*"
+cups = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+libx11 = "*"
+libxt = "*"
+mesa = "*"
+
+[build-configuration]
+configure = ["--disable-compile-inits"]
+install = '''
+make soinstall DESTDIR={install_dir}
+install -vm644 base/*.h {install_dir}/usr/include/ghostscript
+ln -sfvn ghostscript {install_dir}/usr/include/ps
+'''

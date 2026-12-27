@@ -1,0 +1,14 @@
+[package]
+name = "libkexiv2"
+version = "26.04.1"
+about = "KDE wrapper around the Exiv2 library for manipulating image metadata"
+
+[sources]
+"libkexiv2-26.04.1.tar.xz" = { uri = "https://download.kde.org/stable/release-service/26.04.1/src/libkexiv2-26.04.1.tar.xz" }
+
+[dependencies]
+meta-kf5 = "*"
+exiv2 = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

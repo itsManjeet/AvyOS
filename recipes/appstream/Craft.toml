@@ -1,0 +1,27 @@
+[package]
+name = "appstream"
+version = "1.1.2"
+about = "Provides a standard for creating app stores across distributions"
+
+[sources]
+"AppStream-1.1.2.tar.xz" = { uri = "https://www.freedesktop.org/software/appstream/releases/AppStream-1.1.2.tar.xz" }
+
+[dependencies]
+curl = "*"
+librsvg = "*"
+libsoup3 = "*"
+libfyaml = "*"
+libxmlb = "*"
+lmdb = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gperf = "*"
+gtk-doc = "*"
+itstool = "*"
+meson = "*"
+vala = "*"
+xmlto = "*"
+
+[build-configuration]
+configure = ["-Dvapi=true", "-Dapidocs=false", "-Dbash-completion=false"]

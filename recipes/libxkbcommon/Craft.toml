@@ -1,0 +1,16 @@
+[package]
+name = "libxkbcommon"
+version = "1.13.2"
+about = "Keymap compiler and support library which processes a reduced subset of keymaps as defined by the XKB specification"
+
+[sources]
+"xkbcommon-1.13.2.tar.gz" = { uri = "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz" }
+
+[dependencies]
+libxml2 = "*"
+xkeyboard-config = "*"
+wayland-protocols = "*"
+libxcb = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Denable-docs=false"]

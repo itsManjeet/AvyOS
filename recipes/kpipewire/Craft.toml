@@ -1,0 +1,22 @@
+[package]
+name = "kpipewire"
+version = "6.0.5"
+about = "Components relating to pipewire use in Plasma"
+
+[sources]
+"kpipewire-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kpipewire-6.0.5.tar.xz" }
+
+[dependencies]
+ffmpeg = "*"
+kcoreaddons = "*"
+ki18n = "*"
+libepoxy = "*"
+pipewire = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kwayland = "*"
+plasma-wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

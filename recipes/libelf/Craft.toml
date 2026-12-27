@@ -1,0 +1,22 @@
+[package]
+name = "libelf"
+version = "0.194"
+about = "Executable and Linkable Format utilities"
+
+[sources]
+"elfutils-0.194.tar.bz2" = { uri = "https://sourceware.org/ftp/elfutils/0.194/elfutils-0.194.tar.bz2" }
+"0001-libelf-workspace.patch" = { path = "0001-libelf-workspace.patch", patch = true, strip = 1 }
+"0002-libelf-workspace.patch" = { path = "0002-libelf-workspace.patch", patch = true, strip = 1 }
+"0003-libelf-workspace.patch" = { path = "0003-libelf-workspace.patch", patch = true, strip = 1 }
+
+[dependencies]
+xz = "*"
+zlib = "*"
+zstd = "*"
+
+[build-configuration]
+configure = ["--enable-deterministic-archives", "--enable-maintainer-mode"]
+install = '''
+install -v -m 644 -D {src_dir}/config/libelf.pc -t {install_dir}/usr/lib/pkgconfig/
+rm {install_dir}/usr/lib/libelf.a
+'''

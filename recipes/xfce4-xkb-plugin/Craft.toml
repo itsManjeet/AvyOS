@@ -1,0 +1,17 @@
+[package]
+name = "xfce4-xkb-plugin"
+version = "0.9.0"
+about = "Plugin to switch keyboard layouts for the Xfce4 panel"
+
+[sources]
+"xfce4-xkb-plugin-0.9.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-xkb-plugin/0.9/xfce4-xkb-plugin-0.9.0.tar.xz" }
+
+[dependencies]
+librsvg = "*"
+libwnck = "*"
+libxklavier = "*"
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"
+cmake = "*"

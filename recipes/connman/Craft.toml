@@ -1,0 +1,21 @@
+[package]
+name = "connman"
+version = "2.0"
+about = "Intel's modular network connection manager"
+
+[sources]
+"connman-2.0.tar.xz" = { uri = "https://www.kernel.org/pub/linux/network/connman/connman-2.0.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+gnutls = "*"
+iptables = "*"
+bluez = "*"
+libmnl = "*"
+openvpn = "*"
+wpa_supplicant = "*"
+
+[build-configuration]
+configure = ["--with-systemdunitdir=/usr/lib/systemd/system", "--enable-openvpn", "--enable-polkit", "--enable-client", "--enable-nmcompat", "--enable-test", "--enable-pie"]
+install = "install -Dm755 -t {install_dir}/usr/bin/ {src_dir}/client/connmanctl"

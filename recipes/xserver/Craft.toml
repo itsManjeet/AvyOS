@@ -1,0 +1,48 @@
+[package]
+name = "xserver"
+version = "21.1.22"
+about = "Core of the X Window system"
+
+[sources]
+"xorg-server-21.1.22.tar.xz" = { uri = "https://xorg.freedesktop.org/releases/individual/xserver/xorg-server-21.1.22.tar.xz" }
+
+[dependencies]
+dbus = "*"
+libdrm = "*"
+libepoxy = "*"
+libpciaccess = "*"
+libxfont2 = "*"
+libxshmfence = "*"
+font-util = "*"
+libxcvt = "*"
+nettle = "*"
+pixman = "*"
+libtirpc = "*"
+xkeyboard-config = "*"
+mesa = "*"
+libx11 = "*"
+libxaw = "*"
+libxi = "*"
+libxkbfile = "*"
+libxmu = "*"
+libxrender = "*"
+libxres = "*"
+libxv = "*"
+xcb-util = "*"
+xcb-util-image = "*"
+xcb-util-keysyms = "*"
+xcb-util-renderutil = "*"
+xcb-util-wm = "*"
+xtrans = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"
+
+[host-dependencies]
+meson = "*"
+ninja = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dxephyr=true", "-Dglamor=true", "-Ddri2=true", "-Ddri3=true", "-Ddrm=true", "-Dsystemd_logind=true", "-Dsuid_wrapper=true", "-Dxkb_dir=/usr/share/X11/xkb", "-Dxkb_output_dir=/var/lib/xkb"]

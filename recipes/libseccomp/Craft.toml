@@ -1,0 +1,14 @@
+[package]
+name = "libseccomp"
+version = "2.6.0"
+about = "Library for Linux Kernel's syscall filtering mechanism"
+
+[sources]
+"libseccomp-2.6.0.tar.gz" = { uri = "https://github.com/seccomp/libseccomp/releases/download/v2.6.0/libseccomp-2.6.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+python = "*"
+gperf = "*"

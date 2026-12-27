@@ -1,0 +1,13 @@
+[package]
+name = "python-markdown"
+version = "3.4.1"
+about = "Python parser for John Gruber's Markdown specification"
+
+[sources]
+"Markdown-3.4.1.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/M/Markdown/Markdown-3.4.1.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

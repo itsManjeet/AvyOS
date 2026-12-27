@@ -1,0 +1,20 @@
+[package]
+name = "cage"
+version = "0.3.0"
+about = "A kiosk compositor for Wayland"
+
+[sources]
+"cage-0.3.0.tar.gz" = { uri = "https://github.com/cage-kiosk/cage/releases/download/v0.3.0/cage-0.3.0.tar.gz" }
+
+[dependencies]
+wlroots = "*"
+libxkbcommon = "*"
+wayland = "*"
+
+[build-dependencies]
+pixman = "*"
+scdoc = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+install = "install -v -D -m 0644 LICENSE -t ${install-root}//usr/share/licenses/cage/"

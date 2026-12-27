@@ -1,0 +1,18 @@
+[package]
+name = "totem-pl-parser"
+version = "3.26.7"
+about = "A simple GObject-based library used to parse multiple playlist formats"
+
+[sources]
+"totem-pl-parser-3.26.7.tar.xz" = { uri = "https://download.gnome.org/sources/totem-pl-parser/3.26/totem-pl-parser-3.26.7.tar.xz" }
+
+[dependencies]
+libsoup = "*"
+libarchive = "*"
+libgcrypt = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

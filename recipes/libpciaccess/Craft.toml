@@ -1,0 +1,17 @@
+[package]
+name = "libpciaccess"
+version = "0.19"
+about = "X11 PCI access library"
+
+[sources]
+"libpciaccess-0.19.tar.xz" = { uri = "https://xorg.freedesktop.org/releases/individual/lib/libpciaccess-0.19.tar.xz" }
+
+[dependencies]
+libc = "*"
+zlib = "*"
+
+[build-dependencies]
+util-macros = "*"
+
+[host-dependencies]
+meson = "*"

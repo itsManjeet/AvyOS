@@ -1,0 +1,19 @@
+[package]
+name = "lsof"
+version = "4.99.6"
+about = "Lists open files for running unix processes"
+
+[sources]
+"lsof-4.99.6.tar.gz" = { uri = "https://github.com/lsof-org/lsof/archive/4.99.6/lsof-4.99.6.tar.gz" }
+
+[dependencies]
+libc = "*"
+libtirpc = "*"
+
+[host-dependencies]
+groff = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-security", "--enable-no-sock-security", "--with-libtirpc"]
+# pre-script: autoreconf -fiv

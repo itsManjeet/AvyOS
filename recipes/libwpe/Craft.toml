@@ -1,0 +1,11 @@
+[package]
+name = "libwpe"
+version = "1.16.3"
+about = "A general purpose library for WPE WebKit and the WPE Renderer"
+
+[sources]
+"libwpe-1.16.3.tar.xz" = { uri = "https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz" }
+
+[dependencies]
+libxkbcommon = "*"
+mesa = "*"

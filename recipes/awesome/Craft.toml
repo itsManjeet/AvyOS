@@ -1,0 +1,43 @@
+[package]
+name = "awesome"
+version = "4.3"
+about = "Highly configurable framework window manager"
+
+[sources]
+"awesome-4.3.tar.xz" = { uri = "https://github.com/awesomeWM/awesome/releases/download/v4.3/awesome-4.3.tar.xz" }
+"glib-2.86.0.patch" = { path = "glib-2.86.0.patch", patch = true, strip = 1 }
+
+[dependencies]
+cairo = "*"
+dbus = "*"
+gdk-pixbuf = "*"
+imlib2 = "*"
+libxdg-basedir = "*"
+libxkbcommon = "*"
+lua53 = "*"
+lgi53 = "*"
+pango = "*"
+startup-notification = "*"
+xcb-util-keysyms = "*"
+xcb-util-cursor = "*"
+xcb-util-image = "*"
+xcb-util-wm = "*"
+xcb-util-xrm = "*"
+xmessage = "*"
+xserver = "*"
+xinit = "*"
+xf86-video-fbdev = "*"
+xf86-input-libinput = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+imagemagick = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DSYSCONFDIR=/etc", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
+install = "install -Dm0644 -t {install_dir}/usr/share/xsessions awesome.desktop"
+# pre-script: sed -i '/add_dependencies.*check-examples/d' CMakeLists.txt
+env = { CFLAGS = "-march=x86-64 -mtune=generic -O2 -pipe -fstack-protector-strong -D_FORTIFY_SOURCE=2 --param=ssp-buffer-size=4 -fcommon", AWESOME_IGNORE_LGI = "1" }

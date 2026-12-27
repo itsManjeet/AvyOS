@@ -1,0 +1,23 @@
+[package]
+name = "libadwaita"
+version = "1.9.0"
+about = "Building blocks for modern adaptive GNOME applications"
+
+[sources]
+"libadwaita-1.9.0.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libadwaita/-/archive/1.9.0/libadwaita-1.9.0.tar.gz" }
+
+[dependencies]
+gtk4 = "*"
+appstream = "*"
+gcr-4 = "*"
+
+[build-dependencies]
+sassc = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+meson = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["-Dexamples=false"]

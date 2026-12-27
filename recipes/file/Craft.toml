@@ -1,0 +1,12 @@
+[package]
+name = "file"
+version = "5.47"
+about = "Utility for determining the type of a given file or files."
+
+[sources]
+"file-5.47.tar.gz" = { uri = "https://astron.com/pub/file/file-5.47.tar.gz" }
+
+[dependencies]
+libc = "*"
+zlib = "*"
+bzip2 = "*"

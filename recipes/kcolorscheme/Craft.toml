@@ -1,0 +1,19 @@
+[package]
+name = "kcolorscheme"
+version = "6.2.0"
+about = "Classes to read and interact with KColorScheme"
+
+[sources]
+"kcolorscheme-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kcolorscheme-6.2.0.tar.xz" }
+
+[dependencies]
+kconfig = "*"
+kguiaddons = "*"
+ki18n = "*"
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

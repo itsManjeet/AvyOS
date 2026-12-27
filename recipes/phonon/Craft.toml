@@ -1,0 +1,14 @@
+[package]
+name = "phonon"
+version = "4.12.0"
+about = "The multimedia API for KDE"
+
+[sources]
+"phonon-4.12.0.tar.xz" = { uri = "https://download.kde.org/stable/phonon/4.12.0/phonon-4.12.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"

@@ -1,0 +1,19 @@
+[package]
+name = "gdl"
+version = "3.40.0"
+about = "Gnome Docking library"
+
+[sources]
+"gdl-GDL_3_40_0.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/gdl/-/archive/GDL_3_40_0/gdl-GDL_3_40_0.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+gobject-introspection = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+intltool = "*"
+
+[build-configuration]
+configure = ["--disable-static"]
+# pre-script: autoreconf -fvi

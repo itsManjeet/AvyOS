@@ -1,0 +1,10 @@
+[package]
+name = "libcdio"
+version = "2.3.0"
+about = "Library for CD-ROM and CD image access"
+
+[sources]
+"libcdio-2.3.0.tar.bz2" = { uri = "https://github.com/libcdio/libcdio/releases/download/2.3.0/libcdio-2.3.0.tar.bz2" }
+
+[dependencies]
+libc = "*"

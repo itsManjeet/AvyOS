@@ -1,0 +1,18 @@
+[package]
+name = "libjit"
+version = "0.1.4"
+about = "Generic jit compiler library"
+
+[sources]
+"libjit-0.1.4.tar.gz" = { uri = "http://git.savannah.gnu.org/cgit/libjit.git/snapshot/libjit-0.1.4.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+gawk = "*"
+bison = "*"
+flex = "*"
+
+[build-configuration]
+# pre-script: ./bootstrap

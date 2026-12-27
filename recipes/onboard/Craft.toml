@@ -1,0 +1,30 @@
+[package]
+name = "onboard"
+version = "1.4.4.1"
+about = "On-screen keyboard useful on tablet PCs or for mobility impaired users"
+
+[sources]
+"onboard-1.4.4.1.tar.gz" = { uri = "https://launchpad.net/onboard/1.4/1.4.4.1/+download/onboard-1.4.4.1.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+hunspell = "*"
+iso-codes = "*"
+libcanberra = "*"
+libxkbfile = "*"
+python-cairo = "*"
+python-dbus = "*"
+python-gobject = "*"
+systemd = "*"
+dconf = "*"
+
+[build-dependencies]
+python-distutils-extra = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+# pre-script: for i in /external/onboard/*.patch ; do
+# pre-script:   patch -p1 -i ${i}
+# pre-script: done

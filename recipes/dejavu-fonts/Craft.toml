@@ -1,0 +1,17 @@
+[package]
+name = "dejavu-fonts"
+version = "2.37"
+about = "Font family based on bitstream vera fonts with a wider range of characters"
+
+[sources]
+"dejavu-fonts-ttf-2.37.tar.bz2" = { uri = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2" }
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/fonts/dejavu-fonts
+cp ttf/*.ttf {install_dir}/usr/share/fonts/dejavu-fonts/
+'''

@@ -1,0 +1,16 @@
+[package]
+name = "libxslt"
+version = "1.1.45"
+about = "Libraries used for extending libxml2 libraries to support XSLT files."
+
+[sources]
+"libxslt-v1.1.45.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libxslt/-/archive/v1.1.45/libxslt-v1.1.45.tar.gz" }
+
+[dependencies]
+libxml2 = "*"
+libgcrypt = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static", "--without-python"]
+env = { NOCONFIGURE = "1" }

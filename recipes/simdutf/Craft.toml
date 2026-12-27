@@ -1,0 +1,13 @@
+[package]
+name = "simdutf"
+version = "9.0.0"
+about = "Library used for processing Unicode characters with SIMD optimizations"
+
+[sources]
+"simdutf-9.0.0.tar.gz" = { uri = "https://github.com/simdutf/simdutf/archive/v9.0.0/simdutf-9.0.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=ON"]

@@ -1,0 +1,10 @@
+[package]
+name = "which"
+version = "2.23"
+about = "utility to show full path of command"
+
+[sources]
+"which-2.23.tar.gz" = { uri = "https://ftp.gnu.org/gnu/which/which-2.23.tar.gz" }
+
+[dependencies]
+libc = "*"

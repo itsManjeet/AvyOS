@@ -1,0 +1,25 @@
+[package]
+name = "sof-firmware"
+version = "2025.12.2"
+about = "Source open firmware"
+
+[sources]
+"sof-bin-2025.12.2.tar.gz" = { uri = "https://github.com/thesofproject/sof-bin/releases/download/v2025.12.2/sof-bin-2025.12.2.tar.gz" }
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+fwdir={install_dir}/usr/lib/firmware/intel
+mkdir -p ${fwdir}
+
+cd sof-bin-2025.12.2
+cp -at ${fwdir} sof*
+
+install -Dt {install_dir}/usr/share/doc/sof-firmware -m644 LICENCE* Notice*
+
+install -Dt {install_dir}/usr/bin tools/*
+install -Dt {install_dir}/usr/share/doc/sof-tools -m644 LICENCE* Notice*
+'''

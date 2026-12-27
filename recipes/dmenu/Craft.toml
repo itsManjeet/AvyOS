@@ -1,0 +1,24 @@
+[package]
+name = "dmenu"
+version = "5.4"
+release = "0"
+about = "Generic menu for X"
+
+[sources]
+"dmenu-5.4.tar.gz" = { uri = "https://dl.suckless.org/tools/dmenu-5.4.tar.gz" }
+
+[dependencies]
+coreutils = "*"
+fontconfig = "*"
+freetype = "*"
+libc = "*"
+libx11 = "*"
+libxft = "*"
+libxinerama = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+make PREFIX=/usr DESTDIR={install_dir} install
+'''

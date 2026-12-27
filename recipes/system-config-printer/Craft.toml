@@ -1,0 +1,32 @@
+[package]
+name = "system-config-printer"
+version = "1.5.18"
+about = "A CUPS printer configuration tool and status applet"
+
+[sources]
+"system-config-printer-1.5.18.tar.xz" = { uri = "https://github.com/OpenPrinting/system-config-printer/releases/download/v1.5.18/system-config-printer-1.5.18.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+libnotify = "*"
+libusb = "*"
+libsecret = "*"
+python-cairo = "*"
+python-dbus = "*"
+python-cups = "*"
+python-curl = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--with-systemdsystemunitdir=/usr/lib/systemd/system", "--with-udevdir=/usr/lib/udev", "--with-udev-rules", "--with-cups-serverbin-dir=/usr/lib/cups"]
+install = '''
+find {install_dir} -name "*.py" -exec python -mpy_compile {} +
+find {install_dir} -name "*.py" -exec python -O -mpy_compile {} +
+
+install -dm755 {install_dir}/usr/share/dbus-1/system.d
+mv {install_dir}/etc/dbus-1/system.d/* {install_dir}/usr/share/dbus-1/system.d
+rm -rf {install_dir}/etc/dbus-1
+
+# Show settings on Xfce4 Settings Manager
+sed -i '/^Categories=/ s/$/X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;/' {install_dir}/usr/share/applications/system-config-printer.desktop
+'''

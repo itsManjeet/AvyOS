@@ -1,0 +1,22 @@
+[package]
+name = "dconf"
+version = "0.40.0"
+about = "A low-level configuration system"
+
+[sources]
+"dconf-0.40.0.tar.xz" = { uri = "https://download.gnome.org/sources/dconf/0.40/dconf-0.40.0.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+libxml2 = "*"
+libxslt = "*"
+
+[build-dependencies]
+python-packaging = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+configure = ["-Dbash_completion=false"]

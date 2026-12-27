@@ -1,0 +1,20 @@
+[package]
+name = "qogir-gtk-theme"
+version = "2025-08-17"
+about = "A flat design theme for GTK"
+
+[build-dependencies]
+sassc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/themes/
+./install.sh            \
+  --theme default       \
+  --color light dark    \
+  --icon default        \
+  --libadwaita          \
+  --tweaks image        \
+  --dest {install_dir}/usr/share/themes/
+'''

@@ -1,0 +1,10 @@
+[package]
+name = "sed"
+version = "4.1"
+about = "A stream editor"
+
+[sources]
+"sed-4.1.tar.xz" = { uri = "https://ftp.gnu.org/gnu/sed/sed-4.1.tar.xz" }
+
+[dependencies]
+acl = "*"

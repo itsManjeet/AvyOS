@@ -1,0 +1,16 @@
+[package]
+name = "xfce4-smartbookmark-plugin"
+version = "0.6.0"
+about = "Allows you to send requests directly to your browser and perform a custom search"
+
+[sources]
+"xfce4-smartbookmark-plugin-0.6.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-smartbookmark-plugin/0.6/xfce4-smartbookmark-plugin-0.6.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+
+[build-dependencies]
+libxt = "*"
+
+[host-dependencies]
+intltool = "*"

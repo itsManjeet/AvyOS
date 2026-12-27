@@ -1,0 +1,23 @@
+[package]
+name = "openal"
+version = "1.22.0"
+about = "cross-platform 3D audio library, software implementation"
+
+[dependencies]
+libgcc = "*"
+qt = "*"
+
+[build-dependencies]
+alsa-lib = "*"
+ffmpeg = "*"
+pulseaudio = "*"
+pipewire = "*"
+pcre2 = "*"
+sdl2 = "*"
+
+[host-dependencies]
+cmake = "*"
+ninja = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=None"]

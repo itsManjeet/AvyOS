@@ -1,0 +1,15 @@
+[package]
+name = "xfce4-sensors-plugin"
+version = "1.5.0"
+about = "Sensors plugin for the Xfce panel"
+
+[sources]
+"xfce4-sensors-plugin-1.5.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-sensors-plugin/1.5/xfce4-sensors-plugin-1.5.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+libnotify = "*"
+lm-sensors = "*"
+
+[host-dependencies]
+intltool = "*"

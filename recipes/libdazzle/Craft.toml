@@ -1,0 +1,16 @@
+[package]
+name = "libdazzle"
+version = "3.44.0"
+about = "Library to GObject and GTK+ that adds APIs for special graphical effects"
+
+[sources]
+"libdazzle-3.44.0.tar.xz" = { uri = "https://download.gnome.org/sources/libdazzle/3.44/libdazzle-3.44.0.tar.xz" }
+
+[dependencies]
+gtk3 = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+# pre-script: mkdir -p /usr/local/include

@@ -1,0 +1,15 @@
+[package]
+name = "xf86-input-evdev"
+version = "2.10.6"
+about = "Generic Linux input driver for the Xorg X server"
+
+[sources]
+"xf86-input-evdev-2.10.6.tar.bz2" = { uri = "https://www.x.org/pub/individual/driver/xf86-input-evdev-2.10.6.tar.bz2" }
+
+[dependencies]
+libevdev = "*"
+mtdev = "*"
+libc = "*"
+
+[build-dependencies]
+xserver = "*"

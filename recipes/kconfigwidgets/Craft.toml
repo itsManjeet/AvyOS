@@ -1,0 +1,26 @@
+[package]
+name = "kconfigwidgets"
+version = "6.2.0"
+about = "KF5 kconfigwidgets"
+
+[sources]
+"kconfigwidgets-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kconfigwidgets-6.2.0.tar.xz" }
+
+[dependencies]
+kauth = "*"
+kcodecs = "*"
+kconfig = "*"
+kcolorscheme = "*"
+kwidgetsaddons = "*"
+kguiaddons = "*"
+ki18n = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[host-dependencies]
+perl = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

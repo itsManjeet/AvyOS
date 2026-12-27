@@ -1,0 +1,25 @@
+[package]
+name = "xfce4-whiskermenu-plugin"
+version = "2.10.1"
+about = "Menu for xfce4"
+
+[sources]
+"xfce4-whiskermenu-plugin-2.10.1.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-whiskermenu-plugin/2.10/xfce4-whiskermenu-plugin-2.10.1.tar.xz" }
+
+[dependencies]
+garcon = "*"
+gtk3 = "*"
+at-spi2-core = "*"
+libxfce4util = "*"
+libxfce4ui = "*"
+xfce4-panel = "*"
+accountsservice = "*"
+
+[host-dependencies]
+intltool = "*"
+cmake = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DENABLE_GTK_LAYER_SHELL=OFF"]
+# pre-script: mkdir -p /usr/local/include

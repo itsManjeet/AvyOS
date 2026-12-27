@@ -1,0 +1,17 @@
+[package]
+name = "libcloudproviders"
+version = "0.4.0"
+about = "Library which provides a DBus API that allows cloud storage sync clients to expose their services"
+
+[sources]
+"libcloudproviders-0.4.0.tar.xz" = { uri = "https://download.gnome.org/sources/libcloudproviders/0.4/libcloudproviders-0.4.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+
+[build-dependencies]
+python-packaging = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"

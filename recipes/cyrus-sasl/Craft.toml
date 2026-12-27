@@ -1,0 +1,21 @@
+[package]
+name = "cyrus-sasl"
+version = "2.1.28"
+about = "A Simple Authentication and Security Layer"
+
+[sources]
+"cyrus-sasl-2.1.28.tar.gz" = { uri = "https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-2.1.28/cyrus-sasl-2.1.28.tar.gz" }
+"cyrus-sasl-2.1.28-gcc15_fixes-1.patch" = { path = "cyrus-sasl-2.1.28-gcc15_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+mariadb-runtime = "*"
+pam = "*"
+krb5 = "*"
+
+[build-configuration]
+configure = ["--enable-auth-sasldb", "--with-dbpath=/var/lib/sasl/sasldb2", "--with-sphnix-build=no", "--with-saslauthd=/var/run/saslauthd", "CFLAGS=$CFLAGS -Wno-implicit-function-declaration"]
+install = "install -v -dm700 {install_dir}/var/lib/sasl"
+# pre-script: autoreconf -fiv
+# pre-script: 
+# pre-script: sed '/saslint/a #include <time.h>'       -i lib/saslutil.c
+# pre-script: sed '/plugin_common/a #include <time.h>' -i plugins/cram.c

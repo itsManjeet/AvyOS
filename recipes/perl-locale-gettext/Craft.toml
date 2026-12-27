@@ -1,0 +1,14 @@
+[package]
+name = "perl-locale-gettext"
+version = "1.07"
+about = "Permits access from Perl to the gettext() family of functions"
+
+[sources]
+"Locale-gettext-1.07.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/P/PV/PVANDRY/Locale-gettext-1.07.tar.gz" }
+
+[dependencies]
+perl = "*"
+gettext = "*"
+
+[build-configuration]
+env = { PERL_MM_USE_DEFAULT = "1" }

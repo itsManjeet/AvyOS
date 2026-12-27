@@ -1,0 +1,11 @@
+[package]
+name = "osinfo-db"
+version = "20251212"
+about = "Osinfo database of information about operating systems for virtualization provisioning tools"
+
+[build-dependencies]
+osinfo-db-tools = "*"
+
+[build-configuration]
+inherit = "script"
+build = "osinfo-db-import --root {install_dir} --system {build_dir}/osinfo-db"

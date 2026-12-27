@@ -1,0 +1,20 @@
+[package]
+name = "apr-util"
+version = "1.6.3"
+about = "Apache portable runtime utils"
+
+[sources]
+"apr-util-1.6.3.tar.bz2" = { uri = "http://www.apache.org/dist/apr/apr-util-1.6.3.tar.bz2" }
+
+[dependencies]
+util-linux = "*"
+expat = "*"
+gdbm = "*"
+sqlite = "*"
+apr = "*"
+
+[build-configuration]
+configure = ["--with-apr=/usr", "--with-expat=/usr", "--with-gdbm=/usr", "--with-sqlite3=/usr", "--disable-util-dso"]
+install = '''
+sed -i -r "/^APR_(SOURCE|BUILD)/s|=.*|=|" {install_dir}/usr/bin/apu-1-config
+'''

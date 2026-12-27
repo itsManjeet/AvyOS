@@ -1,0 +1,30 @@
+[package]
+name = "fprintd"
+version = "1.94.5"
+about = "D-Bus service to access fingerprint readers"
+
+[sources]
+"fprintd-v1.94.5.tar.gz" = { uri = "https://gitlab.freedesktop.org/libfprint/fprintd/-/archive/v1.94.5/fprintd-v1.94.5.tar.gz" }
+
+[dependencies]
+dbus = "*"
+dbus-glib = "*"
+glib = "*"
+libfprint = "*"
+polkit = "*"
+systemd = "*"
+
+[build-dependencies]
+python-cairo = "*"
+pam_wrapper = "*"
+python-dbus = "*"
+python-dbusmock = "*"
+python-packaging = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+meson = "*"
+
+[build-configuration]
+configure = ["-Dpam_modules_dir=/usr/lib/security", "-Dgtk_doc=true"]
+# pre-script: sed -i "s#subdir('pam')##g" tests/meson.build

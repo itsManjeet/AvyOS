@@ -1,0 +1,13 @@
+[package]
+name = "kdsoap"
+version = "2.3.0"
+about = "kdsoap is Qt-based client-side and server-side SOAP component"
+
+[sources]
+"kdsoap-2.3.0.tar.gz" = { uri = "https://github.com/KDAB/KDSoap/releases/download/kdsoap-2.3.0/kdsoap-2.3.0.tar.gz" }
+
+[dependencies]
+qt = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_INSTALL_DOCDIR=/usr/share/doc/kdsoap-2.3.0"]

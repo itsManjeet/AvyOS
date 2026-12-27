@@ -1,0 +1,30 @@
+[package]
+name = "kmod"
+version = "34.2"
+about = "Libraries and utilities for loading kernel modules"
+
+[sources]
+"kmod-34.2.tar.xz" = { uri = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz" }
+
+[dependencies]
+openssl = "*"
+xz = "*"
+zlib = "*"
+zstd = "*"
+
+[build-dependencies]
+scdoc = "*"
+
+[host-dependencies]
+pkg-config = "*"
+patch = "*"
+
+[build-configuration]
+configure = ["--with-xz", "--with-zstd", "--with-zlib"]
+install = '''
+for target in depmod insmod modinfo modprobe rmmod; do
+  ln -sfv ../bin/kmod {install_dir}/usr/bin/$target
+done
+
+ln -sfv kmod {install_dir}/usr/bin/lsmod
+'''

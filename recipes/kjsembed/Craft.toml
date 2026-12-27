@@ -1,0 +1,19 @@
+[package]
+name = "kjsembed"
+version = "6.2.0"
+about = "KF5 kjsembed"
+
+[sources]
+"kjsembed-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kjsembed-6.2.0.tar.xz" }
+"1-kjsembed-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/portingAids/kjsembed-6.2.0.tar.xz" }
+
+[dependencies]
+ki18n = "*"
+kjs = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

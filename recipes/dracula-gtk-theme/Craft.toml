@@ -1,0 +1,11 @@
+[package]
+name = "dracula-gtk-theme"
+version = "2.0"
+about = "Dracula GTK theme"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/themes/Dracula
+cp -a * {install_dir}/usr/share/themes/Dracula/
+'''

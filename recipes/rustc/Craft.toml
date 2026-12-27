@@ -1,0 +1,82 @@
+[package]
+name = "rustc"
+version = "1.97.0"
+release = "2"
+about = "Rust programming language is designed to be a safe, concurrent, practical language"
+
+[sources]
+"rustc-1.97.0-src.tar.xz" = { uri = "https://static.rust-lang.org/dist/rustc-1.97.0-src.tar.xz" }
+"0001-bootstrap-Change-libexec-dir.patch" = { path = "0001-bootstrap-Change-libexec-dir.patch", patch = true, strip = 1 }
+"0002-bootstrap-Change-bash-completion-dir.patch" = { path = "0002-bootstrap-Change-bash-completion-dir.patch", patch = true, strip = 1 }
+"0003-bootstrap-Workaround-for-system-stage0.patch" = { path = "0003-bootstrap-Workaround-for-system-stage0.patch", patch = true, strip = 1 }
+"0004-compiler-Change-LLVM-targets.patch" = { path = "0004-compiler-Change-LLVM-targets.patch", patch = true, strip = 1 }
+"0005-compiler-Use-ld.lld-by-default.patch" = { path = "0005-compiler-Use-ld.lld-by-default.patch", patch = true, strip = 1 }
+"0006-compiler-Use-target-specific-GCC-linkers.patch" = { path = "0006-compiler-Use-target-specific-GCC-linkers.patch", patch = true, strip = 1 }
+"0007-compiler-Link-riscv64-musl-statically.patch" = { path = "0007-compiler-Link-riscv64-musl-statically.patch", patch = true, strip = 1 }
+"0008-compiler-Swap-primary-and-secondary-lib-dirs.patch" = { path = "0008-compiler-Swap-primary-and-secondary-lib-dirs.patch", patch = true, strip = 1 }
+
+[dependencies]
+curl = "*"
+llvm-runtime = "*"
+llvm = "*"
+libgit2 = "*"
+libssh = "*"
+
+[build-dependencies]
+gdb = "*"
+ca-certificates = "*"
+
+[host-dependencies]
+cmake = "*"
+ninja = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cat > config.toml << EOF
+change-id = 148671
+
+[llvm]
+link-shared = true
+targets = "X86"
+
+[build]
+description = "avyos GNU/Linux"
+docs = false
+locked-deps = true
+tools = ["cargo", "clippy", "rustdoc", "rustfmt", "src"]
+vendor = true
+
+[install]
+prefix = "/usr"
+
+[rust]
+channel = "stable"
+
+lto = "thin"
+codegen-units = 1
+
+llvm-bitcode-linker = false
+
+[target.x86_64-unknown-linux-gnu]
+llvm-config = "/usr/bin/llvm-config"
+
+[target.i686-unknown-linux-gnu]
+llvm-config = "/usr/bin/llvm-config"
+EOF
+
+export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+export CARGO_HTTP_CAINFO=/etc/ssl/certs/ca-certificates.crt
+
+
+DESTDIR={install_dir} python3 ./x.py install
+
+chown -R root:root {install_dir}
+
+rm -rf {install_dir}/usr/lib/rustlib/components
+rm -rf {install_dir}/usr/lib/rustlib/manifest-rustc
+rm -rf {install_dir}/usr/lib/rustlib/rust-installer-version
+rm -rf {install_dir}/etc
+'''
+env = { LIBGIT2_NO_VENDOR = "1", LIBSSH2_SYS_USE_PKG_CONFIG = "1", LIBSQLITE3_SYS_USE_PKG_CONFIG = "1", RUST_BACKTRACE = "1" }

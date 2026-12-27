@@ -1,0 +1,16 @@
+[package]
+name = "procps-ng"
+version = "4.0.4"
+about = "Programs for monitoring processes"
+
+[sources]
+"procps-v4.0.4.tar.gz" = { uri = "https://gitlab.com/procps-ng/procps/-/archive/v4.0.4/procps-v4.0.4.tar.gz" }
+
+[dependencies]
+libc = "*"
+ncurses = "*"
+systemd = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-static", "--disable-kill", "--with-systemd"]

@@ -1,0 +1,18 @@
+[package]
+name = "kcodecs"
+version = "6.2.0"
+
+[sources]
+"kcodecs-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kcodecs-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[host-dependencies]
+gperf = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

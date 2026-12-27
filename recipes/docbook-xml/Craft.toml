@@ -1,0 +1,128 @@
+[package]
+name = "docbook-xml"
+version = "4.5"
+about = "Package contains document type definitions for verification of XML data files against the DocBook rule set"
+
+[sources]
+"docbook-xml-4.5.zip" = { uri = "https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip" }
+
+[dependencies]
+libxml2 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -v -d -m 755 {install_dir}/usr/share/xml/docbook/xml-dtd-5.1
+install -v -d -m 755 {install_dir}/etc/xml
+cp -v -a -f docbook.cat *.dtd ent/ *.mod {install_dir}/usr/share/xml/docbook/xml-dtd-5.1
+
+xmlcatalog --noout --create {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//DTD DocBook XML V5.1//EN" \
+    "http://www.oasis-open.org/docbook/xml/5.1/docbookx.dtd" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//DTD DocBook XML CALS Table Model V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/calstblx.dtd" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//DTD XML Exchange Table Model 19990315//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/soextblx.dtd" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//ELEMENTS DocBook XML Information Pool V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/dbpoolx.mod" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public"   \
+    "-//OASIS//ELEMENTS DocBook XML Document Hierarchy V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/dbhierx.mod" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//ELEMENTS DocBook XML HTML Tables V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/htmltblx.mod" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//ENTITIES DocBook XML Notations V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/dbnotnx.mod" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public" \
+    "-//OASIS//ENTITIES DocBook XML Character Entities V5.1//EN"  \
+  "file:///usr/share/xml/docbook/xml-dtd-5.1/dbcentx.mod"  \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "public"  \
+    "-//OASIS//ENTITIES DocBook XML Additional General Entities V5.1//EN"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1/dbgenent.mod" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --add "rewriteSystem" \
+    "http://www.oasis-open.org/docbook/xml/5.1"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1" \
+    {install_dir}/etc/xml/docbook
+
+
+xmlcatalog --noout --add "rewriteURI" \
+    "http://www.oasis-open.org/docbook/xml/5.1"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1" \
+    {install_dir}/etc/xml/docbook
+
+xmlcatalog --noout --create {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegatePublic"  "-//OASIS//ENTITIES DocBook XML" \
+    "file:///etc/xml/docbook" \
+    {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegatePublic"  \
+    "-//OASIS//DTD DocBook XML" \
+    "file:///etc/xml/docbook"  \
+    {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegateSystem"  \
+    "http://www.oasis-open.org/docbook/" \
+    "file:///etc/xml/docbook"  \
+    {install_dir}/etc/xml/catalog
+
+xmlcatalog --noout --add "delegateURI"  \
+    "http://www.oasis-open.org/docbook/" \
+    "file:///etc/xml/docbook"  \
+    {install_dir}/etc/xml/catalog
+
+
+
+for DTDVERSION in 4.1.2 4.2 4.3 4.4 ; do
+  xmlcatalog --noout --add "public" \
+    "-//OASIS//DTD DocBook XML V$DTDVERSION//EN"  \
+    "http://www.oasis-open.org/docbook/xml/$DTDVERSION/docbookx.dtd" \
+    {install_dir}/etc/xml/docbook
+
+  xmlcatalog --noout --add "rewriteSystem" \
+    "http://www.oasis-open.org/docbook/xml/$DTDVERSION"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1" \
+    {install_dir}/etc/xml/docbook
+
+
+  xmlcatalog --noout --add "rewriteURI" \
+    "http://www.oasis-open.org/docbook/xml/$DTDVERSION"  \
+    "file:///usr/share/xml/docbook/xml-dtd-5.1" \
+    {install_dir}/etc/xml/docbook
+
+  xmlcatalog --noout --add "delegateSystem" \
+    "http://www.oasis-open.org/docbook/xml/$DTDVERSION/"  \
+    "file:///etc/xml/docbook" \
+    {install_dir}/etc/xml/catalog
+
+
+  xmlcatalog --noout --add "delegateURI" \
+    "http://www.oasis-open.org/docbook/xml/$DTDVERSION/"  \
+    "file:///etc/xml/docbook" \
+    {install_dir}/etc/xml/catalog
+done
+'''

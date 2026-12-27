@@ -1,0 +1,13 @@
+[package]
+name = "rasqal"
+version = "0.9.33"
+about = "Resource Description Framework (RDF) query language"
+
+[sources]
+"rasqal-0.9.33.tar.gz" = { uri = "https://download.librdf.org/source/rasqal-0.9.33.tar.gz" }
+
+[dependencies]
+raptor = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

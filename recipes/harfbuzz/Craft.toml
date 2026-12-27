@@ -1,0 +1,21 @@
+[package]
+name = "harfbuzz"
+version = "14.2.0"
+about = "OpenType text shaping engine"
+
+[sources]
+"harfbuzz-14.2.0.tar.xz" = { uri = "https://github.com/harfbuzz/harfbuzz/releases/download/14.2.0/harfbuzz-14.2.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+graphite2 = "*"
+icu = "*"
+cairo = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+meson = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["--buildtype=release", "-Dgraphite2=enabled", "-Dbenchmark=disabled", "-Ddocs=disabled", "-Dicu=enabled"]

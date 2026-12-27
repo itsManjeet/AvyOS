@@ -1,0 +1,48 @@
+[package]
+name = "postfix"
+version = "3.11.2"
+about = "Postfix package contains a Mail Transport Agent"
+
+[sources]
+"postfix-3.11.2.tar.gz" = { uri = "https://ghostarchive.org/postfix/postfix-release/official/postfix-3.11.2.tar.gz" }
+
+[dependencies]
+cyrus-sasl = "*"
+icu = "*"
+pcre2 = "*"
+libldap = "*"
+
+[build-dependencies]
+openldap = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+"sed -i 's/.\x08//g' README_FILES/*
+
+unset DEBUG
+groupadd -g 32 postfix
+groupadd -g 33 postdrop
+useradd -c "Postfix Daemon User" -d /var/spool/postfix -g postfix -s /bin/false -u 32 postfix &&
+chown -v postfix:postfix /var/mail
+make CCARGS='-DNO_NIS                             \
+             -DUSE_TLS -I/usr/include/openssl/    \
+             -DUSE_SASL_AUTH                      \
+             -DUSE_CYRUS_SASL -I/usr/include/sasl \
+             -DHAS_LDAP                           \
+             -DHAS_SQLITE'                        \
+             AUXLIBS="-lssl -lcrypto -lsasl2 -lldap -lsqlite3 -llber -lpthread -lz -lm"
+makefiles
+
+make
+sh postfix-install -non-interactive     \
+      daemon_directory=/usr/lib/postfix \
+      manpage_directory=/usr/share/man  \
+      html_directory=/usr/share/doc/postfix-3.11.2/html     \
+      readme_directory=/usr/share/doc/postfix-3.11.2/readme \
+      install_root={install_dir}
+
+install -v -D -m 644 LICENSE -t {install_dir}/usr/share/doc/postfix/
+# install -vDm 644 /external/postfix.service -t "{install_dir}/usr/lib/systemd/system/"
+# install -vDm 644 /external/postfix.tmpfiles "{install_dir}/usr/lib/tmpfiles.d/postfix.conf"
+'''

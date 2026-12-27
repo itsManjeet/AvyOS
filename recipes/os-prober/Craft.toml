@@ -1,0 +1,32 @@
+[package]
+name = "os-prober"
+version = "1.84"
+about = "utility to detect installed OSes"
+
+[sources]
+"os-prober_1.84.tar.xz" = { uri = "http://http.debian.net/debian/pool/main/o/os-prober/os-prober_1.84.tar.xz" }
+
+[dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i -e "s:/lib/ld\*\.so\*:/lib*/ld*.so*:g" os-probes/mounted/common/90linux-distro
+rm -f Makefile
+
+make newns
+
+install -v -D -m 0755 os-prober linux-boot-prober -t {install_dir}/usr/bin/
+install -v -D -m 0755 newns -t {install_dir}/usr/lib/os-prober
+install -v -D -m 0755 common.sh -t {install_dir}/usr/share/os-prober
+
+for dir in os-probes os-probes/mounted os-probes/init linux-boot-probes linux-boot-probes/mounted; do
+  install -dm 755 "{install_dir}/usr/lib/${dir}"
+  install -m 755 -t "{install_dir}/usr/lib/${dir}" "${dir}"/common/*
+  [[ -d "${dir}"/x86 ]] && cp -r "${dir}"/x86/* "{install_dir}/usr/lib/${dir}"
+done
+
+install -Dm 755 os-probes/mounted/powerpc/20macosx "{install_dir}"/usr/lib/os-probes/mounted/20macosx
+install -dm 755 "{install_dir}"/var/lib/os-prober
+'''

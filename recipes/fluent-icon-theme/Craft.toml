@@ -1,0 +1,23 @@
+[package]
+name = "fluent-icon-theme"
+version = "2026-06-19"
+about = "A Fluent design icon theme"
+
+[dependencies]
+librsvg = "*"
+
+[build-dependencies]
+gtk3 = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/icons
+./install.sh      \
+  --all           \
+  --dest "{install_dir}/usr/share/icons/"
+
+for i in {install_dir}/usr/share/icons/* ;do
+  gtk-update-icon-cache ${i}
+done
+'''

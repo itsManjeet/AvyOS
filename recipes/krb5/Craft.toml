@@ -1,0 +1,19 @@
+[package]
+name = "krb5"
+version = "1.22.2"
+about = "A free implementation of Kerberos 5"
+
+[sources]
+"krb5-1.22.2.tar.gz" = { uri = "https://kerberos.org/dist/krb5/1.22/krb5-1.22.2.tar.gz" }
+"mitkrb-1.22.2-upstream_fix-1.patch" = { path = "mitkrb-1.22.2-upstream_fix-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+e2fsprogs = "*"
+libc = "*"
+
+[host-dependencies]
+perl = "*"
+
+[build-configuration]
+configure = ["--localstatedir=/var", "--with-system-et", "--with-system-ss", "--with-system-verto=no", "--enable-dns-for-realm", "--disable-rpath"]
+# pre-script: sed -i -e '/eq 0/{N;s/12 //}' plugins/kdb/db2/libdb2/test/run.test

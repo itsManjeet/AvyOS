@@ -1,0 +1,14 @@
+[package]
+name = "genimage"
+version = "19"
+about = "Tool to generate multiple filesystem and flash images from a tree"
+
+[sources]
+"genimage-19.tar.xz" = { uri = "https://github.com/pengutronix/genimage/releases/download/v19/genimage-19.tar.xz" }
+
+[dependencies]
+libconfuse = "*"
+squashfs-tools = "*"
+libisoburn = "*"
+dosfstools = "*"
+mtools = "*"

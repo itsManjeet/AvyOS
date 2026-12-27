@@ -1,0 +1,18 @@
+[package]
+name = "rrdtool"
+version = "1.9.0"
+about = "data logging and graphing application"
+
+[sources]
+"rrdtool-1.9.0.tar.gz" = { uri = "https://github.com/oetiker/rrdtool-1.x/releases/download/v1.9.0/rrdtool-1.9.0.tar.gz" }
+
+[dependencies]
+libxml2 = "*"
+pango = "*"
+systemd = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+configure = ["--disable-rpath", "--enable-python", "--disable-libwrap", "--disable-docs", "CFLAGS=$CFLAGS -Wno-incompatible-pointer-types"]

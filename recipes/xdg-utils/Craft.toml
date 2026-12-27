@@ -1,0 +1,22 @@
+[package]
+name = "xdg-utils"
+version = "1.2.1"
+about = "A set of command line tools that assist applications with a variety of desktop integration tasks"
+
+[sources]
+"xdg-utils-v1.2.1.tar.gz" = { uri = "https://gitlab.freedesktop.org/xdg/xdg-utils/-/archive/v1.2.1/xdg-utils-v1.2.1.tar.gz" }
+
+[dependencies]
+dbus = "*"
+file = "*"
+which = "*"
+bash = "*"
+
+[build-dependencies]
+lynx = "*"
+
+[host-dependencies]
+xmlto = "*"
+
+[build-configuration]
+configure = ["--with-fop"]

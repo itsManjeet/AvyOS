@@ -1,0 +1,10 @@
+[package]
+name = "perl-uri"
+version = "5.09"
+about = "Module implements the URI class"
+
+[sources]
+"URI-5.09.tar.gz" = { uri = "https://www.cpan.org/authors/id/O/OA/OALDERS/URI-5.09.tar.gz" }
+
+[dependencies]
+perl = "*"

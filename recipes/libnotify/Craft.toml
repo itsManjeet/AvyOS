@@ -1,0 +1,17 @@
+[package]
+name = "libnotify"
+version = "0.8.8"
+about = "Library is used to send desktop notifications to a notification daemon"
+
+[sources]
+"libnotify-0.8.8.tar.xz" = { uri = "https://download.gnome.org/sources/libnotify/0.8/libnotify-0.8.8.tar.xz" }
+
+[dependencies]
+gtk4 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dman=false", "-Dgtk_doc=false"]

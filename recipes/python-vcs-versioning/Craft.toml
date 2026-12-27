@@ -1,0 +1,18 @@
+[package]
+name = "python-vcs-versioning"
+version = "1.1.1"
+about = "Manage versions by VCS metadata"
+
+[sources]
+"vcs_versioning-1.1.1.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/v/vcs_versioning/vcs_versioning-1.1.1.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+python-build = "*"
+python-installer = "*"
+
+[build-configuration]
+inherit = "python"

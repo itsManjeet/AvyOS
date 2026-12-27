@@ -1,0 +1,8 @@
+[package]
+name = "python-pip"
+version = "23.2.1"
+about = "PyPA recommended tool for installing python packages"
+
+[dependencies]
+python = "*"
+python-setuptools = "*"

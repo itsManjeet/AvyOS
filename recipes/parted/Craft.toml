@@ -1,0 +1,10 @@
+[package]
+name = "parted"
+version = "3.7"
+about = "A disk partitioning and partition resizing tool"
+
+[sources]
+"parted-3.7.tar.xz" = { uri = "https://ftp.gnu.org/gnu/parted/parted-3.7.tar.xz" }
+
+[dependencies]
+lvm2 = "*"

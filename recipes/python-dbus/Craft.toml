@@ -1,0 +1,17 @@
+[package]
+name = "python-dbus"
+version = "1.3.2"
+about = "Python bindings for DBUS"
+
+[sources]
+"dbus-python-1.3.2.tar.gz" = { uri = "https://dbus.freedesktop.org/releases/dbus-python/dbus-python-1.3.2.tar.gz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+
+[host-dependencies]
+python = "*"
+
+[build-configuration]
+# pre-script: autoreconf -vfi

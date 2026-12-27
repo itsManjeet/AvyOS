@@ -1,0 +1,33 @@
+[package]
+name = "ca-certificates"
+version = "20260413"
+about = "Bundle of CA Root Certificates from Mozilla"
+
+[sources]
+"certdata.txt" = { uri = "https://hg.mozilla.org/releases/mozilla-release/raw-file/default/security/nss/lib/ckfw/builtins/certdata.txt" }
+"nssckbi.h" = { uri = "https://hg.mozilla.org/releases/mozilla-release/raw-file/default/security/nss/lib/ckfw/builtins/nssckbi.h" }
+"certdata2pem.c" = { path = "certdata2pem.c", extract = false }
+update-ca-certificates = { path = "update-ca-certificates", extract = false }
+"blacklist.txt" = { path = "blacklist.txt", extract = false }
+
+[build-dependencies]
+gcc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+gcc certdata2pem.c -o certdata2pem
+
+./certdata2pem
+
+for i in *.crt ; do
+  install -D -m 644 -t {install_dir}/usr/share/ca-certificates $i
+done
+
+mkdir -p {install_dir}/etc/ssl/certs
+
+(cd {install_dir}/usr/share/ca-certificates/; find . -name "*.crt" | sort | cut -b3- > {install_dir}/etc/ca-certificates.conf)
+
+ln -s /etc/ssl/certs/ca-certificates.crt {install_dir}/etc/ssl/cert.pem
+install -v -D -m 0755 update-ca-certificates {install_dir}/usr/bin/update-ca-certificates
+'''

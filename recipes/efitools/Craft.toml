@@ -1,0 +1,23 @@
+[package]
+name = "efitools"
+version = "1.9.2"
+about = "Tools for manipulating UEFI secure boot platforms"
+
+[sources]
+"efitools-1.9.2.tar.gz" = { uri = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git/snapshot/efitools-1.9.2.tar.gz" }
+"efitools-1.9.2-console_warning_typo.patch" = { path = "efitools-1.9.2-console_warning_typo.patch", patch = true, strip = 1 }
+"efitools-1.9.2-fix-ftbfs.patch" = { path = "efitools-1.9.2-fix-ftbfs.patch", patch = true, strip = 1 }
+"efitools-1.9.2-fix-make-rule-deps.patch" = { path = "efitools-1.9.2-fix-make-rule-deps.patch", patch = true, strip = 1 }
+"efitools-1.9.2-makefile-enable-harden-local-files.patch" = { path = "efitools-1.9.2-makefile-enable-harden-local-files.patch", patch = true, strip = 1 }
+
+[dependencies]
+sbsigntools = "*"
+libc = "*"
+openssl = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make -j1
+make DESTDIR={install_dir} install
+'''

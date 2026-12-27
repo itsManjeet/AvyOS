@@ -1,0 +1,23 @@
+[package]
+name = "libssh"
+version = "1.11.0"
+about = "Library for accessing ssh client services through C libraries"
+
+[sources]
+"libssh2-1.11.0.tar.gz" = { uri = "https://www.libssh2.org/download/libssh2-1.11.0.tar.gz" }
+"libssh2-1.11.0-security_fixes-1.patch" = { path = "libssh2-1.11.0-security_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+openssl = "*"
+zlib = "*"
+
+[build-dependencies]
+openssh = "*"
+
+[host-dependencies]
+cmake = "*"
+python = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-docker-tests", "--disable-static"]

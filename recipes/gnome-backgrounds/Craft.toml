@@ -1,0 +1,7 @@
+[package]
+name = "gnome-backgrounds"
+version = "50.0"
+about = "A collection of graphics files which can be used as backgrounds in the GNOME Desktop environment"
+
+[sources]
+"gnome-backgrounds-50.0.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-backgrounds/50.0/gnome-backgrounds-50.0.tar.xz" }

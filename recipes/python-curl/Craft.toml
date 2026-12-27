@@ -1,0 +1,16 @@
+[package]
+name = "python-curl"
+version = "7.45.2"
+about = "Python bindings to curl"
+
+[sources]
+"python-pycurl-7.45.2.tar.gz" = { uri = "https://github.com/pycurl/pycurl/archive/REL_7_45_2/python-pycurl-7.45.2.tar.gz" }
+
+[dependencies]
+curl = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+# pre-script: make

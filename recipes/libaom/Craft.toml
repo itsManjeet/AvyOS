@@ -1,0 +1,17 @@
+[package]
+name = "libaom"
+version = "3.14.1"
+about = "A reference version of the Alliance for Open Media video codec"
+
+[sources]
+"libaom-3.14.1.tar.gz" = { uri = "https://storage.googleapis.com/aom-releases/libaom-3.14.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+nasm = "*"
+
+[build-configuration]
+configure = ["-DBUILD_SHARED_LIBS=1", "-DENABLE_DOCS=no"]
+# pre-script: sed -i 's/aom aom_static/aom/' cmake/aom_install.cmake

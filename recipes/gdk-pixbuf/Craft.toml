@@ -1,0 +1,21 @@
+[package]
+name = "gdk-pixbuf"
+version = "2.44.6"
+about = "Package is a toolkit for image loading and pixel buffer manipulation"
+
+[sources]
+"gdk-pixbuf-2.44.6.tar.xz" = { uri = "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.6.tar.xz" }
+
+[dependencies]
+glib = "*"
+libjpeg-turbo = "*"
+libpng = "*"
+shared-mime-info = "*"
+libtiff = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dman=false", "-Dinstalled_tests=false", "-Dglycin=disabled"]

@@ -1,0 +1,13 @@
+[package]
+name = "xmessage"
+version = "1.0.7"
+about = "xorg apps xmessage"
+
+[sources]
+"xmessage-1.0.7.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xmessage-1.0.7.tar.xz" }
+
+[dependencies]
+libxaw = "*"
+
+[build-dependencies]
+util-macros = "*"

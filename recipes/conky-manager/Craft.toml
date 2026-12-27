@@ -1,0 +1,26 @@
+[package]
+name = "conky-manager"
+version = "2.7"
+about = "GUI for managing conky config files with options to browse and edit themes"
+
+[dependencies]
+conky = "*"
+cairo = "*"
+desktop-file-utils = "*"
+gtk3 = "*"
+imagemagick = "*"
+json-glib = "*"
+libgee = "*"
+p7zip = "*"
+rsync = "*"
+psmisc = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make
+make DESTDIR={install_dir} install
+'''

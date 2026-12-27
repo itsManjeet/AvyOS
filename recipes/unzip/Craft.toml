@@ -1,0 +1,20 @@
+[package]
+name = "unzip"
+version = "6.0"
+about = "ZIP extraction utilities"
+
+[sources]
+"unzip60.tar.gz" = { uri = "https://downloads.sourceforge.net/infozip/unzip60.tar.gz" }
+"unzip-6.0-consolidated_fixes-1.patch" = { path = "unzip-6.0-consolidated_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "/MANDIR =/s#)/#)/share/#" unix/Makefile
+
+make -f unix/Makefile generic prefix=/usr CC='gcc -std=gnu89'
+make -f unix/Makefile prefix={install_dir}/usr install
+'''

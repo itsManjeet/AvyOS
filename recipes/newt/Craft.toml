@@ -1,0 +1,22 @@
+[package]
+name = "newt"
+version = "0.52.24"
+about = "Library for color text mode, widget based user interfaces"
+
+[sources]
+"newt-0.52.24.tar.gz" = { uri = "https://releases.pagure.org/newt/newt-0.52.24.tar.gz" }
+
+[dependencies]
+popt = "*"
+slang = "*"
+
+[build-configuration]
+configure = ["--with-gpm-support"]
+install = '''
+cp -rap {install_dir}/{install_dir}/usr {install_dir}/
+rm -rf {install_dir}/{install_dir}
+'''
+# pre-script: sed -e '/install -m 644 $(LIBNEWT)/ s/^/#/' \
+# pre-script:   -e '/$(LIBNEWT):/,/rv/ s/^/#/'          \
+# pre-script:   -e 's/$(LIBNEWT)/$(LIBNEWTSH)/g'        \
+# pre-script:   -i Makefile.in

@@ -1,0 +1,10 @@
+[package]
+name = "libuv"
+version = "1.52.1"
+about = "Multi-platform support library with a focus on asynchronous I/O"
+
+[sources]
+"libuv-v1.52.1.tar.gz" = { uri = "https://dist.libuv.org/dist/v1.52.1/libuv-v1.52.1.tar.gz" }
+
+[dependencies]
+libc = "*"

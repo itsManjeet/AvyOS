@@ -1,0 +1,25 @@
+[package]
+name = "firmware"
+version = "20240220"
+about = "Firmware files for Linux"
+
+[sources]
+"linux-firmware-20240220.tar.gz" = { uri = "https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20260309/linux-firmware-20240220.tar.gz" }
+
+[build-dependencies]
+rdfind = "*"
+parallel = "*"
+
+[host-dependencies]
+zstd = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make DESTDIR={install_dir}/usr FIRMWARE=/usr/lib/firmware install-zst
+
+for i in netronome mellanox libertas mwl8k mlwwifi mrvl qcom a300_* liquidio qlogic qed ql2???_* c{b,t,t2}fw-* bnx2x* ; do
+  rm -rf {install_dir}/usr/lib/firmware/$i
+done
+'''
+env = { ZSTD_CLEVEL = "19" }

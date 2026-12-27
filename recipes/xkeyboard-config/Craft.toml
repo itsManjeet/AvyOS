@@ -1,0 +1,17 @@
+[package]
+name = "xkeyboard-config"
+version = "2.47"
+about = "Keyboard configuration database for the X Window System"
+
+[sources]
+"xkeyboard-config-2.47.tar.xz" = { uri = "https://xorg.freedesktop.org/archive/individual/data/xkeyboard-config/xkeyboard-config-2.47.tar.xz" }
+
+[dependencies]
+xkbcomp = "*"
+
+[build-dependencies]
+libxslt = "*"
+
+[host-dependencies]
+meson = "*"
+python = "*"

@@ -1,0 +1,14 @@
+[package]
+name = "libnvme"
+version = "1.16.1"
+about = "Library which provides type definitions for NVMe specification structures, enumerations, and bit fields, helper functions to construct, dispatch, and decode commands and payloads, and utilities to connect, scan, and manage NVMe devices on a Linux system"
+
+[sources]
+"libnvme-1.16.1.tar.gz" = { uri = "https://github.com/linux-nvme/libnvme/archive/refs/tags/v1.16.1/libnvme-1.16.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+dbus = "*"
+keyutils = "*"
+swig = "*"
+json-c = "*"

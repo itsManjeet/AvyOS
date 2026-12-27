@@ -1,0 +1,15 @@
+[package]
+name = "iptables"
+version = "1.8.13"
+about = "Linux kernel packet control tool (using legacy interface)"
+
+[sources]
+"iptables-1.8.13.tar.xz" = { uri = "https://www.netfilter.org/pub/iptables/iptables-1.8.13.tar.xz" }
+
+[dependencies]
+bash = "*"
+libcap = "*"
+libtool = "*"
+
+[build-configuration]
+configure = ["--disable-nftables", "--enable-libipq"]

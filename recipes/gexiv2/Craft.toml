@@ -1,0 +1,17 @@
+[package]
+name = "gexiv2"
+version = "0.16.0"
+about = "GObject-based wrapper around the Exiv2 library"
+
+[sources]
+"gexiv2-0.16.0.tar.xz" = { uri = "https://download.gnome.org/sources/gexiv2/0.16/gexiv2-0.16.0.tar.xz" }
+
+[dependencies]
+exiv2 = "*"
+python-gobject = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]

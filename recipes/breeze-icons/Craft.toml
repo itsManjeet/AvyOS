@@ -1,0 +1,16 @@
+[package]
+name = "breeze-icons"
+version = "6.0.5"
+about = "KF5 breeze-icons"
+
+[sources]
+"breeze-icons-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/breeze-icons-6.0.5.tar.xz" }
+
+[dependencies]
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

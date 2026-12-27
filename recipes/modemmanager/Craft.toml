@@ -1,0 +1,19 @@
+[package]
+name = "modemmanager"
+version = "1.24.2"
+about = "A unified high level API for communicating with mobile broadband modems, regardless of the protocol used to communicate with the actual device"
+
+[sources]
+"ModemManager-1.24.2.tar.xz" = { uri = "https://www.freedesktop.org/software/ModemManager/ModemManager-1.24.2.tar.xz" }
+
+[dependencies]
+libgudev = "*"
+polkit = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--with-systemd-journal", "--with-systemd-suspend-resume", "--without-mbim", "--without-qmi", "--disable-static"]

@@ -1,0 +1,19 @@
+[package]
+name = "xdg-desktop-portal"
+version = "1.20.4"
+about = "Desktop integration portals for sandboxed apps"
+
+[sources]
+"xdg-desktop-portal-1.20.4.tar.xz" = { uri = "https://github.com/flatpak/xdg-desktop-portal/releases/download/1.20.4/xdg-desktop-portal-1.20.4.tar.xz" }
+
+[dependencies]
+fuse = "*"
+glib = "*"
+pipewire = "*"
+libportal = "*"
+flatpak = "*"
+geoclue = "*"
+rtkit = "*"
+
+[build-configuration]
+configure = ["-Dtests=disabled"]

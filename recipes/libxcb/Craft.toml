@@ -1,0 +1,23 @@
+[package]
+name = "libxcb"
+version = "1.17.0"
+about = "X11 client-side library"
+
+[sources]
+"libxcb-1.17.0.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libxcb-1.17.0.tar.xz" }
+
+[dependencies]
+libxau = "*"
+libxdmcp = "*"
+xcb-proto = "*"
+
+[build-dependencies]
+libxslt = "*"
+util-macros = "*"
+
+[host-dependencies]
+python = "*"
+pkg-config = "*"
+
+[build-configuration]
+# pre-script: rm autogen.sh

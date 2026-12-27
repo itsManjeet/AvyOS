@@ -1,0 +1,10 @@
+[package]
+name = "libsigc++2.12"
+version = "2.12.1"
+about = "A typesafe callback system for standard C++"
+
+[sources]
+"libsigc++-2.12.1.tar.xz" = { uri = "https://download.gnome.org/sources/libsigc++/2.12/libsigc++-2.12.1.tar.xz" }
+
+[dependencies]
+libc = "*"

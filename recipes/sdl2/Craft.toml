@@ -1,0 +1,16 @@
+[package]
+name = "sdl2"
+version = "2.32.66"
+about = "Simple DirectMedia Layer Version 2"
+
+[sources]
+"sdl2-compat-2.32.66.tar.gz" = { uri = "https://www.libsdl.org/release/sdl2-compat-2.32.66.tar.gz" }
+
+[dependencies]
+sdl3 = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_SKIP_INSTALL_RPATH=ON", "-DSDL2COMPAT_STATIC=OFF", "-DSDL2COMPAT_TESTS=OFF", "-W", "no-dev"]

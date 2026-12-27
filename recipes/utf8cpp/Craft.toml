@@ -1,0 +1,13 @@
+[package]
+name = "utf8cpp"
+version = "4.0.5"
+about = "UTF-8 with C++ in a Portable Way"
+
+[sources]
+"utf8cpp-4.0.5.tar.gz" = { uri = "https://github.com/nemtrif/utfcpp/archive/v4.0.5/utf8cpp-4.0.5.tar.gz" }
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DUTF8_TESTS=OFF"]

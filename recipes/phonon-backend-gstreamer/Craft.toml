@@ -1,0 +1,18 @@
+[package]
+name = "phonon-backend-gstreamer"
+version = "4.10.0"
+about = "Phonon backend which utilizes the GStreamer media framework"
+
+[sources]
+"phonon-backend-gstreamer-4.10.0.tar.xz" = { uri = "https://download.kde.org/stable/phonon/phonon-backend-gstreamer/4.10.0/phonon-backend-gstreamer-4.10.0.tar.xz" }
+
+[dependencies]
+gstreamer = "*"
+libxml2 = "*"
+phonon = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release"]

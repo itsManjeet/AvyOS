@@ -1,0 +1,14 @@
+[package]
+name = "libxcomposite"
+version = "0.4.7"
+about = "X11 composite extension library"
+
+[sources]
+"libXcomposite-0.4.7.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXcomposite-0.4.7.tar.xz" }
+
+[dependencies]
+libxfixes = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"

@@ -1,0 +1,47 @@
+[package]
+name = "wob"
+version = "0.16"
+about = "A lightweight overlay volume/backlight/progress/anything bar for Wayland"
+
+[sources]
+"wob-0.16.tar.gz" = { uri = "https://github.com/francma/wob/releases/download/0.16/wob-0.16.tar.gz" }
+
+[dependencies]
+inih = "*"
+wayland = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Db_ndebug=true"]
+install = '''
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/systemd/user/wob.service << "EOF"
+[Unit]
+Description=A lightweight overlay volume/backlight/progress/anything bar for Wayland
+Documentation=man:wob(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+StandardInput=socket
+ExecStart=/usr/bin/wob
+
+[Install]
+WantedBy=graphical-session.target
+EOF
+
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/systemd/user/wob.socket << "EOF"
+[Socket]
+ListenFIFO=%t/wob.sock
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target
+EOF
+'''

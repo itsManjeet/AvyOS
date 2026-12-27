@@ -1,0 +1,20 @@
+[package]
+name = "iio-sensor-proxy"
+version = "3.9"
+about = "IIO accelerometer sensor to input device proxy"
+
+[sources]
+"iio-sensor-proxy-3.9.tar.gz" = { uri = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/archive/3.9/iio-sensor-proxy-3.9.tar.gz" }
+
+[dependencies]
+gtk3 = "*"
+libgudev = "*"
+systemd = "*"
+polkit = "*"
+python-gobject = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Dsystemdsystemunitdir=/usr/lib/systemd/system", "-Dudevrulesdir=/usr/lib/udev/rules.d", "--sysconfdir=/usr/share"]

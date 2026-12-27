@@ -1,0 +1,26 @@
+[package]
+name = "fluent-gtk-theme"
+version = "2025-04-17"
+about = "A Fluent design theme for GNOME/GTK based desktop environment"
+
+[dependencies]
+librsvg = "*"
+
+[build-dependencies]
+sassc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d {install_dir}/usr/share/themes
+./install.sh            \
+  --name fluent         \
+  --theme all           \
+  --color light dark    \
+  --size standard       \
+  --icon simple         \
+  --libadwaita          \
+  --tweaks float        \
+  --tweaks round        \
+  --dest {install_dir}/usr/share/themes
+'''

@@ -1,0 +1,15 @@
+[package]
+name = "opus"
+version = "1.6.1"
+about = "A lossy audio compression format developed by the Internet Engineering Task Force"
+
+[sources]
+"opus-1.6.1.tar.gz" = { uri = "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "meson"
+configure = ["-Dasm=disabled", "-Dcustom-modes=true", "-Ddeep-plc=enabled", "-Ddred=enabled", "-Dosce=enabled"]
+install = "install -Dt {install_dir}/usr/share/alocal -m644 opus.m4"

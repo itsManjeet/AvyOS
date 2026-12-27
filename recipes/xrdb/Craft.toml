@@ -1,0 +1,14 @@
+[package]
+name = "xrdb"
+version = "1.2.2"
+about = "xorg apps xrdb"
+
+[sources]
+"xrdb-1.2.2.tar.xz" = { uri = "https://www.x.org/pub/individual/app/xrdb-1.2.2.tar.xz" }
+
+[dependencies]
+libx11 = "*"
+libxmu = "*"
+
+[build-dependencies]
+util-macros = "*"

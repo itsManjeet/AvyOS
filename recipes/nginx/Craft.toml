@@ -1,0 +1,53 @@
+[package]
+name = "nginx"
+version = "1.30.0"
+about = "Lightweight HTTP server and IMAP/POP3 proxy server"
+
+[sources]
+"nginx-1.30.0.tar.gz" = { uri = "https://nginx.org/download/nginx-1.30.0.tar.gz" }
+
+[dependencies]
+geoip = "*"
+libxcrypt = "*"
+mailcap = "*"
+openssl = "*"
+pcre2 = "*"
+zlib = "*"
+
+[build-dependencies]
+mercurial = "*"
+
+[build-configuration]
+configure = ["--conf-path=/etc/nginx/nginx.conf", "--sbin-path=/usr/bin/nginx", "--pid-path=/run/nginx.pid", "--lock-path=/run/lock/nginx.lock", "--user=http", "--group=http", "--http-log-path=/var/log/nginx/access.log", "--error-log-path=stderr", "--http-client-body-temp-path=/var/lib/nginx/client-body", "--http-proxy-temp-path=/var/lib/nginx/proxy", "--http-fastcgi-temp-path=/var/lib/nginx/fastcgi", "--http-scgi-temp-path=/var/lib/nginx/scgi", "--http-uwsgi-temp-path=/var/lib/nginx/uwsgi", "--with-compat", "--with-debug", "--with-file-aio", "--with-http_addition_module", "--with-http_auth_request_module", "--with-http_dav_module", "--with-http_degradation_module", "--with-http_flv_module", "--with-http_geoip_module", "--with-http_gunzip_module", "--with-http_gzip_static_module", "--with-http_mp4_module", "--with-http_realip_module", "--with-http_secure_link_module", "--with-http_slice_module", "--with-http_ssl_module", "--with-http_stub_status_module", "--with-http_sub_module", "--with-http_v2_module", "--with-mail", "--with-mail_ssl_module", "--with-pcre-jit", "--with-stream", "--with-stream_geoip_module", "--with-stream_realip_module", "--with-stream_ssl_module", "--with-stream_ssl_preread_module", "--with-threads"]
+install = '''
+sed -e 's|\<user\s\+\w\+;|user http;|g' \
+    -e '44s|html|/usr/share/nginx/html|' \
+    -e '54s|html|/usr/share/nginx/html|' \
+    -i "{install_dir}"/etc/nginx/nginx.conf
+
+rm {install_dir}/etc/nginx/*.default
+rm {install_dir}/etc/nginx/mime.types
+
+install -d {install_dir}/var/lib/nginx
+install -dm700 {install_dir}/var/lib/nginx/proxy
+
+chmod 755 {install_dir}/var/log/nginx
+chown root:root {install_dir}/var/log/nginx
+
+install -d {install_dir}/usr/share/nginx
+mv {install_dir}/etc/nginx/html/ {install_dir}/usr/share/nginx
+
+#install -Dm644 /external/logrotate {install_dir}/etc/logrotate.d/nginx
+#install -Dm644 /external/nginx.service {install_dir}/usr/lib/systemd/system/nginx.service
+install -Dm644 LICENSE {install_dir}/usr/share/licenses/nginx/LICENSE
+
+rmdir {install_dir}/run
+
+install -d {install_dir}/usr/share/man/man8/
+gzip -9c man/nginx.8 > {install_dir}/usr/share/man/man8/nginx.8.gz
+
+for i in ftdetect ftplugin indent syntax; do
+install -Dm644 contrib/vim/$i/nginx.vim \
+  "{install_dir}/usr/share/vim/vimfiles/$i/nginx.vim"
+done
+'''

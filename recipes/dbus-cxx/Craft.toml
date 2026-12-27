@@ -1,0 +1,17 @@
+[package]
+name = "dbus-cxx"
+version = "2.6.0"
+about = "A C++ wrapper for dbus"
+
+[dependencies]
+dbus = "*"
+glibmm = "*"
+"libsigc++" = "*"
+popt = "*"
+
+[host-dependencies]
+cmake = "*"
+make = "*"
+
+[build-configuration]
+configure = ["-DENABLE_GLIBMM=ON"]

@@ -1,0 +1,30 @@
+[package]
+name = "colord"
+version = "1.4.8"
+about = "A system service that makes it easy to manage, install, and generate color\nprofiles"
+
+[sources]
+"colord-1.4.8.tar.xz" = { uri = "https://www.freedesktop.org/software/colord/releases/colord-1.4.8.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+lcms = "*"
+polkit = "*"
+sqlite = "*"
+libgudev = "*"
+libgusb = "*"
+systemd = "*"
+
+[host-dependencies]
+gtk-doc = "*"
+gobject-introspection = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Ddaemon_user=colord", "-Dvapi=true", "-Dsystemd=true", "-Dlibcolordcompat=true", "-Dargyllcms_sensor=false", "-Dbash_completion=false", "-Ddocs=true", "-Dman=false"]
+install = '''
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/colord.conf << "EOF"
+u colord - "Color Management Daemon" /var/lib/colord
+EOF
+'''

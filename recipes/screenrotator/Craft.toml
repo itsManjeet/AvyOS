@@ -1,0 +1,15 @@
+[package]
+name = "screenrotator"
+version = "2200"
+about = "Automatic screen rotation daemon for X11"
+
+[dependencies]
+libxi = "*"
+libxrandr = "*"
+qt = "*"
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release"]

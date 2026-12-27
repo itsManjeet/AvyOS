@@ -1,0 +1,22 @@
+[package]
+name = "wireplumber"
+version = "0.5.14"
+about = "A session and policy manager for Pipewire"
+
+[sources]
+"wireplumber-0.5.14.tar.bz2" = { uri = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.14/wireplumber-0.5.14.tar.bz2" }
+
+[dependencies]
+glib = "*"
+systemd = "*"
+pipewire = "*"
+lua = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Dsystem-lua=true"]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/systemd/user-preset/wireplumber.conf << "EOF"
+enable wireplumber.socket
+EOF
+'''

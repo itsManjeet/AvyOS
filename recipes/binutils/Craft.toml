@@ -1,0 +1,34 @@
+[package]
+name = "binutils"
+version = "2.46.0"
+release = "2"
+about = "A linker, an assembler, and other tools for handling object files"
+
+[sources]
+"binutils-2.46.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/binutils/binutils-2.46.0.tar.xz" }
+
+[dependencies]
+zlib = "*"
+libelf = "*"
+zstd = "*"
+
+[build-configuration]
+configure = ["--with-lib-path=/usr/lib", "--with-bugurl=https://github.com/itsmanjeet/avyos/issues", "--enable-cet", "--enable-colored-disassembly", "--enable-default-execstack=no", "--enable-deterministic-archives", "--enable-gold", "--enable-install-libiberty", "--enable-ld=default", "--enable-new-dtags", "--enable-pgo-build=lto", "--enable-plugins", "--enable-relro", "--enable-shared", "--enable-targets=x86_64-pep,bpf-unknown-none", "--enable-threads", "--disable-gdb", "--disable-gdbserver", "--disable-libdecnumber", "--disable-readline", "--disable-sim", "--disable-werror", "--with-pic", "--with-system-zlib"]
+install = '''
+install -m644 {src_dir}/libiberty/libiberty.a {install_dir}/usr/lib/
+
+rm -fv {install_dir}/usr/share/man/man1/{dlltool,windres,windmc}*
+
+rm -fv {install_dir}/usr/lib/lib{bfd,opcodes}.so
+
+tee "{install_dir}/usr/lib/libbfd.so" << EOS
+/* GNU ld script */
+INPUT( /usr/lib/libbfd.a -lsframe -liberty -lz -lzstd -ldl )
+EOS
+
+tee "{install_dir}/usr/lib/libopcode.so" << EOS
+/* GNU ld script */
+INPUT( /usr/lib/libopcodes.a -lbfd )
+EOS
+'''
+# pre-script: sed -i '/^development=/s/true/false/' bfd/development.sh

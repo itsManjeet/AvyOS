@@ -1,0 +1,26 @@
+[package]
+name = "lxcfs"
+version = "7.0.0"
+about = "FUSE filesystem for LXC"
+
+[sources]
+"lxcfs-7.0.0.tar.gz" = { uri = "https://linuxcontainers.org/downloads/lxcfs/lxcfs-7.0.0.tar.gz" }
+
+[dependencies]
+dbus-glib = "*"
+fuse = "*"
+libnih = "*"
+lxc = "*"
+
+[build-dependencies]
+python-jinja2 = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["-Ddocs=false"]
+install = '''
+mkdir -p {install_dir}/var/lib/lxcfs
+# install -v -D -m 0644 /external/lxcfs/lxcfs.service -t {install_dir}/usr/lib/systemd/system
+'''

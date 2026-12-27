@@ -1,0 +1,15 @@
+[package]
+name = "libgudev"
+version = "238"
+about = "GObject bindings for libudev."
+
+[sources]
+"libgudev-238.tar.xz" = { uri = "https://download.gnome.org/sources/libgudev/238/libgudev-238.tar.xz" }
+
+[dependencies]
+glib = "*"
+systemd = "*"
+gobject-introspection = "*"
+
+[host-dependencies]
+meson = "*"

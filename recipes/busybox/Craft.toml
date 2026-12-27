@@ -1,0 +1,57 @@
+[package]
+name = "busybox"
+version = "1.37.0"
+about = "The Swiss Army Knife of Embedded Linux"
+
+[sources]
+"busybox-1.37.0.tar.bz2" = { uri = "https://busybox.net/downloads/busybox-1.37.0.tar.bz2" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+static = { default = "OFF" }
+
+[build-configuration]
+inherit = "script"
+build = """
+set -e
+TARGET="{target}"
+case "$TARGET" in
+  aarch64-*|arm64-*) ARCH=arm64 ;;
+  x86_64-*|amd64-*)  ARCH=x86_64 ;;
+  "")                ARCH="$(uname -m | sed 's/aarch64/arm64/')" ;;
+  *)                 echo "unsupported target: $TARGET" >&2; exit 1 ;;
+esac
+
+CC_CMD="clang ${TARGET:+--target=$TARGET} --sysroot={sysroot} -B{sysroot}/lib -fuse-ld=lld -isystem {sysroot}/include"
+MAKE_FLAGS="O={build_dir} ARCH=$ARCH HOSTCC=clang AR=llvm-ar RANLIB=llvm-ranlib LD=ld.lld NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
+
+if [ ! -f "{build_dir}/.config" ]; then
+  make -C "{src_dir}" $MAKE_FLAGS defconfig
+  sed -i 's/^CONFIG_TC=y/# CONFIG_TC is not set/' "{build_dir}/.config"
+  if [ "$ARCH" != "x86_64" ]; then
+    sed -i 's/^CONFIG_SHA1_HWACCEL=y/# CONFIG_SHA1_HWACCEL is not set/' "{build_dir}/.config"
+    sed -i 's/^CONFIG_SHA256_HWACCEL=y/# CONFIG_SHA256_HWACCEL is not set/' "{build_dir}/.config"
+  fi
+  sed -i 's/^CONFIG_EXTRA_LDLIBS=.*/CONFIG_EXTRA_LDLIBS="compiler_rt"/' "{build_dir}/.config"
+  sed -i 's|^CONFIG_SYSROOT=.*|CONFIG_SYSROOT="{sysroot}"|' "{build_dir}/.config"
+  sed -i 's|^CONFIG_PREFIX=.*|CONFIG_PREFIX="{install_dir}/usr"|' "{build_dir}/.config"
+  yes "" | make -C "{src_dir}" $MAKE_FLAGS oldconfig >/dev/null
+fi
+
+if [ "${CRAFT_FEATURE_STATIC:-1}" = "1" ]; then
+  sed -i 's/^# CONFIG_STATIC is not set/CONFIG_STATIC=y/' "{build_dir}/.config"
+else
+  sed -i 's/^CONFIG_STATIC=y/# CONFIG_STATIC is not set/' "{build_dir}/.config"
+fi
+
+make -C "{src_dir}" $MAKE_FLAGS CC="$CC_CMD" LDFLAGS="-L{sysroot}/usr/lib -L{sysroot}/lib" -j{jobs}
+install -v -D -m 0755 "{build_dir}/"busybox "{install_dir}/usr/bin/busybox"
+ln -sfv busybox "{install_dir}/usr/bin/sh"
+"""

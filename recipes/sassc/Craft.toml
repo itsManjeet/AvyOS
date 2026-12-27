@@ -1,0 +1,13 @@
+[package]
+name = "sassc"
+version = "3.6.2"
+about = "A CSS pre-processor language"
+
+[sources]
+"sassc-3.6.2.tar.gz" = { uri = "https://github.com/sass/sassc/archive/3.6.2/sassc-3.6.2.tar.gz" }
+
+[dependencies]
+libsass = "*"
+
+[build-configuration]
+# pre-script: autoreconf -fi

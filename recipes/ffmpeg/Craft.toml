@@ -1,0 +1,58 @@
+[package]
+name = "ffmpeg"
+version = "8.1.1"
+about = "A solution to record, convert and stream audio and video"
+
+[sources]
+"ffmpeg-8.1.1.tar.xz" = { uri = "https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz" }
+
+[dependencies]
+libass = "*"
+fdk-aac = "*"
+freetype = "*"
+lame = "*"
+libtheora = "*"
+libvorbis = "*"
+libvpx = "*"
+opus = "*"
+x264 = "*"
+x265 = "*"
+alsa-lib = "*"
+libva = "*"
+libvdpau = "*"
+pulseaudio = "*"
+sdl2 = "*"
+
+[host-dependencies]
+yasm = "*"
+texinfo = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "s/-lflite\"/-lflite -lasound\"/" configure
+
+./configure --prefix=/usr \
+  --enable-gpl \
+  --enable-version3 \
+  --disable-static \
+  --enable-shared \
+  --disable-debug \
+  --enable-libass \
+  --enable-libfreetype \
+  --enable-libmp3lame \
+  --enable-libopus \
+  --enable-libtheora \
+  --enable-libvorbis \
+  --enable-libvpx \
+  --enable-libx264 \
+  --enable-libx265 \
+  --enable-libpulse
+
+make ${MAKEFLAGS}
+
+make install DESTDIR={install_dir}
+
+# enable qt-faststart
+gcc tools/qt-faststart.c -o {install_dir}/usr/bin/qt-faststart
+'''

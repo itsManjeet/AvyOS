@@ -1,0 +1,24 @@
+[package]
+name = "locales"
+version = "0.0.1"
+about = "Locale cache"
+
+[build-dependencies]
+libc = "*"
+bash = "*"
+
+[host-dependencies]
+gzip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/lib/locale
+
+grep -v -e "C.UTF-8" /usr/share/i18n/SUPPORTED | xargs -n 2 bash -c ' echo "Generating ${0}"; \
+  localedef --prefix={install_dir} -i ${0%%.*} -f ${1} ${0}'
+
+install -v -D -m 0644 /dev/stdin  {install_dir}/etc/locale.conf << "EOF"
+LANG=en_IN.utf8
+EOF
+'''

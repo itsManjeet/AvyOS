@@ -1,0 +1,11 @@
+[package]
+name = "glibmm"
+version = "2.88.0"
+about = "A set of C++ bindings for GLib"
+
+[sources]
+"glibmm-2.88.0.tar.xz" = { uri = "https://download.gnome.org/sources/glibmm/2.88/glibmm-2.88.0.tar.xz" }
+
+[dependencies]
+glib = "*"
+"libsigc++" = "*"

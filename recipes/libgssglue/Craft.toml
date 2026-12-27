@@ -1,0 +1,20 @@
+[package]
+name = "libgssglue"
+version = "0.9"
+about = "Exports a gssapi interface which calls other random gssapi libraries"
+
+[sources]
+"libgssglue-0.9.tar.gz" = { uri = "http://www.citi.umich.edu/projects/nfsv4/linux/libgssglue/libgssglue-0.9.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+autoconf = "*"
+pkg-config = "*"
+
+[build-configuration]
+install = '''
+# install -D -m 0644 /external/gssapi_mech.conf -t {install_dir}/etc/
+install -D -m 0644 COPYING {install_dir}/usr/share/doc/libgssglue/LICENSE
+'''

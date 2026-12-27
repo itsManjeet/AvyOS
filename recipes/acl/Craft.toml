@@ -1,0 +1,13 @@
+[package]
+name = "acl"
+version = "2.3.2"
+about = "Utilities to administer Access Control Lists"
+
+[sources]
+"acl-2.3.2.tar.xz" = { uri = "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.xz" }
+
+[dependencies]
+attr = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

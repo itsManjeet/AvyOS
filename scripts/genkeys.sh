@@ -10,7 +10,7 @@ fi
 
 SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-SIGN_KEYS_DIR="${REPO_ROOT}/external/sign-keys"
+SIGN_KEYS_DIR="${REPO_ROOT}/keys"
 
 # Ensure output directory exists
 mkdir -p "$SIGN_KEYS_DIR"

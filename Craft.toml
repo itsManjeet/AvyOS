@@ -1,0 +1,13 @@
+[workspace]
+members = ["recipes/*"]
+
+[providers]
+libc = "musl"
+"libc++" = "libcxx"
+linux-headers = "linux-headers"
+compiler_rt = "compiler_rt"
+
+[features]
+static = false
+shared = true
+musl = true

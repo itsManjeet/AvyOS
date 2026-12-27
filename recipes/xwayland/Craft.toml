@@ -1,0 +1,24 @@
+[package]
+name = "xwayland"
+version = "24.1.11"
+about = "Xorg server running on top of the wayland server"
+
+[sources]
+"xwayland-24.1.11.tar.xz" = { uri = "https://www.x.org/pub/individual/xserver/xwayland-24.1.11.tar.xz" }
+
+[dependencies]
+libxcvt = "*"
+pixman = "*"
+font-util = "*"
+libxkbfile = "*"
+libxfont2 = "*"
+libepoxy = "*"
+libtirpc = "*"
+mesa = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-Dxkb_output_dir=/var/lib/xkb"]
+# pre-script: sed -i '/install_man/,$d' meson.build

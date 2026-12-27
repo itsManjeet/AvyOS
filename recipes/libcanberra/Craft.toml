@@ -1,0 +1,18 @@
+[package]
+name = "libcanberra"
+version = "0.3"
+about = "A small and lightweight implementation of the XDG Sound Theme Specification"
+
+[sources]
+"libcanberra-0.3.tar.xz" = { uri = "http://0pointer.de/lennart/projects/libcanberra/libcanberra-0.3.tar.xz" }
+"libcanberra-0.3-wayland-1.patch" = { uri = "https://www.linuxfromscratch.org/patches/blfs/svn/libcanberra-0.3-wayland-1.patch" }
+
+[dependencies]
+alsa-lib = "*"
+libvorbis = "*"
+gstreamer = "*"
+gtk3 = "*"
+pulseaudio = "*"
+
+[build-configuration]
+configure = ["--disable-oss", "--disable-gtk"]

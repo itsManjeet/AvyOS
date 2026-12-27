@@ -1,0 +1,25 @@
+[package]
+name = "glslang"
+version = "16.3.0"
+about = "OpenGL and OpenGL ES shader front end and validator"
+
+[sources]
+"16.3.0.tar.gz" = { uri = "https://github.com/KhronosGroup/glslang/archive/16.3.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+spirv-tools = "*"
+
+[build-dependencies]
+spirv-headers = "*"
+
+[host-dependencies]
+ninja = "*"
+cmake = "*"
+python = "*"
+
+[build-configuration]
+inherit = "cmake"
+configure = ["-DALLOW_EXTERNAL_SPIRV_TOOLS=ON", "-DBUILD_SHARED_LIBS=ON", "-DCMAKE_BUILD_TYPE=Release", "-DGLSLANG_TESTS=ON"]
+install = "[ ! -L {install_dir}/usr/bin/glslangValidator ] && ln -sv glslang {install_dir}/usr/bin/glslangValidator"
+env = { CXXFLAGS = "-march=x86-64 -mtune=generic -O2 -pipe -fstack-protector-strong -D_FORTIFY_SOURCE=2 --param=ssp-buffer-size=4 -ffat-lto-objects" }

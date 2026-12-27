@@ -1,0 +1,11 @@
+[package]
+name = "python-mako"
+version = "1.2.4"
+about = "Python module that implements hyperfast and lightweight templating for the Python platform"
+
+[sources]
+"Mako-1.2.4.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/M/Mako/Mako-1.2.4.tar.gz" }
+
+[dependencies]
+python-markupsafe = "*"
+python-setuptools = "*"

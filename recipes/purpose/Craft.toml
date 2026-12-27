@@ -1,0 +1,23 @@
+[package]
+name = "purpose"
+version = "6.2.0"
+about = "KF5 purpose"
+
+[sources]
+"purpose-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/purpose-6.2.0.tar.xz" }
+
+[dependencies]
+kirigami2 = "*"
+prison = "*"
+kio = "*"
+ki18n = "*"
+knotifications = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[host-dependencies]
+intltool = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,14 @@
+[package]
+name = "libpwquality"
+version = "1.4.5"
+about = "Package provides common functions for password quality checking and also scoring them based on their apparent randomness"
+
+[sources]
+"libpwquality-1.4.5.tar.bz2" = { uri = "https://github.com/libpwquality/libpwquality/releases/download/libpwquality-1.4.5/libpwquality-1.4.5.tar.bz2" }
+
+[dependencies]
+cracklib = "*"
+pam = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--with-securedir=/usr/lib/security", "--with-python-binary=python3"]

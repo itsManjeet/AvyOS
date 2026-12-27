@@ -1,0 +1,14 @@
+[package]
+name = "cracklib"
+version = "2.10.3"
+about = "A library used to enforce strong passwords by comparing user selected passwords to words in chosen word lists"
+
+[sources]
+"cracklib-2.10.3.tar.bz2" = { uri = "https://github.com/cracklib/cracklib/releases/download/v2.10.3/cracklib-2.10.3.tar.bz2" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+configure = ["--with-default-dict=/usr/lib/cracklib/pw_dict"]
+# pre-script: sed -i "/skipping/d" util/packer.c

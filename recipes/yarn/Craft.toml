@@ -1,0 +1,21 @@
+[package]
+name = "yarn"
+version = "4.14.1"
+about = "Fast, reliable, and secure dependency management"
+
+[sources]
+"yarn-v4.14.1.tar.gz" = { uri = "https://github.com/yarnpkg/yarn/releases/download/v4.14.1/yarn-v4.14.1.tar.gz" }
+
+[dependencies]
+nodejs = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -d -m 755 {install_dir}/usr/lib/node_modules/yarn
+cp -R * {install_dir}/usr/lib/node_modules/yarn
+
+install -d -m 755 {install_dir}/usr/bin/
+ln -s /usr/lib/node_modules/yarn/bin/yarn.js {install_dir}/usr/bin/yarn
+ln -s /usr/lib/node_modules/yarn/bin/yarnpkg.js {install_dir}/usr/bin/yarnpkg
+'''

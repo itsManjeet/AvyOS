@@ -1,0 +1,13 @@
+[package]
+name = "libxdg-basedir"
+version = "1.2.3"
+about = "An implementation of XDG base directory specifications"
+
+[sources]
+"libxdg-basedir-1.2.3.tar.gz" = { uri = "https://github.com/devnev/libxdg-basedir/archive/libxdg-basedir-1.2.3.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"

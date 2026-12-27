@@ -1,0 +1,13 @@
+[package]
+name = "libxml2-compat"
+version = "2.13.9"
+about = "Package contains libraries and utilities used for parsing XML files"
+
+[sources]
+"libxml2-v2.13.9.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.13.9/libxml2-v2.13.9.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"

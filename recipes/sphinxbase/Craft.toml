@@ -1,0 +1,16 @@
+[package]
+name = "sphinxbase"
+version = "0.8"
+about = "Common library for sphinx speech recognition"
+
+[sources]
+"sphinxbase-0.8.tar.gz" = { uri = "http://downloads.sourceforge.net/project/cmusphinx/sphinxbase/0.8/sphinxbase-0.8.tar.gz" }
+
+[dependencies]
+openblas-lapack = "*"
+pulseaudio = "*"
+python = "*"
+
+[host-dependencies]
+bison = "*"
+swig = "*"

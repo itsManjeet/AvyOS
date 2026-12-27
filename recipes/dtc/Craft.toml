@@ -1,0 +1,19 @@
+[package]
+name = "dtc"
+version = "1.7.2"
+about = "Device Tree Compiler"
+
+[sources]
+"dtc-1.7.2.tar.xz" = { uri = "https://kernel.org/pub/software/utils/dtc/dtc-1.7.2.tar.xz" }
+"dtc-1.7.2-glibc_fixes-1.patch" = { path = "dtc-1.7.2-glibc_fixes-1.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+libyaml = "*"
+
+[host-dependencies]
+meson = "*"
+swig = "*"
+
+[build-configuration]
+configure = ["-Dpython=disabled"]

@@ -1,0 +1,27 @@
+[package]
+name = "openjdk-bin"
+version = "22.0.2"
+about = "Java programming language [Binary]"
+
+[sources]
+"OpenJDK-22.0.2+9-x86_64-bin.tar.xz" = { uri = "https://anduin.linuxfromscratch.org/BLFS/OpenJDK/OpenJDK-22.0.2/OpenJDK-22.0.2+9-x86_64-bin.tar.xz" }
+
+[dependencies]
+alsa-lib = "*"
+cups = "*"
+giflib = "*"
+libx11 = "*"
+libxext = "*"
+libxrandr = "*"
+libxrender = "*"
+libxt = "*"
+libxtst = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+JAVA_HOME=/opt/openjdk-bin-22.0.2
+install -v -d -m 0755 {install_dir}/${JAVA_HOME}
+mv * {install_dir}/${JAVA_HOME}
+chown -R root:root {install_dir}/${JAVA_HOME}
+'''

@@ -1,0 +1,19 @@
+[package]
+name = "geoclue"
+version = "2.8.1"
+about = "A modular geoinformation service built on top of the D-Bus messaging system"
+
+[sources]
+"geoclue-2.8.1.tar.bz2" = { uri = "https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/2.8.1/geoclue-2.8.1.tar.bz2" }
+
+[dependencies]
+json-glib = "*"
+libsoup3 = "*"
+libnotify = "*"
+
+[host-dependencies]
+vala = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-D3g-source=false", "-Dmodem-gps-source=false", "-Dcdma-source=false", "-Dnmea-source=false"]

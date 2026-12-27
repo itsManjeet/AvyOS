@@ -1,0 +1,20 @@
+[package]
+name = "kgamma5"
+version = "5.27.7.1"
+about = "Plasma kgamma5"
+
+[sources]
+"kgamma5-5.27.7.1.tar.xz" = { uri = "https://download.kde.org/stable/plasma/5.27.7.1/kgamma5-5.27.7.1.tar.xz" }
+
+[dependencies]
+qt = "*"
+kconfig = "*"
+kconfigwidgets = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+kdoctools = "*"
+ki18n = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

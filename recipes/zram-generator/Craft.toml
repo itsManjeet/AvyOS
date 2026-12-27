@@ -1,0 +1,24 @@
+[package]
+name = "zram-generator"
+version = "1.2.1"
+about = "System unit generator for zram devices"
+
+[dependencies]
+systemd = "*"
+
+[host-dependencies]
+rustc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+make build CARGOFLAGS="--target-dir=target" NOMAN=1
+make CARGOFLAGS="--target-dir=target" DESTDIR="{install_dir}" install NOMAN=1
+install -D -m0644 /dev/stdin {install_dir}/etc/systemd/zram-generator.conf << "EOF"
+[zram0]
+host-memory-limit       = none
+zram-fraction           = 0.5
+max-zram-size           = none
+compression-algorithm  = lzo-rle
+EOF
+'''

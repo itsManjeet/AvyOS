@@ -1,0 +1,20 @@
+[package]
+name = "optipng"
+version = "7.9.1"
+about = "Compresses PNG files to smaller size without losing any information"
+
+[sources]
+"optipng-7.9.1.tar.gz" = { uri = "https://downloads.sourceforge.net/sourceforge/optipng/optipng-7.9.1.tar.gz" }
+
+[dependencies]
+libc = "*"
+libpng = "*"
+zlib = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+./configure --prefix=/usr --with-system-libs
+make ${MAKEFLAGS}
+make ${MAKEFLAGS} install DESTDIR={install_dir}
+'''

@@ -1,0 +1,20 @@
+[package]
+name = "talloc"
+version = "2.4.4"
+about = "Hierarchical pool based memory allocator with destructors"
+
+[sources]
+"talloc-2.4.4.tar.gz" = { uri = "https://www.samba.org/ftp/talloc/talloc-2.4.4.tar.gz" }
+
+[dependencies]
+libc = "*"
+libxcrypt = "*"
+
+[build-dependencies]
+docbook-xsl = "*"
+
+[host-dependencies]
+python = "*"
+
+[build-configuration]
+configure = ["--bundled-libraries=NONE", "--builtin-libraries=replace", "--enable-talloc-compat1"]

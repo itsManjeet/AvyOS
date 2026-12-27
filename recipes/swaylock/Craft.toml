@@ -1,0 +1,21 @@
+[package]
+name = "swaylock"
+version = "1.8.5"
+about = "Screen locker for wayland"
+
+[sources]
+"swaylock-1.8.5.tar.gz" = { uri = "https://github.com/swaywm/swaylock/releases/download/v1.8.5/swaylock-1.8.5.tar.gz" }
+
+[dependencies]
+cairo = "*"
+gdk-pixbuf = "*"
+libxkbcommon = "*"
+pam = "*"
+wayland = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+install = "install -D -m 0644 LICENSE -t {install_dir}/usr/share/licenses/swaylock"

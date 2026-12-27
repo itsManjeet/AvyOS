@@ -1,0 +1,10 @@
+[package]
+name = "cabextract"
+version = "1.11"
+about = "A program to extract Microsoft cabinet (.CAB) files"
+
+[sources]
+"cabextract-1.11.tar.gz" = { uri = "https://cabextract.org.uk/cabextract-1.11.tar.gz" }
+
+[dependencies]
+libc = "*"

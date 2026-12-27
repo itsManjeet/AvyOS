@@ -1,0 +1,27 @@
+[package]
+name = "iproute2"
+version = "7.0.0"
+about = "IP Routing Utilities"
+
+[sources]
+"iproute2-7.0.0.tar.gz" = { uri = "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.0.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+iptables = "*"
+libelf = "*"
+libcap = "*"
+
+[host-dependencies]
+flex = "*"
+bison = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "s/-Werror//" Makefile
+sed -i /ARPD/d Makefile
+
+make
+make SBINDIR=/usr/bin DESTDIR={install_dir} install
+'''

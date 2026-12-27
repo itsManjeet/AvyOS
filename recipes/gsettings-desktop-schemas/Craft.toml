@@ -1,0 +1,14 @@
+[package]
+name = "gsettings-desktop-schemas"
+version = "50.1"
+about = "GSettings Desktop Schemas package contains a collection of GSettings schemas for settings shared by various components of a GNOME Desktop"
+
+[sources]
+"gsettings-desktop-schemas-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/gsettings-desktop-schemas/50/gsettings-desktop-schemas-50.1.tar.xz" }
+
+[dependencies]
+glib = "*"
+gobject-introspection = "*"
+
+[build-configuration]
+# pre-script: sed -i -r "s:\"(/system):\"/org/gnome\\1:g" schemas/*.in

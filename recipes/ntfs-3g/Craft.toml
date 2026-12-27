@@ -1,0 +1,19 @@
+[package]
+name = "ntfs-3g"
+version = "2026.2.25"
+about = "A stable, read-write open source driver for NTFS partitions"
+
+[sources]
+"2026.2.25.tar.gz" = { uri = "https://github.com/tuxera/ntfs-3g/archive/refs/tags/2026.2.25.tar.gz" }
+
+[dependencies]
+fuse2 = "*"
+libgcrypt = "*"
+gnutls = "*"
+libidn2 = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--with-fuse=external", "--enable-posix-acls", "--enable-extras", "--enable-crypto", "--disable-ldconfig"]
+install = "ln -s /usr/bin/ntfs-3g {install_dir}/usr/bin/mount.ntfs"
+# pre-script: autoreconf -fiv
+# pre-script: sed -i "s|/sbin|\$(DESTDIR)//usr/bin|" {ntfsprogs,src}/Makefile.in

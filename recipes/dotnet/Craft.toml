@@ -1,0 +1,24 @@
+[package]
+name = "dotnet"
+version = "10.0.107"
+about = "Binary release of .NET"
+
+[sources]
+"dotnet-sdk-10.0.107-linux-x64.tar.gz" = { uri = "https://download.visualstudio.microsoft.com/download/pr/dc930bff-ef3d-4f6f-8799-6eb60390f5b4/1efee2a8ea0180c94aff8f15eb3af981/dotnet-sdk-10.0.107-linux-x64.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+icu = "*"
+krb5 = "*"
+openssl = "*"
+zlib = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/dotnet
+mv * {install_dir}/usr/share/dotnet/
+mkdir -p {install_dir}/usr/bin
+ln -sv /usr/share/dotnet/dotnet {install_dir}/usr/bin
+'''

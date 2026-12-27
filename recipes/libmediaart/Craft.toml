@@ -1,0 +1,15 @@
+[package]
+name = "libmediaart"
+version = "1.9.7"
+about = "Library tasked with managing, extracting and handling media art caches"
+
+[sources]
+"libmediaart-1.9.7.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/libmediaart/-/archive/1.9.7/libmediaart-1.9.7.tar.gz" }
+
+[dependencies]
+gdk-pixbuf = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+meson = "*"
+vala = "*"

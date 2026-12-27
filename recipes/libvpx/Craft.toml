@@ -1,0 +1,24 @@
+[package]
+name = "libvpx"
+version = "1.16.0"
+about = "Reference implementations of the VP8 Codec"
+
+[sources]
+"libvpx-1.16.0.tar.gz" = { uri = "https://github.com/webmproject/libvpx/archive/v1.16.0/libvpx-1.16.0.tar.gz" }
+
+[host-dependencies]
+yasm = "*"
+which = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i "s/cp -p/cp/" build/make/Makefile
+
+./configure --prefix=/usr  \
+  --enable-shared \
+  --disable-static
+
+make ${MAKEFLAGS}
+make install DESTDIR={install_dir}
+'''

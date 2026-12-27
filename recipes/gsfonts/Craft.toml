@@ -1,0 +1,18 @@
+[package]
+name = "gsfonts"
+version = "20200910"
+about = "URW++ base 35 font set"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -vDm 644 fonts/*.otf -t "{install_dir}/usr/share/fonts/gsfonts"
+install -vDm 644 appstream/*.xml -t "{install_dir}/usr/share/metainfo"
+
+install -vdm 755 "{install_dir}/usr/share/fontconfig/conf.default/"
+for _config in fontconfig/*.conf; do
+  _config_path="{install_dir}/usr/share/fontconfig/conf.avail/69-${_config##*/}"
+  install -vDm 644 "${_config}" "${_config_path}"
+  ln -srt "{install_dir}/usr/share/fontconfig/conf.default/" "${_config_path}"
+done
+'''

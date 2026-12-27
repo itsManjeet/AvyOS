@@ -1,0 +1,20 @@
+[package]
+name = "i3blocks"
+version = "1.5"
+about = "Define blocks for your i3bar status line"
+
+[sources]
+"i3blocks-1.5-fix-Makefile-bash-completion-dependency.patch" = { path = "i3blocks-1.5-fix-Makefile-bash-completion-dependency.patch", patch = true, strip = 1 }
+"i3blocks.conf" = { path = "i3blocks.conf", extract = false }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "autotools"
+install = '''
+install -vDm 0644 /external/i3blocks/i3blocks.conf -t {install_dir}/etc/
+for script in audio battery network ; do
+  install -vDm 0755 /external/i3blocks/${script}.sh -t {install_dir}/usr/lib/i3blocks/
+done
+'''

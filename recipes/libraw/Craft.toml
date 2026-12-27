@@ -1,0 +1,14 @@
+[package]
+name = "libraw"
+version = "0.22.1"
+about = "A library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)"
+
+[sources]
+"LibRaw-0.22.1.tar.gz" = { uri = "https://www.libraw.org/data/LibRaw-0.22.1.tar.gz" }
+
+[dependencies]
+jasper = "*"
+lcms = "*"
+
+[build-configuration]
+# pre-script: autoreconf -fi

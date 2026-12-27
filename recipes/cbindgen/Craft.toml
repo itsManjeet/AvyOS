@@ -1,0 +1,14 @@
+[package]
+name = "cbindgen"
+version = "0.29.2"
+release = "3"
+about = "Cbindgen can be used to generate C bindings for Rust code"
+
+[sources]
+"cbindgen-0.29.2.tar.gz" = { uri = "https://github.com/eqrion/cbindgen/archive/v0.29.2/cbindgen-0.29.2.tar.gz" }
+
+[dependencies]
+rustc = "*"
+
+[build-configuration]
+install = "install -v -D -m 0755 target/release/cbindgen -t {install_dir}/usr/bin"

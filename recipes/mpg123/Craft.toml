@@ -1,0 +1,11 @@
+[package]
+name = "mpg123"
+version = "1.33.5"
+about = "Package contains a console-based MP3 player."
+
+[sources]
+"mpg123-1.33.5.tar.bz2" = { uri = "https://downloads.sourceforge.net/mpg123/mpg123-1.33.5.tar.bz2" }
+
+[dependencies]
+alsa-lib = "*"
+pulseaudio = "*"

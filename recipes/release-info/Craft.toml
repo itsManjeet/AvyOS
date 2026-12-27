@@ -1,0 +1,29 @@
+[package]
+name = "release-info"
+version = "0.0.0"
+release = "2"
+about = "avyos Release information"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/etc
+
+cat > {install_dir}/etc/os-release <<EOF
+NAME="avyos GNU/Linux"
+VERSION=%{channel}
+ID=avyos
+PRETTY_NAME="avyos GNU/Linux"
+VERSION_CODENAME="%{channel}"
+IMAGE_VERSION="0.0.0"
+EOF
+
+cat > {install_dir}/etc/lsb-release <<EOF
+DISTRIB_ID="avyos GNU/Linux"
+DISTRIB_RELEASE="0.0.0 %{channel}"
+DISTRIB_DESCRIPTION="avyos %{channel}"
+EOF
+'''

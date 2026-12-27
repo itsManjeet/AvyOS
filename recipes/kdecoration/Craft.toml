@@ -1,0 +1,17 @@
+[package]
+name = "kdecoration"
+version = "6.0.5"
+about = "Plasma kdecoration"
+
+[sources]
+"kdecoration-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/kdecoration-6.0.5.tar.xz" }
+
+[dependencies]
+kcoreaddons = "*"
+ki18n = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

@@ -1,0 +1,64 @@
+[package]
+name = "libvirt"
+version = "12.3.0"
+about = "API for controlling virtualization engines (openvz,kvm,qemu,virtualbox,xen,etc)"
+
+[sources]
+"libvirt-12.3.0.tar.xz" = { uri = "https://libvirt.org/sources/libvirt-12.3.0.tar.xz" }
+
+[dependencies]
+fuse = "*"
+gnutls = "*"
+libpciaccess = "*"
+libssh = "*"
+libxml2 = "*"
+numactl = "*"
+parted = "*"
+libnl = "*"
+polkit = "*"
+yajl = "*"
+dmidecode = "*"
+iptables = "*"
+gettext = "*"
+lvm2 = "*"
+rpcsvc-proto = "*"
+qemu = "*"
+
+[build-dependencies]
+iproute2 = "*"
+libxslt = "*"
+python-pip = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+configure = ["--libexecdir=lib/libvirt", "-Drunstatedir=/run", "-Dqemu_user=libvirt", "-Dqemu_group=libvirt", "-Dnetcf=disabled", "-Dopenwsman=disabled", "-Dapparmor=disabled", "-Dapparmor_profiles=disabled", "-Dselinux=disabled", "-Dwireshark_dissector=disabled", "-Ddriver_bhyve=disabled", "-Ddriver_hyperv=disabled", "-Ddriver_libxl=disabled", "-Ddriver_vz=disabled", "-Dsanlock=disabled", "-Dsecdriver_apparmor=disabled", "-Dsecdriver_selinux=disabled", "-Dstorage_vstorage=disabled", "-Ddtrace=disabled", "-Dlibssh=disabled", "-Dlibssh2=enabled", "-Dnumad=disabled", "-Dstorage_zfs=enabled", "-Dstorage_rbd=disabled"]
+install = '''
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/libvirt.conf << "EOF"
+g libvirt - -
+u libvirt /var/libvirt "Libvirt QEMU user"
+m libvirt libvirt
+EOF
+
+install -vDm 0644 /dev/stdin {install_dir}/usr/lib/tmpfiles.d/libvirt.conf << "EOF"
+z /var/lib/libvirt/qemu 0751
+EOF
+
+chmod 0600 {install_dir}/etc/libvirt/nwfilter/*.xml \
+  {install_dir}/etc/libvirt/qemu/networks/default.xml
+
+chmod 700 {install_dir}/etc/libvirt/secrets
+chmod 711 {install_dir}/var/lib/libvirt/swtpm
+'''
+# pre-script: sed -i 's|/sysconfig/|/conf.d/|g' \
+# pre-script:   src/remote/libvirtd.service.in \
+# pre-script:   tools/{libvirt-guests.service,libvirt-guests.sh}.in \
+# pre-script:   docs/manpages/libvirt-guests.rst \
+# pre-script:   src/locking/virtlockd.service.in \
+# pre-script:   src/logging/virtlogd.service.in
+# pre-script: sed -i 's|/usr/libexec/qemu-bridge-helper|/usr/lib/qemu/qemu-bridge-helper|g' \
+# pre-script:   src/qemu/qemu.conf.in \
+# pre-script:   src/qemu/test_libvirtd_qemu.aug.in
+# pre-script: 
+# pre-script: pip install docutils

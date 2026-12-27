@@ -1,0 +1,15 @@
+[package]
+name = "scrot"
+version = "2.0.0"
+about = "Simple command-line screenshot utility for X"
+
+[sources]
+"scrot-2.0.0.tar.gz" = { uri = "https://github.com/resurrecting-open-source-projects/scrot/releases/download/2.0.0/scrot-2.0.0.tar.gz" }
+
+[dependencies]
+imlib2 = "*"
+libbsd = "*"
+libxcomposite = "*"
+libxext = "*"
+libxfixes = "*"
+libxinerama = "*"

@@ -1,0 +1,25 @@
+[package]
+name = "gptfdisk"
+version = "1.0.10"
+about = "A text-mode partitioning tool that works on GUID Partition Table (GPT) disks"
+
+[sources]
+"gptfdisk-1.0.10.tar.gz" = { uri = "https://downloads.sourceforge.net/project/gptfdisk/gptfdisk/1.0.10/gptfdisk-1.0.10.tar.gz" }
+
+[dependencies]
+libgcc = "*"
+ncurses = "*"
+util-linux = "*"
+popt = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+# https://sourceforge.net/p/gptfdisk/discussion/939590/thread/bc29ca06f8/
+sed -i '/^#include /s:ncursesw/::' gptcurses.cc
+
+make
+
+install -d {install_dir}/usr/{bin,share/{doc/gdisk,man/man8}}
+install -t {install_dir}/usr/bin {,c,s}gdisk fixparts
+'''

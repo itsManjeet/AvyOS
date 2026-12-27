@@ -1,0 +1,14 @@
+[package]
+name = "dqlite"
+version = "1.18.6"
+about = "Distributed SQLite"
+
+[dependencies]
+libuv = "*"
+raft = "*"
+sqlite = "*"
+
+[build-dependencies]
+readline = "*"
+tcl = "*"
+zlib = "*"

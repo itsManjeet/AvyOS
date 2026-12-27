@@ -1,0 +1,13 @@
+[package]
+name = "gawk"
+version = "5.4.0"
+about = "GNU version of awk"
+
+[sources]
+"gawk-5.4.0.tar.xz" = { uri = "https://ftp.gnu.org/gnu/gawk/gawk-5.4.0.tar.xz" }
+
+[dependencies]
+libmpfr = "*"
+
+[build-configuration]
+# pre-script: sed -i 's/extras//' Makefile.in

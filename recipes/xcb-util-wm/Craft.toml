@@ -1,0 +1,14 @@
+[package]
+name = "xcb-util-wm"
+version = "0.4.2"
+about = "Additional extensions to the XCB library"
+
+[sources]
+"xcb-util-wm-0.4.2.tar.xz" = { uri = "https://xcb.freedesktop.org/dist/xcb-util-wm-0.4.2.tar.xz" }
+
+[dependencies]
+libxcb = "*"
+
+[build-dependencies]
+xorgproto = "*"
+util-macros = "*"

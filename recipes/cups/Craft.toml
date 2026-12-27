@@ -1,0 +1,37 @@
+[package]
+name = "cups"
+version = "2.4.19"
+about = "Common Unix Printing System (CUPS) is a print spooler and associated utilities"
+
+[sources]
+"cups-2.4.19-source.tar.gz" = { uri = "https://github.com/OpenPrinting/cups/releases/download/v2.4.19/cups-2.4.19-source.tar.gz" }
+
+[dependencies]
+gnutls = "*"
+colord = "*"
+dbus = "*"
+libusb = "*"
+pam = "*"
+xdg-utils = "*"
+desktop-file-utils = "*"
+
+[build-configuration]
+configure = ["--with-system-groups=lp", "--with-system-user=cups", "--with-rundir=/run/cups"]
+install = '''
+mkdir -p {install_dir}/etc/cups/
+echo "ServerName /run/cups/cups.sock" > {install_dir}/etc/cups/client.conf
+install -v -Dm 644 /dev/stdin {install_dir}/etc/pam.d/cups << "EOF"
+auth    include system-auth
+account include system-account
+session include system-session
+EOF
+
+install -v -Dm 644 /dev/stdin {install_dir}/usr/lib/systemd/system-preset/cups.conf << "EOF"
+enable cups
+EOF
+
+install -v -Dm 644 /dev/stdin {install_dir}/usr/lib/sysusers.d/cups.conf << "EOF"
+u cups 9 "Print Service User"
+m cups lp
+EOF
+'''

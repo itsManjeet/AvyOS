@@ -1,0 +1,56 @@
+[package]
+name = "lua"
+version = "5.3.6"
+about = "A powerful light-weight programming language designed for extending applications"
+
+[sources]
+"lua-5.3.6.tar.gz" = { uri = "https://www.lua.org/ftp/lua-5.3.6.tar.gz" }
+"liblua53.so.patch" = { path = "liblua53.so.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i src/Makefile -r \
+    -e '/^LUA_(SO|A|T)=/ s;lua;lua5.3;' \
+    -e '/^LUAC_T=/ s;luac;luac5.3;'
+
+sed -i '/#define LUA_ROOT/s:/usr/local/:/usr/:' \
+  src/luaconf.h
+make MYCFLAGS="$CFLAGS -fPIC" MYLDFLAGS="$LDFLAGS" linux
+make \
+  INSTALL_TOP={install_dir}/usr \
+  INSTALL_DATA="cp -d" \
+  INSTALL_MAN={install_dir}/usr/share/man/man1   \
+  TO_BIN="lua5.3 luac5.3" \
+  TO_LIB="liblua5.3.so liblua5.3.so.5.3 liblua5.3.so.5.3.6" \
+  install
+mkdir -p {install_dir}/usr/lib/pkgconfig/
+
+cat >{install_dir}/usr/lib/pkgconfig/lua5.3.pc<< EOF
+V=5.3
+R=5.3.6
+
+prefix=/usr
+INSTALL_BIN=/usr/bin
+INSTALL_INC=/usr/include
+INSTALL_LIB=/usr/lib
+INSTALL_MAN=/usr/share/man/man1
+INSTALL_LMOD=/usr/share/lua/${V}
+INSTALL_CMOD=/usr/lib/lua/${V}
+exec_prefix=/usr
+libdir=/usr/lib
+includedir=/usr/include/lua${V}
+
+Name: Lua
+Description: An Extensible Extension Language
+Version: ${R}
+Requires: 
+Libs: -L${libdir} -llua${V}
+Libs.private: -lm
+Cflags: -I${includedir}
+
+EOF
+'''

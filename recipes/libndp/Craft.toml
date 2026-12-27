@@ -1,0 +1,10 @@
+[package]
+name = "libndp"
+version = "1.9"
+about = "Library provides a wrapper for IPv6 Neighbor Discovery Protocol"
+
+[sources]
+"libndp-1.9.tar.gz" = { uri = "http://libndp.org/files/libndp-1.9.tar.gz" }
+
+[dependencies]
+libc = "*"

@@ -1,0 +1,18 @@
+[package]
+name = "geocode-glib"
+version = "3.26.4"
+about = "A convenience library for the Yahoo! Place Finder APIs"
+
+[sources]
+"geocode-glib-3.26.4.tar.xz" = { uri = "https://download.gnome.org/sources/geocode-glib/3.26/geocode-glib-3.26.4.tar.xz" }
+
+[dependencies]
+json-glib = "*"
+libsoup3 = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["-Dsoup2=false"]

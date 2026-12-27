@@ -1,0 +1,16 @@
+[package]
+name = "hunspell"
+version = "1.7.3"
+about = "Spell checker and morphological analyzer library and program"
+
+[dependencies]
+libgcc = "*"
+readline = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--with-ui", "--with-readline"]
+install = '''
+cd {install_dir}/usr/lib
+ln -s libhunspell-?.?.so libhunspell.so
+'''
+# pre-script: autoreconf -vfi

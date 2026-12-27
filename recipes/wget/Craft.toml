@@ -1,0 +1,17 @@
+[package]
+name = "wget"
+version = "1.25.0"
+about = "Network utility to retrieve files from the Web"
+
+[sources]
+"wget-1.25.0.tar.gz" = { uri = "https://ftp.gnu.org/gnu/wget/wget-1.25.0.tar.gz" }
+
+[dependencies]
+libc = "*"
+openssl = "*"
+util-linux = "*"
+libidn2 = "*"
+pcre2 = "*"
+
+[build-configuration]
+configure = ["--with-ssl=openssl"]

@@ -1,0 +1,16 @@
+[package]
+name = "slang"
+version = "2.3.3"
+about = "An interpreted language that may be embedded into an application to make the application extensible"
+
+[sources]
+"slang-2.3.3.tar.bz2" = { uri = "https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+install = '''
+chmod -v 755 {install_dir}/usr/lib/libslang.so.2.3.3 \
+  {install_dir}/usr/lib/slang/v2/modules/*.so
+'''

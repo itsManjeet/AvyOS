@@ -1,0 +1,14 @@
+[package]
+name = "man-pages"
+version = "6.9.1"
+about = "Linux man pages"
+
+[sources]
+"man-pages-6.9.1.tar.xz" = { uri = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.9.1.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = "make prefix=/usr DESTDIR={install_dir} install"

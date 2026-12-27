@@ -1,0 +1,40 @@
+[package]
+name = "tcl"
+version = "8.6.14"
+about = "Powerful, easy-to-learn dynamic programming language"
+
+[sources]
+"tcl8.6.14-src.tar.gz" = { uri = "https://downloads.sourceforge.net/sourceforge/tcl/tcl8.6.14-src.tar.gz" }
+
+[dependencies]
+zlib = "*"
+
+[build-configuration]
+configure = ["--enable-threads", "--enable-64bit"]
+install = '''
+ln -sf tclsh8.6.14 "{install_dir}/usr/bin/tclsh"
+ln -sf libtcl8.6.14.so "{install_dir}/usr/lib/libtcl.so"
+install -Dm644 ../license.terms "{install_dir}/usr/share/licenses/tcl/LICENSE"
+install -Dm644 tcl.m4 -t "{install_dir}"/usr/share/aclocal
+chmod 644 "{install_dir}/usr/lib/libtclstub8.6.a"
+
+# remove buildroot traces
+_tclver=8.6
+sed -e "s#{build_dir}/tcl8.6.14/unix#/usr/lib#" \
+    -e "s#{build_dir}/tcl8.6.14#/usr/include#" \
+    -e "s#'{/usr/lib} '#'/usr/lib/tcl$_tclver'#" \
+    -i "{install_dir}/usr/lib/tclConfig.sh"
+
+tdbcver=tdbc1.1.3
+sed -e "s#{build_dir}/tcl8.6.14/unix/pkgs/$tdbcver#/usr/lib/$tdbcver#" \
+    -e "s#{build_dir}/tcl8.6.14/pkgs/$tdbcver/generic#/usr/include#" \
+    -e "s#{build_dir}/tcl8.6.14/pkgs/$tdbcver/library#/usr/lib/tcl8.6.14#" \
+    -e "s#{build_dir}/tcl8.6.14/pkgs/$tdbcver#/usr/include#" \
+    -i "{install_dir}/usr/lib/$tdbcver/tdbcConfig.sh"
+
+itclver=itcl4.2.2
+sed -e "s#{build_dir}/tcl8.6.14/unix/pkgs/$itclver#/usr/lib/$itclver#" \
+    -e "s#{build_dir}/tcl8.6.14/pkgs/$itclver/generic#/usr/include#" \
+    -e "s#{build_dir}/tcl8.6.14/pkgs/$itclver#/usr/include#" \
+    -i "{install_dir}/usr/lib/$itclver/itclConfig.sh"
+'''

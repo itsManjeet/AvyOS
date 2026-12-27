@@ -1,0 +1,21 @@
+[package]
+name = "cog"
+version = "0.18.3"
+about = "WPE launcher and webapp container"
+
+[sources]
+"cog-0.18.3.tar.xz" = { uri = "https://wpewebkit.org/releases/cog-0.18.3.tar.xz" }
+
+[dependencies]
+libinput = "*"
+wpewebkit = "*"
+wayland = "*"
+openjpeg = "*"
+libxkbcommon = "*"
+
+[build-dependencies]
+wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-Dmanpages=true", "-Dplatforms=drm,headless,wayland", "-Dprograms=true", "-Dwpe_api=2.0"]
+install = "install -D -m0644 COPYING {install_dir}/usr/share/licenses/cog/LICENSE"

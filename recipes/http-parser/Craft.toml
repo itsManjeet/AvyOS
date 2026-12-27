@@ -1,0 +1,18 @@
+[package]
+name = "http-parser"
+version = "2.9.4"
+about = "Parser for HTTP Request/Response written in C"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's|-Werror||' Makefile
+make library
+
+unset DESTDIR
+make PREFIX="{install_dir}/usr" install
+install -Dm644 LICENSE-MIT -t {install_dir}/usr/share/doc/http-parser
+'''

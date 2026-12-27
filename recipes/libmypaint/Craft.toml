@@ -1,0 +1,15 @@
+[package]
+name = "libmypaint"
+version = "1.6.1"
+about = "a library for making brushstrokes which is used by MyPaint and other projects"
+
+[sources]
+"libmypaint-1.6.1.tar.xz" = { uri = "https://github.com/mypaint/libmypaint/releases/download/v1.6.1/libmypaint-1.6.1.tar.xz" }
+
+[dependencies]
+json-c = "*"
+glib = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+intltool = "*"

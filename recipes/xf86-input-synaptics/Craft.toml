@@ -1,0 +1,14 @@
+[package]
+name = "xf86-input-synaptics"
+version = "1.9.2"
+about = "X.Org Input Driver support programs and SDK for Synaptics touchpads"
+
+[sources]
+"xf86-input-synaptics-1.9.2.tar.bz2" = { uri = "https://www.x.org/pub/individual/driver/xf86-input-synaptics-1.9.2.tar.bz2" }
+
+[dependencies]
+libevdev = "*"
+libc = "*"
+
+[build-dependencies]
+xserver = "*"

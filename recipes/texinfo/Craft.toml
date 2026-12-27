@@ -1,0 +1,13 @@
+[package]
+name = "texinfo"
+version = "7.3"
+about = "Programs for reading, writing, and converting info pages"
+
+[sources]
+"texinfo-7.3.tar.xz" = { uri = "https://ftp.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz" }
+
+[dependencies]
+gzip = "*"
+ncurses = "*"
+perl = "*"
+bash = "*"

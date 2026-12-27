@@ -1,0 +1,15 @@
+[package]
+name = "libice"
+version = "1.1.2"
+about = "X11 inter-client exchange library"
+
+[sources]
+"libICE-1.1.2.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libICE-1.1.2.tar.xz" }
+
+[dependencies]
+libc = "*"
+xorgproto = "*"
+
+[build-dependencies]
+util-macros = "*"
+xtrans = "*"

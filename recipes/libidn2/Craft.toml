@@ -1,0 +1,13 @@
+[package]
+name = "libidn2"
+version = "2.3.8"
+about = "Free software implementation of IDNA2008, Punycode and TR46"
+
+[sources]
+"libidn2-2.3.8.tar.gz" = { uri = "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz" }
+
+[dependencies]
+libunistring = "*"
+
+[build-configuration]
+configure = ["--disable-doc"]

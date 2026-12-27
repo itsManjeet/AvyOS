@@ -1,0 +1,25 @@
+[package]
+name = "egl-wayland"
+version = "1.1.21"
+about = "EGLStream-based Wayland external platform"
+
+[dependencies]
+eglexternalplatform = "*"
+wayland = "*"
+libdrm = "*"
+
+[build-dependencies]
+libglvnd = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+install = '''
+install -D -m 0644 /dev/stdin "{install_dir}/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json" << "EOF"
+{
+  "file_format_version" : "1.0.0",
+  "ICD" : {
+      "library_path" : "libnvidia-egl-wayland.so.1"
+  }
+}
+EOF
+'''

@@ -1,0 +1,13 @@
+[package]
+name = "xfce4-fsguard-plugin"
+version = "1.2.0"
+about = "File system usage monitor plugin for the Xfce4 panel"
+
+[sources]
+"xfce4-fsguard-plugin-1.2.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-fsguard-plugin/1.2/xfce4-fsguard-plugin-1.2.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+
+[host-dependencies]
+intltool = "*"

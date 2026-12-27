@@ -1,0 +1,28 @@
+[package]
+name = "dotnet-runtime"
+version = "10.0.7"
+about = "Binary release of .NET [RUNTIME]"
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+icu = "*"
+krb5 = "*"
+openssl = "*"
+zlib = "*"
+
+[build-dependencies]
+dotnet = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/dotnet
+for mod in dotnet host shared ; do
+  echo "Added module ${mod}"
+  cp -ar /usr/share/dotnet/${mod} {install_dir}/usr/share/dotnet/${mod}
+done
+
+mkdir -p {install_dir}/usr/bin
+ln -sv /usr/share/dotnet/dotnet {install_dir}/usr/bin
+'''

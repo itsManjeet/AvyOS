@@ -1,0 +1,25 @@
+[package]
+name = "fuse2"
+version = "2.9.9"
+about = "A simple interface for userspace programs to export a virtual filesystem to the Linux kernel"
+
+[sources]
+"fuse-2.9.9.tar.gz" = { uri = "https://github.com/libfuse/libfuse/releases/download/fuse-2.9.9/fuse-2.9.9.tar.gz" }
+"glibc-2.34-fix.patch" = { path = "glibc-2.34-fix.patch", patch = true, strip = 1 }
+
+[dependencies]
+libc = "*"
+
+[host-dependencies]
+libtool = "*"
+
+[build-configuration]
+configure = ["--enable-lib", "--enable-util", "--disable-example"]
+install = '''
+rm -r {install_dir}/etc/init.d
+rm -r {install_dir}/dev
+'''
+# pre-script: patch -Np1 -i /external/fuse2/glibc-2.34-fix.patch
+# pre-script: 
+# pre-script: autoreconf -fi
+env = { UDEV_RULES_PATH = "/usr/lib/udev/rules.d", MOUNT_FUSE_PATH = "/usr/bin" }

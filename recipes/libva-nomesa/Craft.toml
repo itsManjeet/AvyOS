@@ -1,0 +1,10 @@
+[package]
+name = "libva-nomesa"
+version = "2.19.0"
+about = "Library provides access to hardware accelerated video processing"
+
+[sources]
+"libva-2.19.0.tar.bz2" = { uri = "https://github.com/intel/libva/releases/download/2.19.0/libva-2.19.0.tar.bz2" }
+
+[dependencies]
+libdrm = "*"

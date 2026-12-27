@@ -1,0 +1,11 @@
+[package]
+name = "dbus-glib"
+version = "0.114"
+about = "Package contains GLib interfaces to the D-Bus API"
+
+[sources]
+"dbus-glib-0.114.tar.gz" = { uri = "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.114.tar.gz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"

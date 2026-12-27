@@ -1,0 +1,21 @@
+[package]
+name = "freetype"
+version = "2.14.3"
+about = "Library which allows applications to properly render TrueType fonts"
+
+[sources]
+"freetype-2.14.3.tar.xz" = { uri = "https://downloads.sourceforge.net/freetype/freetype-2.14.3.tar.xz" }
+
+[dependencies]
+bzip2 = "*"
+libpng = "*"
+zlib = "*"
+
+[host-dependencies]
+libtool = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-freetype-config", "--disable-static"]
+# pre-script: sed -ri "s:.*(AUX_MODULES.*valid):\1:" modules.cfg
+# pre-script: sed -r "s:.*(#.*SUBPIXEL_RENDERING) .*:\1:" -i include/freetype/config/ftoption.h

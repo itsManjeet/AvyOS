@@ -1,0 +1,34 @@
+[package]
+name = "containerd"
+version = "2.3.0"
+about = "An open and reliable container runtime"
+
+[dependencies]
+runc = "*"
+btrfs-progs = "*"
+libseccomp = "*"
+
+[host-dependencies]
+go = "*"
+git = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p src/github.com/containerd
+
+cd src/github.com/containerd
+ln -s {build_dir}/ containerd
+cd containerd
+
+make GIT_COMMIT=8fc6bcff51318944179630522a095cc9dbf9f353
+sed -i 's,/sbin,/usr/bin,;s,/usr/local,/usr,' containerd.service
+
+make PREFIX=/usr DESTDIR={install_dir} install
+install -Dm644 containerd.service {install_dir}/usr/lib/systemd/system/containerd.service
+
+install -vDm644 /dev/stdin {install_dir}/usr/lib/systemd/system-preset/containerd.preset << "EOF"
+enable containerd
+EOF
+'''
+env = { GO111MODULE = "auto" }

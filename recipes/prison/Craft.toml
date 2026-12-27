@@ -1,0 +1,17 @@
+[package]
+name = "prison"
+version = "6.2.0"
+about = "KF5 prison"
+
+[sources]
+"prison-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/prison-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+qrencode = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

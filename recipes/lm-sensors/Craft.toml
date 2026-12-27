@@ -1,0 +1,27 @@
+[package]
+name = "lm-sensors"
+version = "3.6.2"
+about = "collection of user space tools for general SMBus access and hardware monitoring"
+
+[dependencies]
+perl = "*"
+rrdtool = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's|/etc/sysconfig|/etc/conf.d|' prog/{detect/sensors-detect,init/{sensord,lm_sensors}.service}
+sed -i 's/EnvironmentFile=/EnvironmentFile=-/' prog/init/lm_sensors.service
+
+make PREFIX=/usr
+
+make PROG_EXTRA=sensord BUILD_STATIC_LIB=0 \
+  PREFIX=/usr SBINDIR=/usr/bin MANDIR=/usr/share/man \
+  DESTDIR={install_dir} install
+
+#install -v -D -m 0755 /external/healthd {install_dir}/usr/bin/healthd
+#install -v -D -m 0644 /external/healthd.conf {install_dir}/etc/healthd.conf
+#install -v -D -m 0644 /external/sensord.conf {install_dir}/etc/conf.d/sensord
+#install -v -D -m 0644 /external/healthd.service {install_dir}/usr/lib/systemd/system/healthd.service
+install -v -D -m 0644 prog/init/*.service -t {install_dir}/usr/lib/systemd/system/
+'''

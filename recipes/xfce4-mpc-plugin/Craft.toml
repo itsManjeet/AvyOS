@@ -1,0 +1,14 @@
+[package]
+name = "xfce4-mpc-plugin"
+version = "0.6.0"
+about = "Control the Music Player Daemon from the Xfce4 panel"
+
+[sources]
+"xfce4-mpc-plugin-0.6.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-mpc-plugin/0.6/xfce4-mpc-plugin-0.6.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+libmpd = "*"
+
+[host-dependencies]
+intltool = "*"

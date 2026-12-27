@@ -1,0 +1,13 @@
+[package]
+name = "vulkan-headers"
+version = "1.4.351"
+about = "header files necessary to build and link applications against the Vulkan API"
+
+[sources]
+"Vulkan-Headers-1.4.351.tar.gz" = { uri = "https://github.com/KhronosGroup/Vulkan-Headers/archive/v1.4.351/Vulkan-Headers-1.4.351.tar.gz" }
+
+[host-dependencies]
+cmake = "*"
+
+[build-configuration]
+configure = ["-GNinja"]

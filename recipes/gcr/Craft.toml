@@ -1,0 +1,27 @@
+[package]
+name = "gcr"
+version = "3.41.2"
+about = "Libraries used for displaying certificates and accessing key stores"
+
+[sources]
+"gcr-3.41.2.tar.xz" = { uri = "https://download.gnome.org/sources/gcr/3.41/gcr-3.41.2.tar.xz" }
+
+[dependencies]
+glib = "*"
+libgcrypt = "*"
+p11-kit = "*"
+gnupg = "*"
+gtk3 = "*"
+libxslt = "*"
+
+[build-dependencies]
+openssh = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+vala = "*"
+gtk-doc = "*"
+
+[build-configuration]
+configure = ["-Dgtk_doc=false"]
+# pre-script: sed -i "s:\"/desktop:\"/org:" schema/*.xml

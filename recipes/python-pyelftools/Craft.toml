@@ -1,0 +1,19 @@
+[package]
+name = "python-pyelftools"
+version = "0.32"
+about = "Python library for parsing and analyzing ELF files and DWARF debugging information"
+
+[sources]
+"pyelftools-0.32.tar.gz" = { uri = "https://files.pythonhosted.org/packages/source/p/pyelftools/pyelftools-0.32.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-build = "*"
+python-installer = "*"
+python-setuptools = "*"
+python-wheel = "*"
+
+[build-configuration]
+inherit = "python"

@@ -1,0 +1,20 @@
+[package]
+name = "gnome-session"
+version = "50.0"
+about = "Package contains the GNOME session manager"
+
+[sources]
+"gnome-session-50.0.tar.xz" = { uri = "https://download.gnome.org/sources/gnome-session/50.0/gnome-session-50.0.tar.xz" }
+
+[dependencies]
+dbus-glib = "*"
+gnome-desktop = "*"
+json-glib = "*"
+mesa = "*"
+systemd = "*"
+upower = "*"
+gconf = "*"
+
+[build-configuration]
+configure = ["--buildtype=release"]
+# pre-script: sed "s@/bin/sh@/bin/sh -l@" -i gnome-session/gnome-session.in

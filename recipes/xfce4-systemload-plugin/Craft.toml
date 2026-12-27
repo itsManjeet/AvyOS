@@ -1,0 +1,16 @@
+[package]
+name = "xfce4-systemload-plugin"
+version = "1.4.0"
+about = "System load plugin for the Xfce panel"
+
+[sources]
+"xfce4-systemload-plugin-1.4.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-systemload-plugin/1.4/xfce4-systemload-plugin-1.4.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+
+[build-dependencies]
+libgtop = "*"
+
+[host-dependencies]
+intltool = "*"

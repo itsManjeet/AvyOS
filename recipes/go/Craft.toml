@@ -1,0 +1,33 @@
+[package]
+name = "go"
+version = "1.26.3"
+about = "The Go Programming Language"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export GOROOT_BOOTSTRAP={build_dir}/go1.26.3
+export GOROOT_FINAL=/usr/lib/go
+export GOCACHE={build_dir}/go-build
+install -d go1.26.3
+
+tar -xaf {build_dir}/go1.26.3.linux-amd64 -C go1.26.3 --strip-components 1
+tar -xaf {build_dir}/go1.26.3.src
+
+cd go/src
+bash make.bash
+ 
+install -d {install_dir}/usr/lib
+cp -r {build_dir}/go {install_dir}/usr/lib/
+
+install -d {install_dir}/usr/bin/
+ln -s /usr/lib/go/bin/go {install_dir}/usr/bin/
+ln -s /usr/lib/go/bin/gofmt {install_dir}/usr/bin/
+
+find {install_dir} \( -name \"*.a\" -o -name \"*.go\" \) -exec chmod 644 '{}' \;
+find {install_dir} \( -name \"README*\" -o -name \"AUTHORS\" -o -name \"TODO\" \) -delete
+rm {install_dir}/usr/lib/go/src/*.bat
+'''

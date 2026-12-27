@@ -1,0 +1,20 @@
+[package]
+name = "libgusb"
+version = "0.4.9"
+about = "GObject wrappers for libusb-1.0"
+
+[sources]
+"libgusb-0.4.9.tar.gz" = { uri = "https://github.com/hughsie/libgusb/archive/0.4.9/libgusb-0.4.9.tar.gz" }
+
+[dependencies]
+libusb = "*"
+json-glib = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[host-dependencies]
+vala = "*"
+
+[build-configuration]
+configure = ["--buildtype=release", "-Ddocs=false"]

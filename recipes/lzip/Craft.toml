@@ -1,0 +1,10 @@
+[package]
+name = "lzip"
+version = "1.26"
+about = "A lossless file compressor based on the LZMA algorithm"
+
+[sources]
+"lzip-1.26.tar.gz" = { uri = "https://download.savannah.gnu.org/releases/lzip/lzip-1.26.tar.gz" }
+
+[dependencies]
+libgcc = "*"

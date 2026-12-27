@@ -1,0 +1,26 @@
+[package]
+name = "gvfs"
+version = "1.60.0"
+about = "A userspace virtual filesystem designed to work with the I/O abstractions of GLib's GIO library"
+
+[sources]
+"gvfs-1.60.0.tar.xz" = { uri = "https://download.gnome.org/sources/gvfs/1.60/gvfs-1.60.0.tar.xz" }
+
+[dependencies]
+dbus = "*"
+glib = "*"
+libusb = "*"
+libsecret = "*"
+gcr = "*"
+gtk3 = "*"
+libgudev = "*"
+systemd = "*"
+udisks = "*"
+fuse = "*"
+libmtp = "*"
+libsoup3 = "*"
+openssh = "*"
+gcr-4 = "*"
+
+[build-configuration]
+configure = ["-Dfuse=true", "-Dgphoto2=false", "-Dafc=false", "-Dbluray=false", "-Dnfs=false", "-Dmtp=true", "-Dsmb=false", "-Ddnssd=false", "-Donedrive=false", "-Dgoa=false", "-Dgoogle=false", "-Dcdda=false"]

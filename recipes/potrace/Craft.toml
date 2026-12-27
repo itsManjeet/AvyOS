@@ -1,0 +1,14 @@
+[package]
+name = "potrace"
+version = "1.16"
+about = "Utility for tracing a bitmap (input PBM,PGM,PPM,BMP; output EPS,PS,PDF,SVG,DXF,PGM,Gimppath,XFig)"
+
+[sources]
+"potrace-1.16.tar.gz" = { uri = "http://potrace.sourceforge.net/download/1.16/potrace-1.16.tar.gz" }
+
+[dependencies]
+libc = "*"
+zlib = "*"
+
+[build-configuration]
+configure = ["--with-libpotrace"]

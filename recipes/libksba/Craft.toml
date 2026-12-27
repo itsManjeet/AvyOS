@@ -1,0 +1,10 @@
+[package]
+name = "libksba"
+version = "1.7.0"
+about = "A library used to make X.509 certificates as well as making the CMS"
+
+[sources]
+"libksba-1.7.0.tar.bz2" = { uri = "https://www.gnupg.org/ftp/gcrypt/libksba/libksba-1.7.0.tar.bz2" }
+
+[dependencies]
+libgpg-error = "*"

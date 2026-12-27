@@ -1,0 +1,27 @@
+[package]
+name = "sddm"
+version = "0.21.0"
+about = "QML based X11 and Wayland display manager"
+
+[dependencies]
+pcre2 = "*"
+krb5 = "*"
+qt = "*"
+noto = "*"
+xserver = "*"
+xauth = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DDBUS_CONFIG_DIR=/usr/share/dbus-1/system.d", "-DDBUS_CONFIG_FILENAME=sddm_org.freedesktop.DisplayManager.conf", "-DBUILD_MAN_PAGES=OFF", "-DUID_MAX=60513"]
+install = '''
+install -d "{install_dir}"//usr/lib/sddm/sddm.conf.d
+"{install_dir}"/usr/bin/sddm --example-config > "{install_dir}"//usr/lib/sddm/sddm.conf.d/default.conf
+sed -r 's|DefaultPath=.*|DefaultPath=/usr/local/sbin:/usr/local/bin:/usr/bin|g' -i "{install_dir}"//usr/lib/sddm/sddm.conf.d/default.conf
+sed -e "/^InputMethod/s/qtvirtualkeyboard//" -i "{install_dir}"//usr/lib/sddm/sddm.conf.d/default.conf
+install -v -d -o 64 -g 64 {install_dir}/var/lib/sddm
+'''
+# pre-script: # patch -p1 < /external/pam-faillock.patch
+# pre-script: # patch -p1 < /external/build-fix.patch

@@ -1,0 +1,11 @@
+[package]
+name = "noto-emoji"
+version = "2.034"
+about = "Google Noto emoji fonts"
+
+[build-dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = "install -v -D -m 0644 fonts/NotoColorEmoji.ttf -t {install_dir}/usr/share/fonts/noto/"

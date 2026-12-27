@@ -1,0 +1,18 @@
+[package]
+name = "gom"
+version = "0.5.6"
+about = "A GObject to sqlite object mapper"
+
+[sources]
+"gom-0.5.6.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/gom/-/archive/0.5.6/gom-0.5.6.tar.gz" }
+
+[dependencies]
+glib = "*"
+sqlite = "*"
+
+[build-dependencies]
+gdk-pixbuf = "*"
+python-gobject = "*"
+
+[host-dependencies]
+gobject-introspection = "*"

@@ -1,0 +1,24 @@
+[package]
+name = "ufw"
+version = "0.36.2"
+about = "Uncomplicated and easy to use CLI tool for managing a netfilter firewall"
+
+[sources]
+"ufw-0.36.2.tar.gz" = { uri = "https://launchpad.net/ufw/0.36/0.36.2/+download/ufw-0.36.2.tar.gz" }
+
+[dependencies]
+iptables = "*"
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"
+
+[build-configuration]
+install = "chmod 644 {install_dir}/etc/ufw/*.rules"
+# pre-script: # FS#28769 - move from /lib to /usr/lib
+# pre-script: sed -i -e 's|/lib|/usr/lib|' \
+# pre-script:        -e 's|sbin|bin|g' setup.py
+# pre-script: 
+# pre-script: # FS#35458, FS#54110 - correct iptables location
+# pre-script: sed -i -e 's|sbin|bin|g' setup.py
+# pre-script: sed -i -e 's|sbin|bin|g' src/util.py

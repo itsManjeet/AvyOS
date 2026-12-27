@@ -1,0 +1,11 @@
+[package]
+name = "gparted"
+version = "1.8.1"
+about = "A Gtk 3 GUI for other command line tools that can create, reorganise or delete disk partitions"
+
+[sources]
+"gparted-1.8.1.tar.gz" = { uri = "https://downloads.sourceforge.net/gparted/gparted-1.8.1.tar.gz" }
+
+[dependencies]
+gtkmm = "*"
+parted = "*"

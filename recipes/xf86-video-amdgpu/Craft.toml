@@ -1,0 +1,13 @@
+[package]
+name = "xf86-video-amdgpu"
+version = "23.0.0"
+about = "X.Org Video Driver for newer AMD Radeon video cards and newer AMD-CPUs with integrated graphics (APUs)"
+
+[sources]
+"xf86-video-amdgpu-23.0.0.tar.xz" = { uri = "https://www.x.org/pub/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz" }
+
+[dependencies]
+libc = "*"
+
+[build-dependencies]
+xserver = "*"

@@ -1,0 +1,17 @@
+[package]
+name = "lsb-release"
+version = "2.0"
+about = "LSB version query program"
+
+[dependencies]
+bash = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+install -v -Dm0755 /dev/stdin {install_dir}/%{bindir/lsb-release << EOF
+EOF
+
+install -v -Dm0644 /dev/stdin {install_dir}/etc/lsb-release << EOF
+EOF
+'''

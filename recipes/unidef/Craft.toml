@@ -1,0 +1,20 @@
+[package]
+name = "unidef"
+version = "2.12"
+about = "Utility that is useful for removing preprocessor conditionals from code"
+
+[sources]
+"unifdef-2.12.tar.gz" = { uri = "https://dotat.at/prog/unifdef/unifdef-2.12.tar.gz" }
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+sed -i 's/constexpr/unifdef_&/g' unifdef.c
+sed -i 's/ln -s/ln -sf/' Makefile
+
+make ${MAKEFLAGS}
+make prefix=/usr install DESTDIR={install_dir}
+'''

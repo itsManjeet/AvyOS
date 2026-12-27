@@ -1,0 +1,16 @@
+[package]
+name = "knotifyconfig"
+version = "6.2.0"
+about = "KF5 knotifyconfig"
+
+[sources]
+"knotifyconfig-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/knotifyconfig-6.2.0.tar.xz" }
+
+[dependencies]
+kio = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

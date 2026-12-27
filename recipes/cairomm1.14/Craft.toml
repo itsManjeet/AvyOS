@@ -1,0 +1,17 @@
+[package]
+name = "cairomm1.14"
+version = "1.14.5"
+about = "A C++ interface to Cairo"
+
+[sources]
+"cairomm-1.14.5.tar.xz" = { uri = "https://www.cairographics.org/releases/cairomm-1.14.5.tar.xz" }
+
+[dependencies]
+cairo = "*"
+"libsigc++2.12" = "*"
+
+[build-dependencies]
+boost = "*"
+
+[build-configuration]
+configure = ["-Dbuild-tests=false", "-Dboost-shared=true"]

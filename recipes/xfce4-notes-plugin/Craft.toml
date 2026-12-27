@@ -1,0 +1,14 @@
+[package]
+name = "xfce4-notes-plugin"
+version = "1.12.0"
+about = "Notes plugin for the Xfce panel"
+
+[sources]
+"xfce4-notes-plugin-1.12.0.tar.xz" = { uri = "https://archive.xfce.org/src/panel-plugins/xfce4-notes-plugin/1.12/xfce4-notes-plugin-1.12.0.tar.xz" }
+
+[dependencies]
+xfce4-panel = "*"
+gtksourceview4 = "*"
+
+[host-dependencies]
+intltool = "*"

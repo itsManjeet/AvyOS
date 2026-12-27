@@ -1,0 +1,13 @@
+[package]
+name = "python-cython"
+version = "3.2.4"
+about = "C Extension for python"
+
+[sources]
+"Cython-3.2.4.tar.gz" = { uri = "https://github.com/cython/cython/releases/download/3.2.4/Cython-3.2.4.tar.gz" }
+
+[dependencies]
+python = "*"
+
+[build-dependencies]
+python-setuptools = "*"

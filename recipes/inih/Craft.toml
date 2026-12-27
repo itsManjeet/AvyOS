@@ -1,0 +1,7 @@
+[package]
+name = "inih"
+version = "62"
+about = "A simple .INI file parser written in C"
+
+[dependencies]
+libc = "*"

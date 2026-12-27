@@ -1,0 +1,16 @@
+[package]
+name = "geoip"
+version = "1.6.12"
+about = "Non-DNS IP-to-country resolver C library & utils"
+
+[dependencies]
+geoip-database = "*"
+zlib = "*"
+
+[host-dependencies]
+autoconf = "*"
+libtool = "*"
+
+[build-configuration]
+configure = ["--sysconfdir=/etc/geoip"]
+# pre-script: ./bootstrap

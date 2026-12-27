@@ -1,0 +1,14 @@
+[package]
+name = "noto-cjk"
+version = "2.004"
+about = "Google Noto CJK fonts"
+
+[host-dependencies]
+unzip = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+unzip fonts-2.004 || true
+install -D -m 0644 Variable/TTF/*.ttf -t {install_dir}/usr/share/fonts/noto-cjk
+'''

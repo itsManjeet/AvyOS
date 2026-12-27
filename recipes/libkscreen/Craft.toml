@@ -1,0 +1,20 @@
+[package]
+name = "libkscreen"
+version = "6.0.5"
+about = "Plasma libkscreen"
+
+[sources]
+"libkscreen-6.0.5.tar.xz" = { uri = "https://download.kde.org/stable/plasma/6.0.5/libkscreen-6.0.5.tar.xz" }
+
+[dependencies]
+kconfig = "*"
+kwayland = "*"
+layer-shell-qt = "*"
+qt = "*"
+
+[build-dependencies]
+extra-cmake-modules = "*"
+plasma-wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=OFF", "-Wno-dev"]

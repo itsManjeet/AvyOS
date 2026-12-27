@@ -1,0 +1,25 @@
+[package]
+name = "rtkit"
+version = "0.14"
+about = "Realtime Policy and watchdog daemon"
+
+[sources]
+"rtkit-v0.14.tar.gz" = { uri = "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v0.14/rtkit-v0.14.tar.gz" }
+
+[dependencies]
+dbus = "*"
+polkit = "*"
+systemd = "*"
+
+[build-dependencies]
+vim = "*"
+
+[host-dependencies]
+meson = "*"
+
+[build-configuration]
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/rtkit.conf << "EOF"
+u rtkit 83 "RealtimeKit" /proc
+EOF
+'''

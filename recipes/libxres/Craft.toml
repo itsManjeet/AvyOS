@@ -1,0 +1,14 @@
+[package]
+name = "libxres"
+version = "1.2.3"
+about = "xorg library libXres"
+
+[sources]
+"libXres-1.2.3.tar.xz" = { uri = "https://www.x.org/pub/individual/lib/libXres-1.2.3.tar.xz" }
+
+[dependencies]
+libxext = "*"
+
+[build-dependencies]
+util-macros = "*"
+xorgproto = "*"

@@ -1,0 +1,23 @@
+[package]
+name = "libffi"
+version = "3.4.8"
+about = "Portable foreign function interface library"
+
+[sources]
+"libffi-3.4.8.tar.gz" = { uri = "https://github.com/libffi/libffi/releases/download/v3.4.8/libffi-3.4.8.tar.gz" }
+
+[dependencies]
+libc = "*"
+linux-headers = "*"
+compiler_rt = "*"
+
+[host-dependencies]
+make = "*"
+
+[features]
+static = { default = "ON", option = "--enable-static" }
+shared = { default = "OFF", option = "--disable-shared" }
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--disable-docs"]

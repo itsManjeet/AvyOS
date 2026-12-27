@@ -1,0 +1,13 @@
+[package]
+name = "libthai"
+version = "0.1.30"
+about = "Thai language support routines"
+
+[sources]
+"libthai-0.1.30.tar.xz" = { uri = "https://linux.thai.net/pub/thailinux/software/libthai/libthai-0.1.30.tar.xz" }
+
+[dependencies]
+libdatrie = "*"
+
+[host-dependencies]
+pkg-config = "*"

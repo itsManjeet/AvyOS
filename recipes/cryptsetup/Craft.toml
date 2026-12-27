@@ -1,0 +1,16 @@
+[package]
+name = "cryptsetup"
+version = "2.8.6"
+about = "Package to Set up transparent encryption of block devices using the kernel crypto API"
+
+[sources]
+"cryptsetup-2.8.6.tar.xz" = { uri = "https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-2.8.6.tar.xz" }
+
+[dependencies]
+json-c = "*"
+lvm2 = "*"
+popt = "*"
+libssh = "*"
+
+[build-configuration]
+configure = ["--disable-asciidoc", "--disable-static", "--disable-ssh-token"]

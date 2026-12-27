@@ -1,0 +1,14 @@
+[package]
+name = "zsh-syntax-highlighting"
+version = "0.8.0"
+
+[dependencies]
+libc = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+mkdir -p {install_dir}/usr/share/ohmyzsh/custom/plugins/zsh-syntax-highlighting
+cp -r *  {install_dir}/usr/share/ohmyzsh/custom/plugins/zsh-syntax-highlighting/
+cp -r .revision-hash .version {install_dir}/usr/share/ohmyzsh/custom/plugins/zsh-syntax-highlighting/
+'''

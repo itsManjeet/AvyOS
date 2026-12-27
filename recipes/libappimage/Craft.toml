@@ -1,0 +1,27 @@
+[package]
+name = "libappimage"
+version = "1.0.4.5"
+about = "Implements functionality for dealing with AppImage files"
+
+[dependencies]
+cairo = "*"
+fuse = "*"
+libboost = "*"
+libarchive = "*"
+librsvg = "*"
+fuse2 = "*"
+desktop-file-utils = "*"
+gdk-pixbuf = "*"
+
+[build-dependencies]
+wget = "*"
+boost = "*"
+
+[host-dependencies]
+automake = "*"
+cmake = "*"
+libtool = "*"
+git = "*"
+
+[build-configuration]
+configure = ["-DBUILD_TESTING:bool=False", "-DUSE_SYSTEM_XZ=ON", "-DUSE_SYSTEM_LIBARCHIVE=ON", "-DUSE_SYSTEM_BOOST=ON"]

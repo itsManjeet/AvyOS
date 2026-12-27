@@ -1,0 +1,30 @@
+[package]
+name = "boost"
+version = "1.91.0"
+about = "A set of free peer-reviewed portable C++ source libraries"
+
+[sources]
+"boost_1_91_0.tar.bz2" = { uri = "https://archives.boost.io/release/1.91.0/source/boost_1_91_0.tar.bz2" }
+
+[dependencies]
+which = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+cd tools/build
+./bootstrap.sh --cxxflags="${CXXFLAGS:-} ${LDFLAGS:-}"
+./b2 install --prefix={install_dir}/usr
+ln -s b2 {install_dir}/usr/bin/bjam
+
+cd ../..
+./bootstrap.sh --with-icu --with-python=python3 --prefix=/usr
+./b2 -j $(nproc) \
+  threading=multi \
+  variant=release debug-symbols=off \
+  runtime-link=shared \
+  link=shared,static \
+  toolset=gcc \
+  --layout=system \
+  --prefix={install_dir}/usr install
+'''

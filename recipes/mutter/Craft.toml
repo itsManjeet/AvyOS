@@ -1,0 +1,30 @@
+[package]
+name = "mutter"
+version = "50.1"
+about = "The window manager for GNOME"
+
+[sources]
+"mutter-50.1.tar.xz" = { uri = "https://download.gnome.org/sources/mutter/50.1/mutter-50.1.tar.xz" }
+
+[dependencies]
+gnome-settings-daemon = "*"
+graphene = "*"
+libxkbcommon = "*"
+pipewire = "*"
+zenity = "*"
+desktop-file-utils = "*"
+startup-notification = "*"
+libinput = "*"
+wayland = "*"
+xserver = "*"
+xwayland = "*"
+gtk3 = "*"
+
+[build-dependencies]
+sysprof = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+
+[build-configuration]
+configure = ["-Dtests=false"]

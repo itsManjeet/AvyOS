@@ -1,0 +1,17 @@
+[package]
+name = "libfyaml"
+version = "0.9.6"
+about = "YAML 1.3 parser and writer"
+
+[sources]
+"libfyaml-0.9.6.tar.gz" = { uri = "https://github.com/pantoniou/libfyaml/releases/download/v0.9.6/libfyaml-0.9.6.tar.gz" }
+
+[dependencies]
+libyaml = "*"
+llvm-runtime = "*"
+
+[host-dependencies]
+llvm = "*"
+
+[build-configuration]
+configure = ["--disable-static"]

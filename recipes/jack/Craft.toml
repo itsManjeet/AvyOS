@@ -1,0 +1,31 @@
+[package]
+name = "jack"
+version = "1.9.20"
+about = "The jack low-latency audio server"
+
+[dependencies]
+libgcc = "*"
+libc = "*"
+alsa-lib = "*"
+dbus = "*"
+libsamplerate = "*"
+systemd = "*"
+opus = "*"
+
+[build-dependencies]
+waf = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+export PYTHONPATH=${PWD}:${PYTHONPATH:-""}
+waf configure --prefix=/usr \
+  --htmldir=/usr/share/doc/jack/html \
+  --autostart=none \
+  --example-tools=no \
+  --systemd-unit \
+  --classic \
+  --dbus
+
+waf build
+'''

@@ -1,0 +1,10 @@
+[package]
+name = "flite"
+version = "2.2"
+about = "Small, fast, run-time synthesis engine"
+
+[dependencies]
+alsa-lib = "*"
+
+[build-configuration]
+configure = ["--enable-shared", "--with-audio=alsa"]

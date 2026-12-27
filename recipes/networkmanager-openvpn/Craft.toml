@@ -1,0 +1,22 @@
+[package]
+name = "networkmanager-openvpn"
+version = "1.12.5"
+about = "NetworkManager VPN plugin for OpenVPN"
+
+[sources]
+"NetworkManager-openvpn-1.12.5.tar.gz" = { uri = "https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/-/archive/1.12.5/NetworkManager-openvpn-1.12.5.tar.gz" }
+
+[dependencies]
+libnma = "*"
+libsecret = "*"
+openvpn = "*"
+networkmanager = "*"
+
+[build-configuration]
+inherit = "autotools"
+install = '''
+install -v -D -m 0644 /dev/stdin {install_dir}/usr/lib/sysusers.d/networkmanager-openvpn.conf << "EOF"
+u nm-openvpn - "NetworkManager OpenVPN"
+EOF
+'''
+# pre-script: autoreconf -fiv

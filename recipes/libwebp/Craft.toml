@@ -1,0 +1,19 @@
+[package]
+name = "libwebp"
+version = "1.6.0"
+about = "A library and support programs to encode and decode images in WebP format"
+
+[sources]
+"libwebp-1.6.0.tar.gz" = { uri = "http://downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz" }
+
+[dependencies]
+libjpeg-turbo = "*"
+libpng = "*"
+libtiff = "*"
+
+[host-dependencies]
+libtool = "*"
+
+[build-configuration]
+inherit = "autotools"
+configure = ["--enable-libwebpmux", "--enable-libwebpdemux", "--enable-libwebpdecoder", "--enable-libwebpextras", "--enable-swap-16bit-csp", "--disable-static"]

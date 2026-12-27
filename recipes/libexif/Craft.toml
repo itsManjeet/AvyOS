@@ -1,0 +1,10 @@
+[package]
+name = "libexif"
+version = "0.6.26"
+about = "A library for parsing, editing, and saving EXIF data"
+
+[sources]
+"libexif-0.6.26.tar.bz2" = { uri = "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.26.tar.bz2" }
+
+[dependencies]
+libc = "*"

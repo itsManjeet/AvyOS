@@ -1,0 +1,25 @@
+[package]
+name = "libosinfo"
+version = "1.12.0"
+about = "GObject based library API for managing information about operating systems, hypervisors and the (virtual) hardware devices they can support"
+
+[sources]
+"libosinfo-1.12.0.tar.xz" = { uri = "https://releases.pagure.org/libosinfo/libosinfo-1.12.0.tar.xz" }
+"fix-attribute-unused.patch" = { path = "fix-attribute-unused.patch", patch = true, strip = 1 }
+
+[dependencies]
+glib = "*"
+hwdata = "*"
+libsoup3 = "*"
+libxslt = "*"
+osinfo-db = "*"
+
+[host-dependencies]
+gobject-introspection = "*"
+gtk-doc = "*"
+meson = "*"
+vala = "*"
+
+[build-configuration]
+configure = ["-Dwith-usb-ids-path=/usr/share/hwdata/usb.ids", "-Dwith-pci-ids-path=/usr/share/hwdata/pci.ids"]
+# pre-script: sed -i "s/'-Werror'//" meson.build

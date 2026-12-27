@@ -1,0 +1,24 @@
+[package]
+name = "kapidox"
+version = "6.2.0"
+about = "KF5 kapidox"
+
+[sources]
+"kapidox-6.2.0.tar.xz" = { uri = "https://download.kde.org/stable/frameworks/6.2/kapidox-6.2.0.tar.xz" }
+
+[dependencies]
+qt = "*"
+python-jinja2 = "*"
+
+[build-dependencies]
+python-pip = "*"
+extra-cmake-modules = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+pip install build installer wheel
+
+python -m build --wheel --no-isolation
+python -m installer --destdir={install_dir} dist/*.whl
+'''

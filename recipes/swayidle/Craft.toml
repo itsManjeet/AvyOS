@@ -1,0 +1,19 @@
+[package]
+name = "swayidle"
+version = "1.9.0"
+about = "Idle management daemon for Wayland"
+
+[sources]
+"swayidle-1.9.0.tar.gz" = { uri = "https://github.com/swaywm/swayidle/releases/download/v1.9.0/swayidle-1.9.0.tar.gz" }
+
+[dependencies]
+systemd = "*"
+wayland = "*"
+
+[build-dependencies]
+scdoc = "*"
+wayland-protocols = "*"
+
+[build-configuration]
+configure = ["-Dlogind=enabled", "-Dman-pages=enabled", "-Dlogind-provider=systemd"]
+install = "install -D -m 0644 LICENSE -t {install_dir}/usr/share/licenses/swayidle"

@@ -1,0 +1,13 @@
+[package]
+name = "sbc"
+version = "2.2"
+about = "A digital audio encoder and decoder used to transfer data to Bluetooth audio output devices like headphones or loudspeakers"
+
+[sources]
+"sbc-2.2.tar.xz" = { uri = "https://www.kernel.org/pub/linux/bluetooth/sbc-2.2.tar.xz" }
+
+[dependencies]
+libsndfile = "*"
+
+[build-configuration]
+configure = ["--disable-static", "--disable-tester"]

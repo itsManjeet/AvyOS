@@ -1,0 +1,22 @@
+[package]
+name = "tumbler"
+version = "4.20.1"
+about = "D-Bus thumbnailing service based on the thumbnail management D-Bus Specification"
+
+[sources]
+"tumbler-4.20.1.tar.bz2" = { uri = "https://archive.xfce.org/src/xfce/tumbler/4.20/tumbler-4.20.1.tar.bz2" }
+
+[dependencies]
+glib = "*"
+freetype = "*"
+curl = "*"
+gdk-pixbuf = "*"
+libjpeg-turbo = "*"
+gstreamer = "*"
+libgsf = "*"
+libpng = "*"
+libxfce4util = "*"
+poppler = "*"
+
+[host-dependencies]
+intltool = "*"

@@ -1,0 +1,18 @@
+[package]
+name = "perl-module-build"
+version = "0.4231"
+about = "Build, test and install Perl modules"
+
+[sources]
+"Module-Build-0.4231.tar.gz" = { uri = "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-0.4231.tar.gz" }
+
+[dependencies]
+perl = "*"
+
+[build-configuration]
+inherit = "script"
+build = '''
+perl Build.PL installdirs=vendor
+perl Build
+perl Build install destdir={install_dir}
+'''

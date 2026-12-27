@@ -1,0 +1,12 @@
+[package]
+name = "gd"
+version = "2.3.3"
+release = "0"
+about = "Library for the dynamic creation of images by programmers"
+
+[sources]
+"gd-2.3.3.tar.gz" = { uri = "https://github.com/libgd/libgd/archive/gd-2.3.3.tar.gz" }
+
+[dependencies]
+fontconfig = "*"
+libwebp = "*"

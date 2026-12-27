@@ -1,0 +1,18 @@
+[package]
+name = "xorgproto"
+version = "2025.1"
+about = "combined X.Org X11 Protocol headers"
+
+[sources]
+"xorgproto-2025.1.tar.xz" = { uri = "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2025.1.tar.xz" }
+
+[build-dependencies]
+util-macros = "*"
+
+[host-dependencies]
+python = "*"
+meson = "*"
+
+[build-configuration]
+configure = ["--enable-legacy"]
+env = { NOCONFIGURE = "1" }

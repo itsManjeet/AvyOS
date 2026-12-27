@@ -1,0 +1,13 @@
+[package]
+name = "glu"
+version = "9.0.3"
+about = "The Mesa OpenGL Utility library"
+
+[sources]
+"glu-9.0.3.tar.xz" = { uri = "https://mesa.freedesktop.org/archive/glu/glu-9.0.3.tar.xz" }
+
+[dependencies]
+mesa = "*"
+
+[build-configuration]
+configure = ["-Dgl_provider=gl", "--buildtype=release"]
